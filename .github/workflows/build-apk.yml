@@ -20,27 +20,27 @@ jobs:
           distribution: 'temurin'
           java-version: 17
 
-      - name: 3. Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: 4. Set up Gradle
+      - name: 3. Set up Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.5'
 
-      - name: 5. Sync Assets
+      - name: 4. Sync Assets
         run: |
           mkdir -p android_app/app/src/main/assets
           cp standalone_mobile_app/index.html android_app/app/src/main/assets/
           cp standalone_mobile_app/manifest.json android_app/app/src/main/assets/
           cp standalone_mobile_app/favicon.svg android_app/app/src/main/assets/
 
-      - name: 6. Build Debug APK
+      - name: 5. Build Debug APK
         run: |
           cd android_app
           gradle assembleDebug --stacktrace
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
-      - name: 7. Upload APK to GitHub Artifacts (Download Link)
+      - name: 6. Upload APK to GitHub Artifacts (Download Link)
         uses: actions/upload-artifact@v4
         with:
           name: CoopOS-Mobile-APK
