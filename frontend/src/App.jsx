@@ -42,6 +42,7 @@ import ReinvestmentView from './components/ReinvestmentView';
 import VaccinationBoard from './components/VaccinationBoard';
 import LoginView from './components/LoginView';
 import InvoiceModal from './components/InvoiceModal';
+import MobileAppView from './components/MobileAppView';
 import {
   AddBatchModal,
   CreateSaleModal,
@@ -54,6 +55,15 @@ import Toast from './components/Toast';
 export default function App() {
   const [authed, setAuthed] = useState(isAuthenticated());
   const [lang, setLang] = useState(() => localStorage.getItem('coopOS_lang') || 'en');
+  const [isMobileMode, setIsMobileMode] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('mode') === 'desktop') return false;
+      if (urlParams.get('mode') === 'mobile' || window.location.hash.includes('mobile')) return true;
+      return window.innerWidth < 768;
+    }
+    return false;
+  });
   const [currentView, setCurrentView] = useState(() => {
     const hash = (typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '');
     const validViews = ['sales', 'expenses', 'reinvestment', 'customers', 'mortality', 'vaccinations', 'reports', 'dashboard', 'batches', 'calculator'];
@@ -70,6 +80,10 @@ export default function App() {
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.replace('#', '');
+      if (hash === 'mobile') {
+        setIsMobileMode(true);
+        return;
+      }
       const validViews = ['sales', 'expenses', 'reinvestment', 'customers', 'mortality', 'vaccinations', 'reports', 'dashboard', 'batches', 'calculator'];
       if (validViews.includes(hash)) {
         setCurrentView(hash);
@@ -145,22 +159,64 @@ export default function App() {
       setInfraExpenses(fetchedInfra);
       setMortalityLogs(fetchedMortality);
 
-      // Concurrently fetch deep metrics for each batch
+      // Compute deep metrics for each batch locally (instant 0ms, zero extra network roundtrips)
       const metricsMap = {};
-      await Promise.all(
-        fetchedBatches.map(async (b) => {
-          try {
-            const data = await fetchBatchFullMetrics(b.batch_no);
-            metricsMap[b.batch_no] = data;
-          } catch {
-            metricsMap[b.batch_no] = {
-              pnl: { revenue: 0, expense: 0, profit_or_loss: 0, status: 'N/A' },
-              mortality: { mortality_rate: 0, no_of_deaths: 0, total_sold: 0, Remaining_chicks: b.no_of_chicks },
-              weekly: { weekly_sales: [] }
-            };
-          }
-        })
-      );
+      fetchedBatches.forEach((b) => {
+        const bNo = b.batch_no;
+        const bSales = fetchedSales.filter(
+          (s) => (s.batch?.batch_no ?? s.batch)?.toString() === bNo?.toString()
+        );
+        const bExpenses = fetchedExpenses.filter(
+          (e) => (e.batch?.batch_no ?? e.batch)?.toString() === bNo?.toString()
+        );
+        const bDeaths = fetchedMortality.filter(
+          (m) => (m.batch?.batch_no ?? m.batch)?.toString() === bNo?.toString()
+        );
+
+        const revenue = bSales.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+        const feedExpense = bExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const chickCost = Number(b.buying_price) || 0;
+        const totalExpense = chickCost + feedExpense;
+        const pnl = revenue - totalExpense;
+
+        const totalDead = bDeaths.reduce((sum, m) => sum + (Number(m.no_of_deaths) || 0), 0);
+        const totalSold = bSales.reduce(
+          (sum, s) => sum + (Number(s.no_of_hens) || 0) + (Number(s.no_of_roosters) || 0),
+          0
+        );
+        const placed = Number(b.no_of_chicks) || 0;
+        const remaining = Math.max(0, placed - totalDead - totalSold);
+        const mortalityRate = placed > 0 ? (totalDead / placed) * 100 : 0;
+
+        // Group weekly sales for chart
+        const weeklyMap = {};
+        bSales.forEach((s) => {
+          if (!s.date) return;
+          const d = new Date(s.date);
+          const wk = `Wk ${Math.ceil(d.getDate() / 7)}`;
+          weeklyMap[wk] = (weeklyMap[wk] || 0) + (Number(s.amount) || 0);
+        });
+        const weekly_sales = Object.entries(weeklyMap).map(([week, total_amount]) => ({
+          week,
+          total_amount
+        }));
+
+        metricsMap[bNo] = {
+          pnl: {
+            revenue,
+            expense: feedExpense,
+            profit_or_loss: pnl,
+            status: pnl > 0 ? 'Profit' : pnl < 0 ? 'Loss' : 'Break-Even'
+          },
+          mortality: {
+            mortality_rate: mortalityRate,
+            no_of_deaths: totalDead,
+            total_sold: totalSold,
+            Remaining_chicks: remaining
+          },
+          weekly: { weekly_sales }
+        };
+      });
       setBatchMetrics(metricsMap);
       return {
         batches: fetchedBatches,
@@ -238,98 +294,132 @@ export default function App() {
 
   // CRUD Actions (Create & Edit)
   const handleSaveBatch = async (payload) => {
-    if (payload.isEditing) {
-      await updateBatch(payload.batch_no, {
-        date: payload.date,
-        no_of_chicks: payload.no_of_chicks,
-        buying_price: payload.buying_price
-      });
-      showToast(`Batch #${payload.batch_no} details updated.`);
-    } else {
-      await createBatch(payload);
-      showToast(`Batch #${payload.batch_no} created successfully!`);
+    try {
+      if (payload.isEditing) {
+        await updateBatch(payload.batch_no, {
+          date: payload.date,
+          no_of_chicks: payload.no_of_chicks,
+          buying_price: payload.buying_price
+        });
+        showToast(`Batch #${payload.batch_no} details updated.`);
+      } else {
+        await createBatch(payload);
+        showToast(`Batch #${payload.batch_no} created successfully!`);
+      }
+      closeModal();
+      loadAllData();
+    } catch (err) {
+      console.error('Error saving batch:', err);
+      showToast(`Error saving batch: ${err.message}`, 'error');
+      throw err;
     }
-    loadAllData();
   };
 
   const handleDeleteBatch = async (batchNo) => {
-    await deleteBatch(batchNo);
-    showToast(`Batch #${batchNo} deleted.`);
-    loadAllData();
+    try {
+      await deleteBatch(batchNo);
+      showToast(`Batch #${batchNo} deleted.`);
+      loadAllData();
+    } catch (err) {
+      showToast(`Error deleting batch: ${err.message}`, 'error');
+    }
   };
 
   const handleSaveSale = async (payload) => {
-    if (payload.id) {
-      await updateSale(payload.id, {
-        batch: payload.batch,
-        customer: payload.customer,
-        date: payload.date,
-        sale_type: payload.sale_type,
-        payment_method: payload.payment_method || 'cash',
-        no_of_hens: payload.no_of_hens,
-        no_of_roosters: payload.no_of_roosters,
-        kg: payload.kg,
-        price_per_kg: payload.price_per_kg,
-        price_per_bird: payload.price_per_bird,
-        amount: payload.amount
-      });
-      showToast(`Sale #INV-${payload.id} updated successfully!`);
-      loadAllData();
-    } else {
-      const newSale = await createSale(payload);
-      showToast(`Sale recorded successfully! +₹${payload.amount}`);
-      const refreshedData = await loadAllData();
-      if (newSale && newSale.id) {
-        const fullSale =
-          refreshedData?.sales?.find((s) => s.id === newSale.id) || newSale;
-        handlePrintInvoice(fullSale);
+    try {
+      if (payload.id) {
+        await updateSale(payload.id, {
+          batch: payload.batch,
+          customer: payload.customer,
+          date: payload.date,
+          sale_type: payload.sale_type,
+          payment_method: payload.payment_method || 'cash',
+          no_of_hens: payload.no_of_hens,
+          no_of_roosters: payload.no_of_roosters,
+          kg: payload.kg,
+          price_per_kg: payload.price_per_kg,
+          price_per_bird: payload.price_per_bird,
+          amount: payload.amount
+        });
+        showToast(`Sale #INV-${payload.id} updated successfully!`);
+        closeModal();
+        loadAllData();
+      } else {
+        const newSale = await createSale(payload);
+        showToast(`Sale recorded successfully! +₹${payload.amount}`);
+        closeModal();
+        const refreshedData = await loadAllData();
+        if (newSale && newSale.id) {
+          const fullSale =
+            refreshedData?.sales?.find((s) => s.id === newSale.id) || newSale;
+          handlePrintInvoice(fullSale);
+        }
       }
+    } catch (err) {
+      console.error('Error saving sale:', err);
+      showToast(`Error saving sale: ${err.message}`, 'error');
+      throw err;
     }
   };
 
   const handleDeleteSale = async (saleId) => {
-    await deleteSale(saleId);
-    showToast('Sale entry removed.');
-    loadAllData();
+    try {
+      await deleteSale(saleId);
+      showToast('Sale entry removed.');
+      loadAllData();
+    } catch (err) {
+      showToast(`Error deleting sale: ${err.message}`, 'error');
+    }
   };
 
   const handleSaveExpense = async (payload) => {
-    if (payload.isInfra) {
-      if (payload.id) {
-        await updateInfraExpense(payload.id, {
-          date: payload.date,
-          expense_type: payload.expense_type,
-          amount: payload.amount
-        });
-        showToast(`Infra expense updated: ${payload.expense_type}`);
+    try {
+      let bodyData;
+      if (payload.bill_image instanceof File) {
+        const fd = new FormData();
+        if (payload.date) fd.append('date', payload.date);
+        if (payload.expense_type) fd.append('expense_type', payload.expense_type);
+        if (payload.amount) fd.append('amount', payload.amount);
+        if (payload.notes !== undefined) fd.append('notes', payload.notes || '');
+        if (!payload.isInfra && payload.batch) fd.append('batch', payload.batch);
+        fd.append('bill_image', payload.bill_image);
+        bodyData = fd;
       } else {
-        await createInfraExpense({
+        bodyData = {
           date: payload.date,
           expense_type: payload.expense_type,
-          amount: payload.amount
-        });
-        showToast(`Infra expense logged: ${payload.expense_type}`);
+          amount: payload.amount,
+          notes: payload.notes || ''
+        };
+        if (!payload.isInfra && payload.batch) {
+          bodyData.batch = payload.batch;
+        }
       }
-    } else {
-      if (payload.id) {
-        await updateExpense(payload.id, {
-          batch: payload.batch,
-          date: payload.date,
-          expense_type: payload.expense_type,
-          amount: payload.amount
-        });
-        showToast(`Batch #${payload.batch} expense updated: ${payload.expense_type}`);
+
+      if (payload.isInfra) {
+        if (payload.id) {
+          await updateInfraExpense(payload.id, bodyData);
+          showToast(`Infra expense updated: ${payload.expense_type}`);
+        } else {
+          await createInfraExpense(bodyData);
+          showToast(`Infra expense logged: ${payload.expense_type}`);
+        }
       } else {
-        await createExpense({
-          batch: payload.batch,
-          date: payload.date,
-          expense_type: payload.expense_type,
-          amount: payload.amount
-        });
-        showToast(`Batch #${payload.batch} expense saved: ${payload.expense_type}`);
+        if (payload.id) {
+          await updateExpense(payload.id, bodyData);
+          showToast(`Batch #${payload.batch} expense updated: ${payload.expense_type}`);
+        } else {
+          await createExpense(bodyData);
+          showToast(`Batch #${payload.batch} expense saved: ${payload.expense_type}`);
+        }
       }
+      closeModal();
+      loadAllData();
+    } catch (err) {
+      console.error('Error saving expense:', err);
+      showToast(`Error saving expense: ${err.message}`, 'error');
+      throw err;
     }
-    loadAllData();
   };
 
   const handleDeleteExpense = async (expenseId) => {
@@ -345,47 +435,65 @@ export default function App() {
   };
 
   const handleSaveCustomer = async (payload) => {
-    if (payload.customer_id) {
-      await updateCustomer(payload.customer_id, {
-        customer_name: payload.customer_name,
-        contact_number: payload.contact_number,
-        email: payload.email,
-        address: payload.address,
-        category: payload.category || 'individual',
-        sub_category: payload.sub_category || ''
-      });
-      showToast(`Buyer account "${payload.customer_name}" updated.`);
-    } else {
-      await createCustomer({
-        ...payload,
-        category: payload.category || 'individual',
-        sub_category: payload.sub_category || ''
-      });
-      showToast(`Buyer account "${payload.customer_name}" added!`);
+    try {
+      if (payload.customer_id) {
+        await updateCustomer(payload.customer_id, {
+          customer_name: payload.customer_name,
+          contact_number: payload.contact_number,
+          email: payload.email,
+          address: payload.address,
+          category: payload.category || 'individual',
+          sub_category: payload.sub_category || ''
+        });
+        showToast(`Buyer account "${payload.customer_name}" updated.`);
+      } else {
+        await createCustomer({
+          ...payload,
+          category: payload.category || 'individual',
+          sub_category: payload.sub_category || ''
+        });
+        showToast(`Buyer account "${payload.customer_name}" added!`);
+      }
+      closeModal();
+      loadAllData();
+    } catch (err) {
+      console.error('Error saving customer:', err);
+      showToast(`Error saving customer: ${err.message}`, 'error');
+      throw err;
     }
-    loadAllData();
   };
 
   const handleDeleteCustomer = async (customerId) => {
-    await deleteCustomer(customerId);
-    showToast('Customer account deleted.');
-    loadAllData();
+    try {
+      await deleteCustomer(customerId);
+      showToast('Customer account deleted.');
+      loadAllData();
+    } catch (err) {
+      showToast(`Error deleting customer: ${err.message}`, 'error');
+    }
   };
 
   const handleSaveMortality = async (payload) => {
-    if (payload.id) {
-      await updateMortality(payload.id, {
-        batch: payload.batch,
-        date: payload.date,
-        no_of_deaths: payload.no_of_deaths,
-        reason_of_death: payload.reason_of_death
-      });
-      showToast(`Mortality incident updated (${payload.no_of_deaths} deaths)`);
-    } else {
-      await createMortality(payload);
-      showToast(`Mortality incident logged (${payload.no_of_deaths} deaths)`);
+    try {
+      if (payload.id) {
+        await updateMortality(payload.id, {
+          batch: payload.batch,
+          date: payload.date,
+          no_of_deaths: payload.no_of_deaths,
+          reason_of_death: payload.reason_of_death
+        });
+        showToast(`Mortality incident updated (${payload.no_of_deaths} deaths)`);
+      } else {
+        await createMortality(payload);
+        showToast(`Mortality incident logged (${payload.no_of_deaths} deaths)`);
+      }
+      closeModal();
+      loadAllData();
+    } catch (err) {
+      console.error('Error saving mortality:', err);
+      showToast(`Error saving mortality: ${err.message}`, 'error');
+      throw err;
     }
-    loadAllData();
   };
 
   const handleDeleteMortality = async (mortalityId) => {
@@ -410,8 +518,54 @@ export default function App() {
     );
   }
 
+  // Mobile App Dedicated Interface
+  if (isMobileMode) {
+    return (
+      <div className="min-h-screen bg-[#090b10] text-slate-100 flex flex-col font-sans">
+        <MobileAppView
+          batches={batches}
+          batchMetrics={batchMetrics}
+          sales={sales}
+          expenses={expenses}
+          infraExpenses={infraExpenses}
+          customers={customers}
+          mortalityLogs={mortalityLogs}
+          summaryMetrics={summaryMetrics}
+          loading={loading}
+          onRefresh={loadAllData}
+          onSaveSale={handleSaveSale}
+          onSaveExpense={handleSaveExpense}
+          onOpenInvoice={(sale) => {
+            setPrintableSale(sale);
+            setActiveModal('invoice');
+          }}
+          onSwitchToDesktop={() => {
+            setIsMobileMode(false);
+            if (typeof window !== 'undefined' && window.location.hash === '#mobile') {
+              window.location.hash = '';
+            }
+          }}
+          lang={lang}
+          setLang={handleLangChange}
+          onLogout={handleLogout}
+        />
+
+        {/* Invoice Generator Modal if triggered from mobile */}
+        {activeModal === 'invoice' && printableSale && (
+          <InvoiceModal
+            sale={printableSale}
+            customers={customers}
+            onClose={closeModal}
+          />
+        )}
+
+        <Toast toast={toast} onClose={() => setToast(null)} />
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#090a0f] text-slate-100 flex flex-col font-sans selection:bg-emerald-500/20 selection:text-emerald-400">
+    <div className="min-h-screen bg-[#090b10] text-slate-100 flex flex-col font-sans selection:bg-emerald-500/20 selection:text-emerald-400">
       {/* Universal Top Bar (Replaces Sidebar) */}
       <TopNavbar
         currentView={currentView}
@@ -432,10 +586,11 @@ export default function App() {
         lang={lang}
         setLang={handleLangChange}
         onLogout={handleLogout}
+        onSwitchToMobile={() => setIsMobileMode(true)}
       />
 
       {/* Main Full-Width Workstation Canvas */}
-      <main className="flex-1 max-w-[1720px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <main className="flex-1 max-w-[1720px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
           {currentView === 'dashboard' && (
             <DashboardView
               batches={batches}
@@ -445,7 +600,10 @@ export default function App() {
               infraExpenses={infraExpenses}
               mortalityLogs={mortalityLogs}
               summaryMetrics={summaryMetrics}
+              selectedBatchFilter={selectedBatchFilter}
+              setSelectedBatchFilter={setSelectedBatchFilter}
               onSelectBatch={(bNo) => {
+                setSelectedBatchFilter(bNo);
                 setSelectedBatchNo(bNo);
                 setCurrentView('batches');
               }}
@@ -559,15 +717,27 @@ export default function App() {
             />
           )}
 
-          {(currentView === 'reinvestment' || currentView === 'calculator') && (
+          {currentView === 'reinvestment' && (
             <ReinvestmentView
               batches={batches}
               sales={sales}
               expenses={expenses}
+              infraExpenses={infraExpenses}
               mortalityLogs={mortalityLogs}
+              customers={customers}
               selectedBatchFilter={selectedBatchFilter}
               setSelectedBatchFilter={setSelectedBatchFilter}
               openModal={openModal}
+              lang={lang}
+            />
+          )}
+
+          {currentView === 'calculator' && (
+            <BatchCalculatorView
+              batches={batches}
+              expenses={expenses}
+              mortalityLogs={mortalityLogs}
+              sales={sales}
               lang={lang}
             />
           )}

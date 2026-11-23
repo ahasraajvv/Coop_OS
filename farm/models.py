@@ -14,6 +14,8 @@ class BatchExpense(models.Model):
     date = models.DateField()
     expense_type = models.CharField(max_length=100)
     amount = models.DecimalField(max_digits=10, decimal_places=2)
+    notes = models.TextField(blank=True, default='')
+    bill_image = models.FileField(upload_to='bills/%Y/%m/', blank=True, null=True)
 
 
 class MortalityRate(models.Model):
@@ -29,6 +31,8 @@ class InfraExpense(models.Model):
     date = models.DateField()
     expense_type = models.CharField(max_length=100)
     amount = models.DecimalField(max_digits=10, decimal_places=2)
+    notes = models.TextField(blank=True, default='')
+    bill_image = models.FileField(upload_to='bills/infra/%Y/%m/', blank=True, null=True)
 
 class CustomerDetail(models.Model):
     CUSTOMER_CATEGORY_CHOICES = [

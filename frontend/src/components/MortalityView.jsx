@@ -190,18 +190,18 @@ export default function MortalityView({
   return (
     <div className="space-y-6">
       {/* 1. View Header with Action Buttons */}
-      <div className="bg-white p-5 rounded-xl border border-slate-300 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-[#10141f] p-5 rounded-2xl border border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center text-sm font-bold shadow-xs">
-              <HeartPulse className="w-4 h-4" />
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center text-sm font-semibold">
+              <HeartPulse className="w-4 h-4 text-rose-400" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-slate-900 tracking-tight">
-                Flock Health & Mortality Board
+              <h1 className="text-base font-semibold text-white tracking-tight">
+                Flock Health &amp; Mortality Register
               </h1>
-              <p className="text-xs text-slate-500">
-                Commercial Flock Biosecurity • Real-Time Batch-Specific Loss Rates & Diagnostic Tracking
+              <p className="text-xs text-slate-400">
+                Flock biosecurity, batch-specific loss rates &amp; diagnostic pathology
               </p>
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function MortalityView({
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 transition cursor-pointer"
+            className="flex items-center gap-1.5 bg-[#151926] hover:bg-white/[0.06] text-slate-300 hover:text-white text-xs font-medium px-3.5 py-2 rounded-xl border border-white/[0.08] transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -218,7 +218,7 @@ export default function MortalityView({
 
           <button
             onClick={() => openModal('mortality', { batch: isAll ? (batches[0]?.batch_no || '') : selectedBatchFilter })}
-            className="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-xs transition cursor-pointer"
+            className="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow-sm shadow-rose-950/40 transition cursor-pointer active:scale-[0.98]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>+ Log Mortality</span>
@@ -227,12 +227,12 @@ export default function MortalityView({
       </div>
 
       {/* 2. Uncrowded Scope Toolbar with 1-Click Steppers & Batch Browser */}
-      <div className="bg-white p-3.5 rounded-xl border border-slate-300 shadow-xs space-y-3">
+      <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Scope Controls */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wide flex items-center gap-1.5 mr-1 select-none">
-              <Layers className="w-3.5 h-3.5 text-slate-400" />
+            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider flex items-center gap-1.5 mr-1 select-none">
+              <Layers className="w-3.5 h-3.5 text-slate-500" />
               <span>Flock Scope:</span>
             </span>
 
@@ -240,10 +240,10 @@ export default function MortalityView({
             <button
               type="button"
               onClick={() => setSelectedBatchFilter('ALL')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                 isAll
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                  ? 'bg-rose-600 text-white shadow-sm shadow-rose-950/40'
+                  : 'bg-[#151926] text-slate-400 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]'
               }`}
             >
               All Batches Combined
@@ -257,10 +257,10 @@ export default function MortalityView({
                   key={b.batch_no}
                   type="button"
                   onClick={() => setSelectedBatchFilter(b.batch_no)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-medium font-mono transition cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? 'bg-rose-600 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                      ? 'bg-rose-600 text-white shadow-sm shadow-rose-950/40'
+                      : 'bg-[#151926] text-slate-400 hover:text-white hover:bg-white/[0.06] border border-white/[0.08]'
                   }`}
                   title={`View Batch #${b.batch_no} (${b.no_of_chicks} chicks)`}
                 >
@@ -270,17 +270,17 @@ export default function MortalityView({
             })}
 
             {/* Stepper Navigation (< Prev and Next >) for 1-click batch navigation */}
-            <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+            <div className="inline-flex items-center rounded-xl border border-white/[0.08] bg-[#0c0f17] p-0.5">
               <button
                 type="button"
                 onClick={handleStepPrev}
                 disabled={sortedBatches.length <= 1}
                 title="Previous batch"
-                className="p-1 text-slate-600 hover:text-slate-900 hover:bg-white rounded disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition"
+                className="p-1 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-lg disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="px-1.5 text-[10px] font-mono font-bold text-slate-400 select-none uppercase">
+              <span className="px-2 text-[10px] font-mono font-medium text-slate-500 select-none uppercase">
                 Step
               </span>
               <button
@@ -288,7 +288,7 @@ export default function MortalityView({
                 onClick={handleStepNext}
                 disabled={sortedBatches.length <= 1}
                 title="Next batch"
-                className="p-1 text-slate-600 hover:text-slate-900 hover:bg-white rounded disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition"
+                className="p-1 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-lg disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -299,19 +299,19 @@ export default function MortalityView({
               <button
                 type="button"
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer border ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer border ${
                   !isAll
-                    ? 'bg-rose-50 text-rose-900 border-rose-300 ring-1 ring-rose-300 shadow-xs'
+                    ? 'bg-rose-500/10 text-rose-300 border-rose-500/30'
                     : isDropdownOpen
-                    ? 'bg-slate-200 text-slate-900 border-slate-400'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-300'
+                    ? 'bg-white/[0.08] text-white border-white/[0.12]'
+                    : 'bg-[#151926] text-slate-300 hover:bg-white/[0.06] hover:text-white border-white/[0.08]'
                 }`}
               >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-rose-600" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-rose-400" />
                 <span>
                   {isAll
                     ? `Choose Batch (${batches.length} Batches)`
-                    : `Batch #${selectedBatchFilter} (Switch)`}
+                    : `Batch #${selectedBatchFilter}`}
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-150 ${
@@ -322,20 +322,20 @@ export default function MortalityView({
 
               {/* Popover Dropdown Panel */}
               {isDropdownOpen && (
-                <div className="absolute left-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <div className="absolute left-0 mt-2 w-80 bg-[#10141f] rounded-2xl shadow-2xl border border-white/[0.1] z-50 p-4 space-y-3 animate-fade-in">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">
+                      <h4 className="text-xs font-semibold text-white">
                         Select Flock Batch
                       </h4>
                       <p className="text-[10px] text-slate-400">
-                        View mortality rate & incident logs for a specific batch
+                        View mortality rate &amp; logs for a specific batch
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="p-1 text-slate-400 hover:text-slate-600 rounded-md cursor-pointer"
+                      className="p-1 text-slate-400 hover:text-white rounded-md cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -343,13 +343,13 @@ export default function MortalityView({
 
                   {/* Search Filter by batch number */}
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400" />
+                    <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-500" />
                     <input
                       type="text"
                       placeholder="Search batch # (e.g. 3)..."
                       value={batchSearchTerm}
                       onChange={(e) => setBatchSearchTerm(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-rose-500"
+                      className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-rose-500/50"
                     />
                   </div>
 
@@ -361,7 +361,7 @@ export default function MortalityView({
                         setSelectedBatchFilter('ALL');
                         setIsDropdownOpen(false);
                       }}
-                      className="text-slate-600 hover:text-slate-900 font-medium hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-slate-400 hover:text-white font-medium hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>View All Batches</span>
@@ -369,7 +369,7 @@ export default function MortalityView({
                   </div>
 
                   {/* Batch Selection List */}
-                  <div className="max-h-56 overflow-y-auto divide-y divide-slate-100 pr-1 space-y-0.5">
+                  <div className="max-h-56 overflow-y-auto divide-y divide-white/[0.04] pr-1 space-y-0.5">
                     {filteredBatchesForDropdown.length > 0 ? (
                       filteredBatchesForDropdown.map((b) => {
                         const isSelected = !isAll && selectedBatchFilter?.toString() === b.batch_no?.toString();
@@ -385,15 +385,15 @@ export default function MortalityView({
                               setSelectedBatchFilter(b.batch_no);
                               setIsDropdownOpen(false);
                             }}
-                            className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition ${
+                            className={`flex items-center justify-between p-2 rounded-xl cursor-pointer transition ${
                               isSelected
-                                ? 'bg-rose-50 text-rose-900 font-semibold'
-                                : 'hover:bg-slate-50 text-slate-700'
+                                ? 'bg-rose-500/10 text-rose-300 font-medium border border-rose-500/30'
+                                : 'hover:bg-white/[0.04] text-slate-300'
                             }`}
                           >
                             <div>
                               <div className="flex items-center gap-1.5">
-                                <span className="text-xs font-mono font-bold">
+                                <span className="text-xs font-mono font-medium text-white">
                                   Batch #{b.batch_no}
                                 </span>
                                 <span className="text-[10px] text-slate-400">
@@ -407,25 +407,25 @@ export default function MortalityView({
 
                             <div className="text-right">
                               <span
-                                className={`text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                                className={`text-[11px] font-mono font-medium px-1.5 py-0.5 rounded ${
                                   bRate <= 5
-                                    ? 'bg-emerald-50 text-emerald-700'
+                                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
                                     : bRate <= 10
-                                    ? 'bg-amber-50 text-amber-700'
-                                    : 'bg-rose-50 text-rose-700'
+                                    ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
+                                    : 'bg-rose-500/10 text-rose-300 border border-rose-500/20'
                                 }`}
                               >
                                 {bRate.toFixed(1)}% Loss
                               </span>
                               <span className="block text-[10px] text-slate-400 font-mono">
-                                💀 {bDeaths} deaths
+                                {bDeaths} deaths
                               </span>
                             </div>
                           </div>
                         );
                       })
                     ) : (
-                      <div className="p-4 text-center text-xs text-slate-400">
+                      <div className="p-4 text-center text-xs text-slate-500">
                         No batches matching "{batchSearchTerm}"
                       </div>
                     )}
@@ -438,23 +438,23 @@ export default function MortalityView({
 
         {/* Prominent Active Scope Banner */}
         <div
-          className={`rounded-lg px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs border transition ${
+          className={`rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs border transition ${
             !isAll
-              ? 'bg-rose-50/80 border-rose-200 text-rose-900'
-              : 'bg-slate-50 border-slate-200 text-slate-800'
+              ? 'bg-rose-500/[0.04] border-rose-500/20 text-rose-200'
+              : 'bg-[#151926]/70 border-white/[0.06] text-slate-300'
           }`}
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold uppercase tracking-wide text-[10px] px-2 py-0.5 rounded bg-white border border-slate-300">
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-[#0c0f17] border border-white/[0.08] text-slate-300 font-medium">
               {isAll ? 'Farm-Wide Scope' : `Active Batch #${selectedBatchFilter}`}
             </span>
-            <span className="font-semibold">
+            <span className="font-medium text-white">
               {isAll
-                ? `Representing All Batches (${batches.length} Batches Combined)`
-                : `Representing Batch #${selectedBatchFilter} (${activeBatch?.date ? 'Started ' + formatDate(activeBatch.date) : ''})`}
+                ? `All Batches Combined (${batches.length} total)`
+                : `Batch #${selectedBatchFilter} (${activeBatch?.date ? 'Placed ' + formatDate(activeBatch.date) : ''})`}
             </span>
-            <span className="text-[11px] opacity-80 font-mono">
-              • Initial: {formatNumber(chicksInScope)} chicks • Deaths: {formatNumber(totalDeaths)} • Live: {formatNumber(Math.max(0, chicksInScope - totalDeaths))}
+            <span className="text-[11px] text-slate-400 font-mono">
+              • Initial: {formatNumber(chicksInScope)} chicks • Losses: {formatNumber(totalDeaths)} • Live: {formatNumber(Math.max(0, chicksInScope - totalDeaths))}
             </span>
           </div>
 
@@ -462,7 +462,7 @@ export default function MortalityView({
             <button
               type="button"
               onClick={() => setSelectedBatchFilter('ALL')}
-              className="text-[11px] font-bold text-rose-700 hover:text-rose-900 hover:underline flex items-center gap-1 cursor-pointer self-start sm:self-auto"
+              className="text-[11px] font-medium text-rose-400 hover:text-rose-300 hover:underline flex items-center gap-1 cursor-pointer self-start sm:self-auto"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Show All Batches</span>
@@ -474,42 +474,42 @@ export default function MortalityView({
       {/* 3. Top Health KPI Strip (Dynamic and Batch-Specific) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Losses */}
-        <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
-              Total Losses (இறப்பு)
+        <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08]">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+              Total Losses
             </span>
-            <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
               <ShieldAlert className="w-4 h-4" />
             </div>
           </div>
-          <div className="mt-1">
-            <h3 className="text-2xl font-black text-rose-600 font-mono">
-              💀 {formatNumber(totalDeaths)}
+          <div>
+            <h3 className="text-2xl font-bold text-rose-400 font-mono tracking-tight">
+              {formatNumber(totalDeaths)}
             </h3>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-slate-400 mt-1">
               {isAll
-                ? `Across ${filteredLogs.length} incidents in all batches`
-                : `In Batch #${selectedBatchFilter} (${filteredLogs.length} logged incidents)`}
+                ? `Across ${filteredLogs.length} events in all flocks`
+                : `In Batch #${selectedBatchFilter} (${filteredLogs.length} logged events)`}
             </p>
           </div>
         </div>
 
         {/* Card 2: Survivability Index */}
-        <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
-              Survivability Index (உயிர்ப்பிழைப்பு)
+        <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08]">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+              Survivability Index
             </span>
-            <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
               <Activity className="w-4 h-4" />
             </div>
           </div>
-          <div className="mt-1">
-            <h3 className="text-2xl font-black text-emerald-600 font-mono">
+          <div>
+            <h3 className="text-2xl font-bold text-emerald-400 font-mono tracking-tight">
               {survivabilityRate.toFixed(1)}%
             </h3>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-slate-400 mt-1">
               {chicksInScope > 0
                 ? `${formatNumber(Math.max(0, chicksInScope - totalDeaths))} alive of ${formatNumber(chicksInScope)} placed`
                 : 'No flock placed'}
@@ -518,55 +518,57 @@ export default function MortalityView({
         </div>
 
         {/* Card 3: Dynamic Mortality Rate (Batch-Specific) */}
-        <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
-              Mortality Rate (இறப்பு விகிதம்)
+        <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08]">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+              Mortality Rate
             </span>
             <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+              className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
                 mortalityRate <= 5
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
                   : mortalityRate <= 10
-                  ? 'bg-amber-50 text-amber-700 border-amber-200'
-                  : 'bg-rose-50 text-rose-700 border-rose-200'
+                  ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
+                  : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
               }`}
             >
               {healthStatus}
             </span>
           </div>
-          <div className="mt-1">
+          <div>
             <h3
-              className={`text-2xl font-black font-mono ${
-                mortalityRate <= 5 ? 'text-slate-800' : 'text-rose-600'
+              className={`text-2xl font-bold font-mono tracking-tight ${
+                mortalityRate <= 5 ? 'text-white' : 'text-rose-400'
               }`}
             >
               {mortalityRate.toFixed(1)}%
             </h3>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-slate-400 mt-1">
               {isAll
                 ? `Weighted average across all ${batches.length} batches`
-                : `Batch #${selectedBatchFilter} loss rate (${totalDeaths} / ${chicksInScope} birds)`}
+                : `Batch #${selectedBatchFilter} loss (${totalDeaths} / ${chicksInScope} birds)`}
             </p>
           </div>
         </div>
 
         {/* Card 4: Leading Root Cause */}
-        <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
+        <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08]">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
               Primary Loss Cause
             </span>
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
+            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+              <AlertTriangle className="w-4 h-4 text-amber-400" />
+            </div>
           </div>
-          <div className="mt-1">
-            <h3 className="text-base font-black text-slate-900 truncate" title={chartCauseData[0]?.fullReason}>
+          <div>
+            <h3 className="text-base font-semibold text-white truncate" title={chartCauseData[0]?.fullReason}>
               {chartCauseData[0]?.fullReason || 'None Recorded'}
             </h3>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-slate-400 mt-1">
               {chartCauseData[0]
-                ? `Responsible for ${chartCauseData[0].Deaths} deaths in ${isAll ? 'all batches' : 'Batch #' + selectedBatchFilter}`
-                : 'Zero mortality incidents logged'}
+                ? `${chartCauseData[0].Deaths} deaths in ${isAll ? 'all batches' : 'Batch #' + selectedBatchFilter}`
+                : 'Zero incidents logged'}
             </p>
           </div>
         </div>
@@ -575,20 +577,20 @@ export default function MortalityView({
       {/* 4. Side-by-Side: Diagnosed Cause Bar Graph (Left) + Selected Batch Health Report (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Cause Breakdown Bar Chart (7 cols) */}
-        <div className="lg:col-span-7 bg-white rounded-xl p-5 border border-slate-300 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-[#10141f] rounded-2xl p-5 border border-white/[0.08] flex flex-col justify-between">
           <div>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 mb-4 gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-white/[0.06] mb-4 gap-2">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-semibold text-white">
                   Mortality Breakdown by Diagnosed Cause
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   {isAll
-                    ? 'Root causes across all flock batches to identify biosecurity, heat, or disease risks'
+                    ? 'Root causes across all flocks to identify biosecurity, heat, or pathology risks'
                     : `Root causes specifically recorded for Batch #${selectedBatchFilter}`}
                 </p>
               </div>
-              <span className="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md self-start sm:self-auto">
+              <span className="text-xs font-mono font-medium text-slate-300 bg-[#0c0f17] border border-white/[0.08] px-2.5 py-1 rounded-lg self-start sm:self-auto">
                 {chartCauseData.length} Diagnosed Causes
               </span>
             </div>
@@ -601,23 +603,24 @@ export default function MortalityView({
                     layout="vertical"
                     margin={{ top: 5, right: 30, left: 30, bottom: 5 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f1f5f9" />
-                    <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} />
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="rgba(255, 255, 255, 0.05)" />
+                    <XAxis type="number" tick={{ fontSize: 11, fill: '#94a3b8' }} stroke="rgba(255, 255, 255, 0.1)" />
                     <YAxis
                       dataKey="reason"
                       type="category"
-                      tick={{ fontSize: 11, fill: '#334155', fontWeight: 600 }}
+                      tick={{ fontSize: 11, fill: '#cbd5e1' }}
                       width={130}
+                      stroke="rgba(255, 255, 255, 0.1)"
                     />
                     <Tooltip
                       formatter={(val) => [`${val} birds`, 'Loss Count']}
-                      contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0' }}
+                      contentStyle={{ backgroundColor: '#10141f', borderColor: 'rgba(255, 255, 255, 0.1)', color: '#f8fafc', borderRadius: '12px' }}
                     />
-                    <Bar dataKey="Deaths" fill="#e11d48" radius={[0, 6, 6, 0]} />
+                    <Bar dataKey="Deaths" fill="#f43f5e" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex flex-col items-center justify-center text-xs text-slate-400 bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                <div className="h-full flex flex-col items-center justify-center text-xs text-slate-400 bg-[#0c0f17] rounded-xl border border-dashed border-white/[0.08]">
                   <span>No mortality incidents recorded for this selection.</span>
                 </div>
               )}
@@ -625,38 +628,38 @@ export default function MortalityView({
           </div>
 
           {chartCauseData.length > 0 && (
-            <div className="pt-3 border-t border-slate-200 mt-2 flex items-center justify-between text-xs text-slate-500">
-              <span>Primary Driver: <strong className="text-slate-800">{chartCauseData[0]?.fullReason}</strong></span>
-              <span className="font-mono font-bold text-rose-600">💀 {chartCauseData[0]?.Deaths} birds ({((chartCauseData[0]?.Deaths / (totalDeaths || 1)) * 100).toFixed(0)}% of deaths)</span>
+            <div className="pt-3 border-t border-white/[0.06] mt-2 flex items-center justify-between text-xs text-slate-400">
+              <span>Primary Driver: <strong className="text-slate-200">{chartCauseData[0]?.fullReason}</strong></span>
+              <span className="font-mono font-medium text-rose-400">{chartCauseData[0]?.Deaths} birds ({((chartCauseData[0]?.Deaths / (totalDeaths || 1)) * 100).toFixed(0)}% of losses)</span>
             </div>
           )}
         </div>
 
         {/* Right: Selected Batch Health & Mortality Report (5 cols) */}
-        <div className="lg:col-span-5 bg-white rounded-xl p-5 border border-slate-300 shadow-xs flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 bg-[#10141f] rounded-2xl p-5 border border-white/[0.08] flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center">
+            <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">
-                    {isAll ? 'Farm Flock Health Report' : `Batch #${selectedBatchFilter} Health Report`}
+                  <h3 className="text-sm font-semibold text-white">
+                    {isAll ? 'Farm Flock Health Audit' : `Batch #${selectedBatchFilter} Vital Statistics`}
                   </h3>
-                  <p className="text-[11px] text-slate-500">
-                    {isAll ? 'Combined farm-wide mortality metrics' : 'Selected batch vital statistics & survival audit'}
+                  <p className="text-[11px] text-slate-400">
+                    {isAll ? 'Combined farm-wide mortality metrics' : 'Selected batch survival audit and vital rate'}
                   </p>
                 </div>
               </div>
 
               <span
-                className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded-full border ${
+                className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border ${
                   mortalityRate <= 5
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
                     : mortalityRate <= 10
-                    ? 'bg-amber-50 text-amber-700 border-amber-200'
-                    : 'bg-rose-50 text-rose-700 border-rose-200'
+                    ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
+                    : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
                 }`}
               >
                 {healthStatus}
@@ -664,89 +667,89 @@ export default function MortalityView({
             </div>
 
             {/* Main Metric Spotlight Box */}
-            <div className="mt-3 bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-2">
+            <div className="mt-3 bg-[#0c0f17] rounded-xl p-3.5 border border-white/[0.08] space-y-2">
               <div className="flex items-baseline justify-between">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
-                  Flock Mortality Rate:
+                <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+                  Mortality Rate:
                 </span>
-                <span className={`text-2xl font-black font-mono ${mortalityRate <= 5 ? 'text-slate-900' : 'text-rose-600'}`}>
+                <span className={`text-2xl font-bold font-mono ${mortalityRate <= 5 ? 'text-white' : 'text-rose-400'}`}>
                   {mortalityRate.toFixed(1)}%
                 </span>
               </div>
 
               {/* Visual Health Bar */}
-              <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div className="w-full bg-[#151926] rounded-full h-2 overflow-hidden border border-white/[0.04]">
                 <div
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    mortalityRate <= 5 ? 'bg-emerald-500' : mortalityRate <= 10 ? 'bg-amber-500' : 'bg-rose-600'
+                    mortalityRate <= 5 ? 'bg-emerald-500' : mortalityRate <= 10 ? 'bg-amber-500' : 'bg-rose-500'
                   }`}
                   style={{ width: `${Math.min(100, Math.max(mortalityRate, 4))}%` }}
                 />
               </div>
 
-              <div className="flex justify-between text-[11px] text-slate-500 font-mono">
+              <div className="flex justify-between text-[11px] text-slate-400 font-mono">
                 <span>Losses: {formatNumber(totalDeaths)} birds</span>
                 <span>Survival: {survivabilityRate.toFixed(1)}%</span>
               </div>
             </div>
 
             {/* Itemized Audit Report Rows */}
-            <div className="mt-3 divide-y divide-slate-100 text-xs">
+            <div className="mt-3 divide-y divide-white/[0.04] text-xs">
               <div className="py-2 flex items-center justify-between">
-                <span className="text-slate-500">Scope Selection:</span>
-                <span className="font-bold text-slate-800 font-mono">
+                <span className="text-slate-400">Scope Selection:</span>
+                <span className="font-medium text-white font-mono">
                   {isAll ? `All Batches (${batches.length} total)` : `Batch #${selectedBatchFilter}`}
                 </span>
               </div>
 
               {!isAll && activeBatch?.date && (
                 <div className="py-2 flex items-center justify-between">
-                  <span className="text-slate-500">Batch Start Date:</span>
-                  <span className="font-mono text-slate-700 font-semibold">{formatDate(activeBatch.date)}</span>
+                  <span className="text-slate-400">Batch Placed:</span>
+                  <span className="font-mono text-slate-200">{formatDate(activeBatch.date)}</span>
                 </div>
               )}
 
               <div className="py-2 flex items-center justify-between">
-                <span className="text-slate-500">Initial Chicks Placed:</span>
-                <span className="font-mono font-bold text-slate-900">{formatNumber(chicksInScope)} chicks</span>
+                <span className="text-slate-400">Initial Chicks Placed:</span>
+                <span className="font-mono font-medium text-white">{formatNumber(chicksInScope)} chicks</span>
               </div>
 
               <div className="py-2 flex items-center justify-between">
-                <span className="text-slate-500">Total Deaths Logged:</span>
-                <span className="font-mono font-bold text-rose-600">💀 {formatNumber(totalDeaths)} deaths</span>
+                <span className="text-slate-400">Total Deaths Logged:</span>
+                <span className="font-mono font-medium text-rose-400">{formatNumber(totalDeaths)} birds</span>
               </div>
 
               <div className="py-2 flex items-center justify-between">
-                <span className="text-slate-500">Active Live in Shed:</span>
-                <span className="font-mono font-bold text-emerald-700">🌱 {formatNumber(Math.max(0, chicksInScope - totalDeaths))} birds</span>
+                <span className="text-slate-400">Active Live in Shed:</span>
+                <span className="font-mono font-medium text-emerald-400">{formatNumber(Math.max(0, chicksInScope - totalDeaths))} birds</span>
               </div>
 
               <div className="py-2 flex items-center justify-between">
-                <span className="text-slate-500">Primary Diagnosed Cause:</span>
-                <span className="font-semibold text-slate-800 truncate max-w-[170px]" title={chartCauseData[0]?.fullReason}>
+                <span className="text-slate-400">Primary Cause:</span>
+                <span className="font-medium text-slate-200 truncate max-w-[170px]" title={chartCauseData[0]?.fullReason}>
                   {chartCauseData[0]?.fullReason || 'None'}
                 </span>
               </div>
 
               <div className="py-2 flex items-center justify-between">
-                <span className="text-slate-500">Recorded Incident Entries:</span>
-                <span className="font-mono text-slate-700">{filteredLogs.length} events</span>
+                <span className="text-slate-400">Incident Entries:</span>
+                <span className="font-mono text-slate-300">{filteredLogs.length} events</span>
               </div>
             </div>
           </div>
 
           {/* Report Action Buttons */}
-          <div className="pt-3 border-t border-slate-200 flex items-center gap-2">
+          <div className="pt-3 border-t border-white/[0.06] flex items-center gap-2">
             <button
               onClick={() => openModal('mortality', { batch: isAll ? (batches[0]?.batch_no || '') : selectedBatchFilter })}
-              className="flex-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2 px-3 rounded-lg shadow-xs transition text-center cursor-pointer flex items-center justify-center gap-1.5"
+              className="flex-1 bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white text-xs font-medium py-2.5 px-3 rounded-xl shadow-sm shadow-rose-950/40 transition text-center cursor-pointer flex items-center justify-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Log Death for {isAll ? 'Flock' : `Batch #${selectedBatchFilter}`}</span>
+              <span>Log Loss for {isAll ? 'Flock' : `Batch #${selectedBatchFilter}`}</span>
             </button>
             <button
               onClick={handleExportCSV}
-              className="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold p-2 rounded-lg border border-slate-300 transition cursor-pointer"
+              className="bg-[#151926] hover:bg-white/[0.06] text-slate-300 hover:text-white text-xs font-medium p-2.5 rounded-xl border border-white/[0.08] transition cursor-pointer"
               title="Export Report CSV"
             >
               <Download className="w-4 h-4" />
@@ -756,17 +759,17 @@ export default function MortalityView({
       </div>
 
       {/* 5. Mortality Incidents Ledger Table */}
-      <div className="bg-white rounded-xl border border-slate-300 overflow-hidden shadow-xs">
-        <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="bg-[#10141f] rounded-2xl border border-white/[0.08] overflow-hidden">
+        <div className="p-4 border-b border-white/[0.08] bg-[#151926]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-semibold text-white">
               Mortality Incidents Log
             </h3>
-            <p className="text-xs text-slate-500">
-              Detailed event log with diagnosed cause and bird loss count
+            <p className="text-xs text-slate-400">
+              Detailed event register with diagnosed symptoms and loss count
             </p>
           </div>
-          <span className="text-xs font-bold text-slate-600 font-mono bg-slate-100 px-2.5 py-1 rounded-md self-start sm:self-auto">
+          <span className="text-xs font-mono font-medium text-slate-300 bg-[#0c0f17] border border-white/[0.08] px-2.5 py-1 rounded-lg self-start sm:self-auto">
             {filteredLogs.length} Records
           </span>
         </div>
@@ -774,30 +777,30 @@ export default function MortalityView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-100/70 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <tr className="bg-[#151926]/40 border-b border-white/[0.06] text-[11px] font-medium text-slate-400 uppercase tracking-wider">
                 <th className="py-3 px-4">Date / Time</th>
-                <th className="py-3 px-4">Batch #</th>
+                <th className="py-3 px-4">Batch</th>
                 <th className="py-3 px-4 text-center">Loss Count</th>
                 <th className="py-3 px-4">Diagnosed Cause / Symptoms</th>
                 <th className="py-3 px-4 text-center">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-white/[0.04] text-xs">
               {filteredLogs.length > 0 ? (
                 filteredLogs.map((m) => (
-                  <tr key={m.id} className="hover:bg-slate-50 transition">
-                    <td className="py-3 px-4 text-slate-600 font-mono">
+                  <tr key={m.id} className="hover:bg-white/[0.02] transition">
+                    <td className="py-3 px-4 text-slate-300 font-mono">
                       {formatDateTime(m.date)}
                     </td>
-                    <td className="py-3 px-4 font-black text-slate-900 font-mono">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200 text-[11px] font-bold font-mono">
+                    <td className="py-3 px-4 font-mono">
+                      <span className="badge-rose font-mono text-[11px]">
                         Batch #{m.batch}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-center font-mono font-black text-rose-600 text-sm">
-                      💀 {m.no_of_deaths}
+                    <td className="py-3 px-4 text-center font-mono font-semibold text-rose-400">
+                      {m.no_of_deaths}
                     </td>
-                    <td className="py-3 px-4 font-semibold text-slate-800">
+                    <td className="py-3 px-4 font-medium text-slate-200">
                       {m.reason_of_death}
                     </td>
                     <td className="py-3 px-4 text-center">
@@ -805,8 +808,8 @@ export default function MortalityView({
                         <button
                           type="button"
                           onClick={() => openModal('mortality', m)}
-                          className="p-1.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer"
-                          title="Edit Mortality Record"
+                          className="p-1.5 text-slate-400 hover:text-amber-400 hover:bg-white/[0.06] rounded-lg transition cursor-pointer"
+                          title="Edit"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
@@ -817,7 +820,7 @@ export default function MortalityView({
                               onDeleteMortality(m.id);
                             }
                           }}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
+                          className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-white/[0.06] rounded-lg transition cursor-pointer"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -828,7 +831,7 @@ export default function MortalityView({
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="py-10 text-center text-slate-400">
+                  <td colSpan={5} className="py-10 text-center text-slate-500">
                     No mortality incidents recorded matching current filters.
                   </td>
                 </tr>

@@ -23,6 +23,7 @@ This project follows an **API-First Decoupled Architecture**:
 * **Cross-Origin Security:** `django-cors-headers` configured for seamless local development and production serving.
 * **Database:** SQLite for local instant development, plug-and-play PostgreSQL on cloud deployments via `dj-database-url`.
 * **Localization:** Instant bilingual toggle between English and Tamil (தமிழ்).
+* **Architecture Knowledge Base:** See [PROJECT_MEMORY.md](PROJECT_MEMORY.md) for the complete AI memory, data schemas, and API reference.
 
 ---
 

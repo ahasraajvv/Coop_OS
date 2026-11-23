@@ -118,7 +118,7 @@ export const CUSTOMER_CATEGORIES = {
     labelTa: 'உணவக உரிமையாளர்',
     icon: '🍽️',
     color: 'amber',
-    badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+    badgeClass: 'bg-amber-500/10 text-amber-300 border border-amber-500/25',
     description: 'Hotels, non-veg mess, biryani kitchens, fast food & caterers',
     defaultSubCategories: [
       'Biryani Center',
@@ -135,7 +135,7 @@ export const CUSTOMER_CATEGORIES = {
     labelTa: 'இறைச்சிக் கடை',
     icon: '🔪',
     color: 'rose',
-    badgeClass: 'bg-rose-50 text-rose-900 border-rose-200',
+    badgeClass: 'bg-rose-500/10 text-rose-300 border border-rose-500/25',
     description: 'Chicken retail stalls, dressed carcass cutters & meat marts',
     defaultSubCategories: [
       'Daily Chicken Stall',
@@ -151,7 +151,7 @@ export const CUSTOMER_CATEGORIES = {
     labelTa: 'தனிநபர் நுகர்வோர்',
     icon: '👤',
     color: 'emerald',
-    badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+    badgeClass: 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25',
     description: 'Retail home consumers, farm gate direct buyers & backyard hobbyists',
     defaultSubCategories: [
       'Farm Gate Home Consumer',
@@ -167,7 +167,7 @@ export const CUSTOMER_CATEGORIES = {
     labelTa: 'சந்தை / மொத்த விற்பனை',
     icon: '🏪',
     color: 'blue',
-    badgeClass: 'bg-blue-50 text-blue-900 border-blue-200',
+    badgeClass: 'bg-sky-500/10 text-sky-300 border border-sky-500/25',
     description: 'Weekly shandy/sandhai stalls, wholesale mandi brokers & livestock traders',
     defaultSubCategories: [
       'Weekly Sunday Sandhai / Shandy',
@@ -183,7 +183,7 @@ export const CUSTOMER_CATEGORIES = {
     labelTa: 'வணிக உரிமையாளர்',
     icon: '🏢',
     color: 'purple',
-    badgeClass: 'bg-purple-50 text-purple-900 border-purple-200',
+    badgeClass: 'bg-purple-500/10 text-purple-300 border border-purple-500/25',
     description: 'Commercial poultry farms, resorts, corporate kitchens & hatcheries',
     defaultSubCategories: [
       'Commercial Breeding Farm',

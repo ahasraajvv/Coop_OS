@@ -2,7 +2,57 @@
 // api.js - Enterprise API Service Layer for CoopOS Laptop CRM
 // =========================================================================
 
-const API_BASE = '/api';
+export function getApiBase() {
+  if (typeof window !== 'undefined') {
+    const custom = localStorage.getItem('coopOS_api_base');
+    if (custom && custom.trim()) {
+      let base = custom.trim().replace(/\/$/, '');
+      if (!base.endsWith('/api')) {
+        base = `${base}/api`;
+      }
+      return base;
+    }
+  }
+  return '/api';
+}
+
+export function setApiBase(url) {
+  if (typeof window !== 'undefined') {
+    if (url && url.trim()) {
+      localStorage.setItem('coopOS_api_base', url.trim());
+    } else {
+      localStorage.removeItem('coopOS_api_base');
+    }
+  }
+}
+
+export function getCloudKey() {
+  return getToken();
+}
+
+export function setCloudKey(key) {
+  setToken(key);
+}
+
+export async function testCloudConnection(customBase, customToken) {
+  let base = (customBase && customBase.trim()) ? customBase.trim().replace(/\/$/, '') : getApiBase();
+  if (!base.endsWith('/api')) base = `${base}/api`;
+  const token = customToken !== undefined ? customToken : getToken();
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Token ${token}`;
+
+  const res = await fetch(`${base}/batches/`, { headers });
+  if (!res.ok) {
+    throw new Error(`Cloud responded with status ${res.status}: ${res.statusText}`);
+  }
+  return await res.json();
+}
+
+const API_BASE = {
+  toString() {
+    return getApiBase();
+  }
+};
 
 export function getToken() {
   return localStorage.getItem('coopOS_token');
@@ -20,12 +70,16 @@ export function isAuthenticated() {
   return !!getToken();
 }
 
-function authHeaders() {
+function authHeaders(isFormData = false) {
   const token = getToken();
-  return {
-    'Content-Type': 'application/json',
-    ...(token ? { 'Authorization': `Token ${token}` } : {})
-  };
+  const headers = {};
+  if (!isFormData) {
+    headers['Content-Type'] = 'application/json';
+  }
+  if (token) {
+    headers['Authorization'] = `Token ${token}`;
+  }
+  return headers;
 }
 
 async function handleResponse(response) {
@@ -212,26 +266,28 @@ export async function fetchExpenses() {
 }
 
 export async function createExpense(data) {
+  const isFormData = typeof FormData !== "undefined" && data instanceof FormData;
   const res = await fetch(`${API_BASE}/batch-expenses/`, {
-    method: 'POST',
-    headers: authHeaders(),
-    body: JSON.stringify(data)
+    method: "POST",
+    headers: authHeaders(isFormData),
+    body: isFormData ? data : JSON.stringify(data)
   });
   return await handleResponse(res);
 }
 
 export async function updateExpense(expenseId, data) {
+  const isFormData = typeof FormData !== "undefined" && data instanceof FormData;
   const res = await fetch(`${API_BASE}/batch-expenses/${expenseId}/`, {
-    method: 'PATCH',
-    headers: authHeaders(),
-    body: JSON.stringify(data)
+    method: "PATCH",
+    headers: authHeaders(isFormData),
+    body: isFormData ? data : JSON.stringify(data)
   });
   return await handleResponse(res);
 }
 
 export async function deleteExpense(expenseId) {
   const res = await fetch(`${API_BASE}/batch-expenses/${expenseId}/`, {
-    method: 'DELETE',
+    method: "DELETE",
     headers: authHeaders()
   });
   return await handleResponse(res);
@@ -243,19 +299,21 @@ export async function fetchInfraExpenses() {
 }
 
 export async function createInfraExpense(data) {
+  const isFormData = typeof FormData !== "undefined" && data instanceof FormData;
   const res = await fetch(`${API_BASE}/infra-expenses/`, {
-    method: 'POST',
-    headers: authHeaders(),
-    body: JSON.stringify(data)
+    method: "POST",
+    headers: authHeaders(isFormData),
+    body: isFormData ? data : JSON.stringify(data)
   });
   return await handleResponse(res);
 }
 
 export async function updateInfraExpense(infraId, data) {
+  const isFormData = typeof FormData !== "undefined" && data instanceof FormData;
   const res = await fetch(`${API_BASE}/infra-expenses/${infraId}/`, {
-    method: 'PATCH',
-    headers: authHeaders(),
-    body: JSON.stringify(data)
+    method: "PATCH",
+    headers: authHeaders(isFormData),
+    body: isFormData ? data : JSON.stringify(data)
   });
   return await handleResponse(res);
 }

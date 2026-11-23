@@ -1,16 +1,16 @@
 {
-  "last_synced": "2026-11-11T12:21:50.063437",
-  "checksum_sha256": "dceef276baaf934f08886d98000bd1c6a99ac7585d00bfb3c22b8ebe7e376675",
-  "archive_size_kb": 0.34,
+  "last_synced": "2026-11-22T07:45:27.682931",
+  "checksum_sha256": "112162f3981922487e5df46e1402511abd39e1395db632abb4a2e8a934a3a5c8",
+  "archive_size_kb": 3.62,
   "counts": {
-    "users": 1,
-    "batches": 0,
-    "customers": 0,
-    "batch_expenses": 0,
-    "infra_expenses": 0,
-    "mortalities": 0,
-    "sales": 0,
-    "vaccinations": 0,
-    "total_records": 1
+    "users": 2,
+    "batches": 4,
+    "customers": 6,
+    "batch_expenses": 42,
+    "infra_expenses": 1,
+    "mortalities": 9,
+    "sales": 8,
+    "vaccinations": 30,
+    "total_records": 102
   }
 }

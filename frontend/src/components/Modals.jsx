@@ -88,63 +88,71 @@ export function AddBatchModal({ isOpen, onClose, onSubmit, batches = [], initial
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
-      <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-          <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-emerald-700" />
-            <h3 className="text-sm font-extrabold text-slate-900">
-              {isEditing ? `Edit Flock Batch #${batchNo}` : 'Add New Commercial Flock Batch'}
-            </h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print animate-fade-in">
+      <div className="bg-[#10141f] rounded-2xl max-w-md w-full shadow-2xl border border-white/[0.08] overflow-hidden">
+        <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between bg-[#151926]/70">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <Layers className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-white tracking-tight">
+                {isEditing ? `Edit Flock Batch #${batchNo}` : 'Add New Commercial Flock'}
+              </h3>
+              <p className="text-[11px] text-slate-400">Record flock placement and seed investment</p>
+            </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button 
+            onClick={onClose} 
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="p-5 space-y-4 text-xs">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Batch Number *</label>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Batch Number *</label>
               <input
                 type="number"
                 required
                 disabled={isEditing}
                 value={batchNo}
                 onChange={(e) => setBatchNo(e.target.value)}
-                className={`w-full border rounded-xl p-2.5 font-mono font-bold ${
+                className={`w-full border rounded-xl px-3 py-2 font-mono text-xs transition ${
                   isEditing
-                    ? 'bg-slate-100 text-slate-500 border-slate-200'
-                    : 'bg-slate-50 text-slate-800 border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500'
+                    ? 'bg-[#151926] text-slate-400 border-white/[0.06] cursor-not-allowed'
+                    : 'bg-[#0c0f17] text-white border-white/[0.08] focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20'
                 }`}
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Start Date *</label>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Placement Date *</label>
               <input
                 type="date"
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono text-xs text-white focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Day-old Chicks Count *</label>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Chicks Count *</label>
               <input
                 type="number"
                 min="1"
                 required
                 value={noOfChicks}
                 onChange={(e) => setNoOfChicks(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-medium text-white focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition"
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Purchase Cost (₹) *</label>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Purchase Cost (₹) *</label>
               <input
                 type="number"
                 step="0.01"
@@ -152,18 +160,32 @@ export function AddBatchModal({ isOpen, onClose, onSubmit, batches = [], initial
                 required
                 value={buyingPrice}
                 onChange={(e) => setBuyingPrice(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-semibold text-emerald-400 focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition"
               />
             </div>
           </div>
 
-          <div className="pt-2">
+          <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between text-[11px]">
+            <span className="text-slate-400">Cost per chick:</span>
+            <span className="font-mono font-semibold text-white">
+              {noOfChicks && buyingPrice ? `₹${(buyingPrice / noOfChicks).toFixed(2)} / bird` : '—'}
+            </span>
+          </div>
+
+          <div className="pt-2 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 py-2.5 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 font-medium text-xs transition cursor-pointer"
+            >
+              Cancel
+            </button>
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold py-3 rounded-xl shadow-xs transition text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-medium py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-emerald-950/40 disabled:opacity-50"
             >
-              <span>{loading ? 'Saving Batch...' : isEditing ? 'Update Batch Details' : 'Save Flock Batch Entry'}</span>
+              <span>{loading ? 'Saving...' : isEditing ? 'Update Batch' : 'Add Flock'}</span>
             </button>
           </div>
         </form>
@@ -377,47 +399,47 @@ export function CreateSaleModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto no-print">
-      <div className="bg-white rounded-3xl max-w-6xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4 overflow-y-auto no-print animate-fade-in">
+      <div className="bg-[#10141f] rounded-2xl max-w-6xl w-full shadow-2xl border border-white/[0.08] overflow-hidden my-auto">
         
         {/* ================= MODAL HEADER BAR ================= */}
-        <div className="px-5 py-3.5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800">
+        <div className="px-5 py-3.5 bg-[#151926]/80 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center font-black text-white text-base shadow-sm">
-              <Scale className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center font-bold text-emerald-400 text-base">
+              <Scale className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-extrabold tracking-tight text-white">
-                  {isEditing ? `Edit Commercial Bird Sale #INV-${initialData.id}` : 'Farm Gate Weigh-Bridge & Sales Dispatch Board'}
+                <h2 className="text-sm font-semibold tracking-tight text-white">
+                  {isEditing ? `Edit Commercial Sale #INV-${initialData.id}` : 'Farm Gate Weighbridge & Sales Dispatch'}
                 </h2>
-                <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full">
+                <span className="badge-emerald font-mono text-[10px]">
                   {isEditing ? `#INV-${initialData.id}` : '#INV-Draft'}
                 </span>
               </div>
               <p className="text-[11px] text-slate-400">
-                V.V.A பெருவிடை நாட்டுக்கோழி பண்ணை • Point of Sale Workstation
+                V.V.A Commercial Poultry Farm • Dispatch &amp; Point of Sale
               </p>
             </div>
           </div>
 
           {/* Quick Flock Status Capsule & Modal Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {remainingChicks !== undefined && (
-              <div className="flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl">
+              <div className="flex items-center gap-2 bg-[#0c0f17] border border-white/[0.08] px-3 py-1.5 rounded-xl">
                 <Warehouse className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-[11px] text-slate-300">Flock In Shed:</span>
-                <strong className="text-xs font-mono font-black text-emerald-400">
+                <span className="text-[11px] text-slate-400">Live in Shed:</span>
+                <strong className="text-xs font-mono font-semibold text-emerald-400">
                   {remainingChicks} birds
                 </strong>
-                <span className="text-[10px] text-slate-500">(Batch #{batch})</span>
+                <span className="text-[10px] text-slate-400 font-mono">(Batch #{batch})</span>
               </div>
             )}
             <button
               type="button"
               onClick={handleReset}
-              className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-slate-800 transition flex items-center gap-1 cursor-pointer"
-              title="Reset fields to defaults"
+              className="text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/[0.06] transition flex items-center gap-1 cursor-pointer"
+              title="Reset fields"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -425,7 +447,7 @@ export function CreateSaleModal({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
               title="Close (Esc)"
             >
               <X className="w-4 h-4" />
@@ -434,17 +456,17 @@ export function CreateSaleModal({
         </div>
 
         {/* ================= 2-WING HORIZONTAL BOARD BODY ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
           
           {/* ================= LEFT WING: ERGONOMIC HORIZONTAL INPUT WORKSTATION (8 Cols) ================= */}
-          <form onSubmit={handleSubmit} className="lg:col-span-8 p-4 sm:p-5 space-y-3 bg-slate-50/50 text-xs">
+          <form onSubmit={handleSubmit} className="lg:col-span-8 p-4 sm:p-5 space-y-3 bg-[#0a0d14] text-xs">
             
             {/* SECTION 1: FLOCK SCOPE & SALE PURPOSE ROW */}
-            <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-xs space-y-2">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                <span className="font-extrabold text-[11px] uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-black">1</span>
-                  <span>Flock Scope &amp; Sale Purpose (நோக்கம் &amp; தொகுதி) *</span>
+            <div className="bg-[#10141f] p-3.5 rounded-xl border border-white/[0.06] space-y-2.5">
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
+                <span className="font-semibold text-[11px] uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-[10px] font-bold">1</span>
+                  <span>Flock Scope &amp; Sale Purpose</span>
                 </span>
                 <span className="text-[10px] text-slate-400 font-mono">Step 1 of 4</span>
               </div>
@@ -452,16 +474,16 @@ export function CreateSaleModal({
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 {/* Batch Selection */}
                 <div className="sm:col-span-4">
-                  <label className="block font-bold text-slate-700 mb-1 text-[10.5px]">Select Flock / Batch *</label>
+                  <label className="block font-medium text-slate-300 mb-1 text-[11px]">Select Flock / Batch *</label>
                   <select
                     required
                     value={batch}
                     onChange={(e) => setBatch(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 font-bold text-slate-800 text-xs focus:ring-2 focus:ring-emerald-500 focus:bg-white transition cursor-pointer"
+                    className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-medium text-white text-xs focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition cursor-pointer"
                   >
-                    <option value="">-- Choose Batch --</option>
+                    <option value="" className="bg-[#10141f] text-slate-400">-- Choose Batch --</option>
                     {batches.map((b) => (
-                      <option key={b.batch_no} value={b.batch_no}>
+                      <option key={b.batch_no} value={b.batch_no} className="bg-[#10141f] text-white">
                         Batch #{b.batch_no} ({b.no_of_chicks} chicks)
                       </option>
                     ))}
@@ -470,42 +492,42 @@ export function CreateSaleModal({
 
                 {/* Dispatch Date */}
                 <div className="sm:col-span-3">
-                  <label className="block font-bold text-slate-700 mb-1 text-[10.5px]">Dispatch Date *</label>
+                  <label className="block font-medium text-slate-300 mb-1 text-[11px]">Dispatch Date *</label>
                   <input
                     type="date"
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 font-mono font-bold text-slate-800 text-xs focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+                    className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono text-white text-xs focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition"
                   />
                 </div>
 
                 {/* Purpose Selector (Meat vs Breeding) */}
                 <div className="sm:col-span-5">
-                  <label className="block font-bold text-slate-700 mb-1 text-[10.5px]">Sale Purpose / Billing Mode *</label>
-                  <div className="grid grid-cols-2 gap-1 p-0.5 bg-slate-100 rounded-xl border border-slate-200">
+                  <label className="block font-medium text-slate-300 mb-1 text-[11px]">Sale Purpose *</label>
+                  <div className="grid grid-cols-2 gap-1 p-1 bg-[#0c0f17] rounded-xl border border-white/[0.08]">
                     <button
                       type="button"
                       onClick={() => setSaleType('meat')}
-                      className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg font-bold text-xs transition cursor-pointer ${
+                      className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg font-medium text-xs transition cursor-pointer ${
                         saleType === 'meat'
-                          ? 'bg-rose-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                          : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      <span>🥩</span>
+                      <span className="w-2 h-2 rounded-full bg-rose-400"></span>
                       <span>Meat (₹/kg)</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setSaleType('breeding')}
-                      className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg font-bold text-xs transition cursor-pointer ${
+                      className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg font-medium text-xs transition cursor-pointer ${
                         saleType === 'breeding'
-                          ? 'bg-amber-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                          : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      <span>🐣</span>
+                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span>Breeding (₹/bird)</span>
                     </button>
                   </div>
@@ -514,17 +536,17 @@ export function CreateSaleModal({
             </div>
 
             {/* SECTION 2: BUYER & CUSTOMER ROW */}
-            <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-xs space-y-2">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                <span className="font-extrabold text-[11px] uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-black">2</span>
-                  <span>Buyer Profile &amp; CRM Account (வாடிக்கையாளர்)</span>
+            <div className="bg-[#10141f] p-3.5 rounded-xl border border-white/[0.06] space-y-2.5">
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
+                <span className="font-semibold text-[11px] uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-[10px] font-bold">2</span>
+                  <span>Buyer Profile &amp; CRM Account</span>
                 </span>
                 {openQuickCustomerModal && (
                   <button
                     type="button"
                     onClick={openQuickCustomerModal}
-                    className="text-[10.5px] font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 cursor-pointer"
+                    className="text-[11px] font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-1 cursor-pointer"
                   >
                     <UserPlus className="w-3 h-3" />
                     <span>+ Quick Add Buyer</span>
@@ -535,19 +557,19 @@ export function CreateSaleModal({
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 {/* Customer Dropdown */}
                 <div className="sm:col-span-7">
-                  <label className="block font-bold text-slate-700 mb-1 text-[10.5px]">Customer / Account Name</label>
+                  <label className="block font-medium text-slate-300 mb-1 text-[11px]">Customer / Account</label>
                   <select
                     value={customer}
                     onChange={(e) => setCustomer(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 font-bold text-slate-800 text-xs focus:ring-2 focus:ring-emerald-500 focus:bg-white transition cursor-pointer"
+                    className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-medium text-white text-xs focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition cursor-pointer"
                   >
-                    <option value="">👤 Farm Gate Walk-in Cash Buyer (Retail Counter)</option>
+                    <option value="" className="bg-[#10141f] text-slate-400">Farm Gate Walk-in Cash Buyer (Retail Counter)</option>
                     {customers.map((c) => {
                       const catInfo = CUSTOMER_CATEGORIES[c.category] || CUSTOMER_CATEGORIES.individual;
                       const subStr = c.sub_category ? ` • ${c.sub_category}` : '';
                       return (
-                        <option key={c.customer_id} value={c.customer_id}>
-                          {catInfo.icon} {c.customer_name} ({catInfo.label}{subStr}) {c.contact_number ? `— ${c.contact_number}` : ''}
+                        <option key={c.customer_id} value={c.customer_id} className="bg-[#10141f] text-white">
+                          {c.customer_name} ({catInfo.label}{subStr}) {c.contact_number ? `— ${c.contact_number}` : ''}
                         </option>
                       );
                     })}
@@ -556,21 +578,21 @@ export function CreateSaleModal({
 
                 {/* Customer Meta Info Pill */}
                 <div className="sm:col-span-5">
-                  <label className="block font-bold text-slate-500 mb-1 text-[10.5px]">Tier / Price Category</label>
-                  <div className="p-1.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
-                    <span className="text-slate-700 font-medium truncate">
+                  <label className="block font-medium text-slate-400 mb-1 text-[11px]">Buyer Category</label>
+                  <div className="px-3 py-2 bg-[#0c0f17] border border-white/[0.08] rounded-xl flex items-center justify-between text-xs">
+                    <span className="text-slate-300 font-medium truncate">
                       {selectedCustomer ? (
-                        <span className="flex items-center gap-1">
-                          <span>{selectedCustomerCategory?.icon}</span>
+                        <span className="flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                           <span>{selectedCustomerCategory?.label || 'Account'}</span>
                           {selectedCustomer.sub_category && <span className="text-slate-400">• {selectedCustomer.sub_category}</span>}
                         </span>
                       ) : (
-                        'Walk-In Counter Buyer'
+                        'Walk-In Counter'
                       )}
                     </span>
-                    <span className="font-mono text-[10px] font-bold text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded whitespace-nowrap">
-                      {selectedCustomer?.contact_number ? selectedCustomer.contact_number : 'Cash Counter'}
+                    <span className="font-mono text-[10px] text-slate-400">
+                      {selectedCustomer?.contact_number || 'Cash'}
                     </span>
                   </div>
                 </div>
@@ -578,78 +600,76 @@ export function CreateSaleModal({
             </div>
 
             {/* SECTION 3: WEIGHBRIDGE & FLOCK TALLY ROW */}
-            <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-xs space-y-2">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                <span className="font-extrabold text-[11px] uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-black">3</span>
-                  <span>Weigh-Bridge &amp; Head-Count Metrics (எடை &amp; எண்ணிக்கைகள்)</span>
+            <div className="bg-[#10141f] p-3.5 rounded-xl border border-white/[0.06] space-y-2.5">
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
+                <span className="font-semibold text-[11px] uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-[10px] font-bold">3</span>
+                  <span>Weighbridge &amp; Head Count Metrics</span>
                 </span>
-                <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                  Certified Weighing
+                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                  Certified
                 </span>
               </div>
 
               {/* 4 Horizontal Metric Columns Side-by-Side */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {/* Hens Input */}
-                <div className="p-2 bg-slate-50/70 border border-slate-200 rounded-xl space-y-0.5">
-                  <label className="block font-bold text-slate-700 text-[10.5px]">Hens (பெட்டை)</label>
+                <div className="p-2.5 bg-[#0c0f17] border border-white/[0.08] rounded-xl space-y-1">
+                  <label className="block font-medium text-slate-300 text-[11px]">Hens (பெட்டை)</label>
                   <input
                     type="number"
                     min="0"
                     value={hens}
                     onChange={(e) => setHens(e.target.value)}
-                    className="w-full bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-black text-slate-900 text-xs text-center focus:ring-2 focus:ring-emerald-500"
+                    className="w-full bg-[#151926] border border-white/[0.08] rounded-lg p-1.5 font-mono font-semibold text-white text-xs text-center focus:border-emerald-500/50 focus:outline-none"
                   />
-                  <p className="text-[9.5px] text-slate-400 text-center font-medium">Female birds</p>
+                  <p className="text-[10px] text-slate-400 text-center">Female</p>
                 </div>
 
                 {/* Roosters Input */}
-                <div className="p-2 bg-slate-50/70 border border-slate-200 rounded-xl space-y-0.5">
-                  <label className="block font-bold text-slate-700 text-[10.5px]">Roosters (சேவல்)</label>
+                <div className="p-2.5 bg-[#0c0f17] border border-white/[0.08] rounded-xl space-y-1">
+                  <label className="block font-medium text-slate-300 text-[11px]">Roosters (சேவல்)</label>
                   <input
                     type="number"
                     min="0"
                     value={roosters}
                     onChange={(e) => setRoosters(e.target.value)}
-                    className="w-full bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-black text-slate-900 text-xs text-center focus:ring-2 focus:ring-emerald-500"
+                    className="w-full bg-[#151926] border border-white/[0.08] rounded-lg p-1.5 font-mono font-semibold text-white text-xs text-center focus:border-emerald-500/50 focus:outline-none"
                   />
-                  <p className="text-[9.5px] text-slate-400 text-center font-medium">Male birds</p>
+                  <p className="text-[10px] text-slate-400 text-center">Male</p>
                 </div>
 
                 {/* Total Birds Count */}
-                <div className="p-2 bg-emerald-50/50 border border-emerald-200 rounded-xl space-y-0.5 text-center">
-                  <span className="block font-bold text-emerald-900 text-[10.5px]">Total Head Count</span>
-                  <div className="font-mono font-black text-base text-emerald-800 pt-0.5">{totalBirds}</div>
-                  <p className="text-[9.5px] text-emerald-700 font-medium">Birds Dispatched</p>
+                <div className="p-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl space-y-1 text-center">
+                  <span className="block font-medium text-emerald-400 text-[11px]">Total Head Count</span>
+                  <div className="font-mono font-semibold text-base text-emerald-300">{totalBirds}</div>
+                  <p className="text-[10px] text-emerald-400/70">Dispatched</p>
                 </div>
 
                 {/* Live Shed Balance Impact */}
-                <div className="p-2 bg-slate-100/70 border border-slate-200 rounded-xl space-y-0.5 text-center">
-                  <span className="block font-bold text-slate-600 text-[10.5px]">Remaining in Shed</span>
-                  <div className="font-mono font-black text-base text-slate-800 pt-0.5">
+                <div className="p-2.5 bg-[#0c0f17] border border-white/[0.08] rounded-xl space-y-1 text-center">
+                  <span className="block font-medium text-slate-400 text-[11px]">Remaining in Shed</span>
+                  <div className="font-mono font-semibold text-base text-slate-200">
                     {remainingInShed !== null ? remainingInShed : '—'}
                   </div>
-                  <p className="text-[9.5px] text-slate-500 font-medium">After this dispatch</p>
+                  <p className="text-[10px] text-slate-400">After dispatch</p>
                 </div>
               </div>
 
               {/* Dynamic Weight & Rate Fields */}
               {saleType === 'meat' ? (
-                <div className="p-2.5 bg-rose-50/50 border border-rose-200 rounded-xl space-y-1.5">
-                  <div className="flex items-center justify-between text-[10.5px] font-bold text-rose-900">
-                    <span className="flex items-center gap-1.5">
-                      <span>🥩</span> Meat Weighbridge Measurements &amp; Rate
-                    </span>
-                    <span className="font-mono font-normal text-slate-600 text-[10px]">
-                      Average Bird Weight: <b className="text-rose-900 font-mono">{avgWeightPerBird ? `${avgWeightPerBird} kg / bird` : '—'}</b>
+                <div className="p-3 bg-rose-500/[0.06] border border-rose-500/20 rounded-xl space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-medium text-rose-300">
+                    <span>Meat Weighbridge &amp; Pricing</span>
+                    <span className="font-mono text-slate-400 text-[10px]">
+                      Avg weight: <b className="text-rose-300">{avgWeightPerBird ? `${avgWeightPerBird} kg / bird` : '—'}</b>
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-0.5">
                     {/* Total Net Weight */}
                     <div>
-                      <label className="block font-bold text-slate-700 mb-0.5 text-[10.5px]">Total Net Weight (Kg) *</label>
+                      <label className="block font-medium text-slate-300 mb-1 text-[10.5px]">Total Weight (Kg) *</label>
                       <div className="relative">
                         <input
                           type="number"
@@ -658,15 +678,15 @@ export function CreateSaleModal({
                           placeholder="e.g. 42.0"
                           value={kg}
                           onChange={(e) => setKg(e.target.value)}
-                          className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-black text-slate-900 text-xs focus:ring-2 focus:ring-rose-500"
+                          className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-medium text-white text-xs focus:border-rose-500/50 focus:outline-none"
                         />
-                        <span className="absolute inset-y-0 right-2.5 flex items-center font-bold text-slate-400 text-[11px]">KG</span>
+                        <span className="absolute inset-y-0 right-3 flex items-center font-mono text-slate-400 text-[10px]">KG</span>
                       </div>
                     </div>
 
                     {/* Market Rate per Kg */}
                     <div>
-                      <label className="block font-bold text-slate-700 mb-0.5 text-[10.5px]">Market Rate (₹ / Kg) *</label>
+                      <label className="block font-medium text-slate-300 mb-1 text-[10.5px]">Market Rate (₹ / Kg) *</label>
                       <div className="relative">
                         <input
                           type="number"
@@ -675,37 +695,35 @@ export function CreateSaleModal({
                           placeholder="e.g. 215"
                           value={pricePerKg}
                           onChange={(e) => setPricePerKg(e.target.value)}
-                          className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-black text-slate-900 text-xs focus:ring-2 focus:ring-rose-500"
+                          className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-medium text-white text-xs focus:border-rose-500/50 focus:outline-none"
                         />
-                        <span className="absolute inset-y-0 right-2.5 flex items-center font-bold text-slate-400 text-[11px]">₹ / kg</span>
+                        <span className="absolute inset-y-0 right-3 flex items-center font-mono text-slate-400 text-[10px]">₹ / kg</span>
                       </div>
                     </div>
 
                     {/* Live Computed Realization */}
-                    <div className="bg-white p-2 rounded-xl border border-rose-200 flex flex-col justify-center">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase">Live Realization</span>
-                      <div className="font-mono font-black text-base text-rose-900">
+                    <div className="bg-[#0c0f17] p-2.5 rounded-xl border border-rose-500/20 flex flex-col justify-center">
+                      <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Live Realization</span>
+                      <div className="font-mono font-semibold text-base text-rose-300">
                         {amount ? formatCurrency(amount) : '₹0.00'}
                       </div>
-                      <span className="text-[9.5px] text-slate-400 font-mono">
+                      <span className="text-[10px] text-slate-400 font-mono">
                         {kg && pricePerKg ? `${kg} kg × ₹${pricePerKg}` : 'Pending inputs'}
                       </span>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="p-2.5 bg-amber-50/50 border border-amber-200 rounded-xl space-y-1.5">
-                  <div className="flex items-center justify-between text-[10.5px] font-bold text-amber-900">
-                    <span className="flex items-center gap-1.5">
-                      <span>🐣</span> Breeding Stock Selected Head Pricing
-                    </span>
-                    <span className="font-mono font-normal text-slate-600 text-[10px]">Premium Breeder Stock</span>
+                <div className="p-3 bg-amber-500/[0.06] border border-amber-500/20 rounded-xl space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-medium text-amber-300">
+                    <span>Breeding Stock Pricing</span>
+                    <span className="font-mono text-slate-400 text-[10px]">Per head basis</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-0.5">
                     {/* Price per Bird */}
                     <div>
-                      <label className="block font-bold text-slate-700 mb-0.5 text-[10.5px]">Price Per Head (₹ / Bird) *</label>
+                      <label className="block font-medium text-slate-300 mb-1 text-[10.5px]">Price Per Bird (₹) *</label>
                       <div className="relative">
                         <input
                           type="number"
@@ -714,15 +732,15 @@ export function CreateSaleModal({
                           placeholder="e.g. 650"
                           value={pricePerBird}
                           onChange={(e) => setPricePerBird(e.target.value)}
-                          className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-black text-slate-900 text-xs focus:ring-2 focus:ring-amber-500"
+                          className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-medium text-white text-xs focus:border-amber-500/50 focus:outline-none"
                         />
-                        <span className="absolute inset-y-0 right-2.5 flex items-center font-bold text-slate-400 text-[11px]">₹ / bird</span>
+                        <span className="absolute inset-y-0 right-3 flex items-center font-mono text-slate-400 text-[10px]">₹ / bird</span>
                       </div>
                     </div>
 
                     {/* Optional Weight */}
                     <div>
-                      <label className="block font-bold text-slate-700 mb-0.5 text-[10.5px]">Recorded Weight (Kg, Optional)</label>
+                      <label className="block font-medium text-slate-300 mb-1 text-[10.5px]">Weight (Kg, Optional)</label>
                       <div className="relative">
                         <input
                           type="number"
@@ -731,19 +749,19 @@ export function CreateSaleModal({
                           placeholder="e.g. 38.5"
                           value={kg}
                           onChange={(e) => setKg(e.target.value)}
-                          className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-medium text-slate-700 text-xs focus:ring-2 focus:ring-amber-500"
+                          className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono text-white text-xs focus:border-amber-500/50 focus:outline-none"
                         />
-                        <span className="absolute inset-y-0 right-2.5 flex items-center font-bold text-slate-400 text-[11px]">KG</span>
+                        <span className="absolute inset-y-0 right-3 flex items-center font-mono text-slate-400 text-[10px]">KG</span>
                       </div>
                     </div>
 
                     {/* Live Computed Realization */}
-                    <div className="bg-white p-2 rounded-xl border border-amber-200 flex flex-col justify-center">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase">Live Realization</span>
-                      <div className="font-mono font-black text-base text-amber-900">
+                    <div className="bg-[#0c0f17] p-2.5 rounded-xl border border-amber-500/20 flex flex-col justify-center">
+                      <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Live Realization</span>
+                      <div className="font-mono font-semibold text-base text-amber-300">
                         {amount ? formatCurrency(amount) : '₹0.00'}
                       </div>
-                      <span className="text-[9.5px] text-slate-400 font-mono">
+                      <span className="text-[10px] text-slate-400 font-mono">
                         {totalBirds > 0 && pricePerBird ? `${totalBirds} birds × ₹${pricePerBird}` : 'Pending inputs'}
                       </span>
                     </div>
@@ -753,49 +771,49 @@ export function CreateSaleModal({
             </div>
 
             {/* SECTION 4: PAYMENT METHOD & FINAL SETTLEMENT ROW */}
-            <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-xs space-y-2">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                <span className="font-extrabold text-[11px] uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-[10px] font-black">4</span>
-                  <span>Payment Settlement &amp; Billing (கட்டண முறை) *</span>
+            <div className="bg-[#10141f] p-3.5 rounded-xl border border-white/[0.06] space-y-2.5">
+              <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
+                <span className="font-semibold text-[11px] uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-[10px] font-bold">4</span>
+                  <span>Payment Settlement &amp; Billing</span>
                 </span>
-                <span className="text-[10px] text-emerald-700 font-bold">Instant Invoice Generation</span>
+                <span className="text-[10px] text-emerald-400 font-medium">Instant Invoice</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 {/* Payment Mode Selector */}
                 <div className="sm:col-span-6">
-                  <label className="block font-bold text-slate-700 mb-1 text-[10.5px]">Payment Mode *</label>
+                  <label className="block font-medium text-slate-300 mb-1 text-[10.5px]">Payment Mode *</label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setPaymentMethod('cash')}
-                      className={`flex items-center gap-2 p-2 rounded-xl border-2 transition text-left cursor-pointer ${
+                      className={`flex items-center gap-2.5 p-2 rounded-xl border transition text-left cursor-pointer ${
                         paymentMethod === 'cash'
-                          ? 'border-emerald-500 bg-emerald-50/70 text-slate-900 shadow-xs'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                          ? 'border-emerald-500/40 bg-emerald-500/10 text-white'
+                          : 'border-white/[0.08] bg-[#0c0f17] text-slate-300 hover:border-white/[0.12]'
                       }`}
                     >
-                      <span className="text-lg">💵</span>
+                      <span className="text-base">💵</span>
                       <div>
-                        <div className="font-bold text-xs text-emerald-950">Cash (ரொக்கம்)</div>
-                        <div className="text-[9.5px] text-emerald-700">Direct Hand Cash</div>
+                        <div className="font-medium text-xs text-white">Cash</div>
+                        <div className="text-[10px] text-emerald-400">Direct Hand Cash</div>
                       </div>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setPaymentMethod('gpay')}
-                      className={`flex items-center gap-2 p-2 rounded-xl border-2 transition text-left cursor-pointer ${
+                      className={`flex items-center gap-2.5 p-2 rounded-xl border transition text-left cursor-pointer ${
                         paymentMethod === 'gpay'
-                          ? 'border-blue-500 bg-blue-50/70 text-slate-900 shadow-xs'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                          ? 'border-sky-500/40 bg-sky-500/10 text-white'
+                          : 'border-white/[0.08] bg-[#0c0f17] text-slate-300 hover:border-white/[0.12]'
                       }`}
                     >
-                      <span className="text-lg">📱</span>
+                      <span className="text-base">📱</span>
                       <div>
-                        <div className="font-bold text-xs text-slate-800">GPay / UPI (ஜிபே)</div>
-                        <div className="text-[9.5px] text-slate-500">Digital Transfer</div>
+                        <div className="font-medium text-xs text-white">UPI / GPay</div>
+                        <div className="text-[10px] text-slate-400">Digital Transfer</div>
                       </div>
                     </button>
                   </div>
@@ -804,13 +822,13 @@ export function CreateSaleModal({
                 {/* Final Total Amount Input */}
                 <div className="sm:col-span-6 flex flex-col justify-end space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="font-bold text-slate-700 text-[10.5px]">Total Sale Value (₹) *</label>
-                    <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">
+                    <label className="font-medium text-slate-300 text-[10.5px]">Total Value (₹) *</label>
+                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded font-medium">
                       {saleType === 'meat' && kg && amount && parseFloat(kg) > 0
-                        ? `Rate: ₹${(parseFloat(amount) / parseFloat(kg)).toFixed(2)}/kg`
+                        ? `₹${(parseFloat(amount) / parseFloat(kg)).toFixed(2)}/kg`
                         : saleType === 'breeding' && totalBirds > 0 && amount
-                        ? `Rate: ₹${(parseFloat(amount) / totalBirds).toFixed(2)}/bird`
-                        : 'Auto-Calculated'}
+                        ? `₹${(parseFloat(amount) / totalBirds).toFixed(2)}/bird`
+                        : 'Calculated'}
                     </span>
                   </div>
                   <div className="relative">
@@ -822,19 +840,19 @@ export function CreateSaleModal({
                       placeholder="e.g. 9500"
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 font-mono font-black text-lg text-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-500"
+                      className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-semibold text-lg text-emerald-400 focus:border-emerald-500/50 focus:outline-none"
                     />
-                    <span className="absolute inset-y-0 right-3 flex items-center font-bold text-emerald-800 text-xs">INR ₹</span>
+                    <span className="absolute inset-y-0 right-3 flex items-center font-mono text-emerald-400 text-xs">INR</span>
                   </div>
                 </div>
               </div>
 
               {/* ACTION BUTTONS ROW */}
-              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-slate-500 text-[10.5px]">
+              <div className="pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
                   <Keyboard className="w-3.5 h-3.5 text-slate-400" />
                   <span>
-                    Press <kbd className="px-1 py-0.5 bg-slate-200 rounded text-slate-700 font-mono text-[9px] font-bold">Enter</kbd> to save &bull; <kbd className="px-1 py-0.5 bg-slate-200 rounded text-slate-700 font-mono text-[9px] font-bold">Esc</kbd> to exit
+                    Press <kbd className="px-1.5 py-0.5 bg-white/[0.06] rounded text-slate-300 font-mono text-[10px]">Enter</kbd> to save &bull; <kbd className="px-1.5 py-0.5 bg-white/[0.06] rounded text-slate-300 font-mono text-[10px]">Esc</kbd> to exit
                   </span>
                 </div>
 
@@ -842,17 +860,17 @@ export function CreateSaleModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold transition text-xs cursor-pointer"
+                    className="px-4 py-2 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 font-medium transition text-xs cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition text-xs flex items-center gap-1.5 shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition text-xs flex items-center gap-1.5 shadow-sm shadow-emerald-950/40 active:scale-[0.98] cursor-pointer disabled:opacity-50"
                   >
                     <Check className="w-4 h-4" />
-                    <span>{loading ? 'Saving...' : isEditing ? 'Update Sale Details' : 'Confirm Sale & Update Shed'}</span>
+                    <span>{loading ? 'Saving...' : isEditing ? 'Update Sale' : 'Confirm Sale'}</span>
                   </button>
                 </div>
               </div>
@@ -861,35 +879,34 @@ export function CreateSaleModal({
           </form>
 
           {/* ================= RIGHT WING: REAL-TIME LIVE INVOICE DOCKET PREVIEW (4 Cols) ================= */}
-          <div className="lg:col-span-4 p-4 sm:p-5 bg-slate-100/70 flex flex-col justify-between space-y-3">
+          <div className="lg:col-span-4 p-4 sm:p-5 bg-[#0a0d14] flex flex-col justify-between space-y-3">
             
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="font-extrabold text-[11px] uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                  <Receipt className="w-3.5 h-3.5 text-emerald-700" />
-                  <span>Live Weigh-Slip &amp; Tax Invoice</span>
+                <span className="font-semibold text-[11px] uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <Receipt className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Live Weigh-Slip</span>
                 </span>
-                <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[9.5px] font-bold px-2 py-0.5 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                  Real-Time Sync
+                <span className="badge-emerald font-mono text-[10px]">
+                  Real-Time
                 </span>
               </div>
 
               {/* TICKET / SLIP SIMULATION CARD */}
-              <div className="bg-white rounded-2xl border border-slate-300 p-3.5 shadow-sm space-y-2.5 font-mono text-[10.5px]">
+              <div className="bg-[#10141f] rounded-xl border border-white/[0.08] p-4 shadow-xl space-y-3 font-mono text-[11px]">
                 
                 {/* Farm Gate Header */}
-                <div className="text-center pb-1.5 border-b border-dashed border-slate-300">
-                  <div className="font-sans font-black text-slate-900 text-xs tracking-tight">V.V.A பெருவிடை பண்ணை</div>
-                  <div className="text-[9px] text-slate-500 font-sans">Farm Gate Commercial Sales Register</div>
+                <div className="text-center pb-2 border-b border-dashed border-white/[0.12]">
+                  <div className="font-sans font-bold text-white text-xs tracking-tight">V.V.A பெருவிடை பண்ணை</div>
+                  <div className="text-[10px] text-slate-400 font-sans">Farm Gate Commercial Sales Register</div>
                   <div className="text-[9px] text-slate-400 font-mono mt-0.5">GST / Farm Reg: TN-AGRI-0428</div>
                 </div>
 
                 {/* Invoice Meta */}
-                <div className="flex justify-between text-[10px] text-slate-600 pb-1 border-b border-slate-200">
+                <div className="flex justify-between text-[10px] text-slate-400 pb-1.5 border-b border-white/[0.06]">
                   <div>
                     <span>Invoice: </span>
-                    <strong className="text-slate-900">#{isEditing ? `INV-${initialData.id}` : 'INV-DRAFT'}</strong>
+                    <strong className="text-white font-mono">#{isEditing ? `INV-${initialData.id}` : 'INV-DRAFT'}</strong>
                   </div>
                   <div>
                     <span>{date ? formatDate(date) : formatDate(new Date())}</span>
@@ -898,11 +915,11 @@ export function CreateSaleModal({
 
                 {/* Customer Details */}
                 <div className="space-y-0.5 font-sans">
-                  <div className="text-[9.5px] uppercase font-bold text-slate-400">Buyer Account</div>
-                  <div className="font-bold text-slate-900 text-xs">
+                  <div className="text-[10px] uppercase font-medium text-slate-400">Buyer Account</div>
+                  <div className="font-semibold text-white text-xs">
                     {selectedCustomer ? selectedCustomer.customer_name : 'Farm-Gate Walk-In Cash Buyer'}
                   </div>
-                  <div className="text-[9.5px] text-slate-500 font-mono">
+                  <div className="text-[10px] text-slate-400 font-mono">
                     {selectedCustomer?.contact_number || (selectedCustomerCategory?.label ? `${selectedCustomerCategory.label} Counter` : 'Retail Counter Sale')}
                   </div>
                 </div>
@@ -911,30 +928,30 @@ export function CreateSaleModal({
                 <div className="pt-0.5">
                   <table className="w-full text-left border-collapse text-[10px]">
                     <thead>
-                      <tr className="border-b border-slate-300 text-slate-500 font-bold">
-                        <th className="py-0.5">Description</th>
-                        <th className="py-0.5 text-center">Qty</th>
-                        <th className="py-0.5 text-right">Rate</th>
-                        <th className="py-0.5 text-right">Total</th>
+                      <tr className="border-b border-white/[0.08] text-slate-400 font-medium">
+                        <th className="py-1">Description</th>
+                        <th className="py-1 text-center">Qty</th>
+                        <th className="py-1 text-right">Rate</th>
+                        <th className="py-1 text-right">Total</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-white/[0.04]">
                       <tr>
-                        <td className="py-1 font-sans">
-                          <div className="font-bold text-slate-800">
-                            {selectedBatchObj ? `Batch #${batch}` : `Batch #${batch}`}
+                        <td className="py-1.5 font-sans">
+                          <div className="font-medium text-slate-200">
+                            Batch #{batch}
                           </div>
-                          <div className="text-[9px] text-slate-500 font-mono">
-                            {saleType === 'meat' ? `Meat (${totalBirds} birds: ${hens}H/${roosters}R)` : `Breeding (${totalBirds} birds)`}
+                          <div className="text-[9px] text-slate-400 font-mono">
+                            {saleType === 'meat' ? `Meat (${totalBirds}b: ${hens}H/${roosters}R)` : `Breeding (${totalBirds}b)`}
                           </div>
                         </td>
-                        <td className="py-1 text-center font-bold text-slate-700">
+                        <td className="py-1.5 text-center font-mono text-slate-300">
                           {saleType === 'meat' ? (kg ? `${kg} kg` : '0 kg') : `${totalBirds} birds`}
                         </td>
-                        <td className="py-1 text-right font-bold text-slate-700">
+                        <td className="py-1.5 text-right font-mono text-slate-300">
                           {saleType === 'meat' ? `₹${pricePerKg || '0'}/kg` : `₹${pricePerBird || '0'}/b`}
                         </td>
-                        <td className="py-1 text-right font-black text-slate-900">
+                        <td className="py-1.5 text-right font-semibold text-white font-mono">
                           {amount ? formatCurrency(amount) : '₹0'}
                         </td>
                       </tr>
@@ -943,33 +960,33 @@ export function CreateSaleModal({
                 </div>
 
                 {/* Weighbridge Verification Box */}
-                <div className="p-1.5 bg-slate-50 rounded-xl border border-slate-200 space-y-0.5 font-sans text-[10px]">
-                  <div className="flex justify-between text-slate-600">
-                    <span>Average Live Carcass:</span>
-                    <strong className="font-mono text-slate-900">
+                <div className="p-2 bg-[#151926] rounded-lg border border-white/[0.06] space-y-1 font-sans text-[10px]">
+                  <div className="flex justify-between text-slate-400">
+                    <span>Average Carcass:</span>
+                    <strong className="font-mono text-white">
                       {avgWeightPerBird ? `${avgWeightPerBird} kg / bird` : '—'}
                     </strong>
                   </div>
-                  <div className="flex justify-between text-slate-600">
-                    <span>Payment Mode:</span>
-                    <strong className={`font-mono font-bold ${paymentMethod === 'gpay' ? 'text-blue-700' : 'text-emerald-700'}`}>
-                      {paymentMethod === 'gpay' ? 'GPay / UPI (Digital)' : 'Cash (Paid in Full)'}
+                  <div className="flex justify-between text-slate-400">
+                    <span>Settlement:</span>
+                    <strong className={`font-mono font-medium ${paymentMethod === 'gpay' ? 'text-sky-400' : 'text-emerald-400'}`}>
+                      {paymentMethod === 'gpay' ? 'UPI / GPay' : 'Cash (Full Settlement)'}
                     </strong>
                   </div>
                 </div>
 
                 {/* Net Total Banner */}
-                <div className="pt-1.5 border-t-2 border-slate-800 flex justify-between items-baseline font-mono">
-                  <span className="text-[11px] uppercase font-extrabold text-slate-900 font-sans">Grand Total:</span>
-                  <span className="text-lg font-black text-emerald-700 font-mono">
+                <div className="pt-2 border-t border-white/[0.08] flex justify-between items-baseline font-mono">
+                  <span className="text-[11px] uppercase font-semibold text-slate-300 font-sans">Grand Total:</span>
+                  <span className="text-lg font-bold text-emerald-400 font-mono">
                     {amount ? formatCurrency(amount) : '₹0.00'}
                   </span>
                 </div>
 
                 {/* Barcode Simulation */}
-                <div className="pt-1 text-center border-t border-dashed border-slate-300">
-                  <div className="font-mono text-[8.5px] text-slate-400">||| | ||||| |||| || |||||| | |||| |||</div>
-                  <div className="text-[8.5px] text-slate-400 font-mono mt-0.5">THANK YOU • COME AGAIN</div>
+                <div className="pt-2 text-center border-t border-dashed border-white/[0.12]">
+                  <div className="font-mono text-[9px] text-slate-400 tracking-widest">||| | ||||| |||| || |||||| | |||| |||</div>
+                  <div className="text-[9px] text-slate-400 font-mono mt-0.5 tracking-wider">OFFICIAL FARM MEMO</div>
                 </div>
 
               </div>
@@ -980,9 +997,9 @@ export function CreateSaleModal({
               <button
                 type="button"
                 onClick={handleShareWhatsApp}
-                className="w-full py-1.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
+                className="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 font-medium text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
-                <Share2 className="w-3.5 h-3.5 text-emerald-600" />
+                <Share2 className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Share Bill to WhatsApp</span>
               </button>
             </div>
@@ -1010,6 +1027,9 @@ export function RecordExpenseModal({ isOpen, onClose, onSubmit, batches = [], in
     initialData?.expense_type || (initialData?.isInfra ? INFRA_CATEGORIES[0] : EXPENSE_CATEGORIES[0])
   );
   const [amount, setAmount] = useState(initialData?.amount || '');
+  const [notes, setNotes] = useState(initialData?.notes || '');
+  const [billFile, setBillFile] = useState(null);
+  const [billPreview, setBillPreview] = useState(initialData?.bill_image || null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -1022,12 +1042,18 @@ export function RecordExpenseModal({ isOpen, onClose, onSubmit, batches = [], in
           (initialData.isInfra ? INFRA_CATEGORIES[0] : EXPENSE_CATEGORIES[0])
       );
       setAmount(initialData.amount || '');
+      setNotes(initialData.notes || '');
+      setBillFile(null);
+      setBillPreview(initialData.bill_image || null);
     } else {
       setIsInfra(false);
       setBatch(defaultBatch);
       setDate(new Date().toISOString().slice(0, 10));
       setExpenseType(EXPENSE_CATEGORIES[0]);
       setAmount('');
+      setNotes('');
+      setBillFile(null);
+      setBillPreview(null);
     }
   }, [initialData, isOpen, defaultBatch]);
 
@@ -1046,24 +1072,17 @@ export function RecordExpenseModal({ isOpen, onClose, onSubmit, batches = [], in
 
     setLoading(true);
     try {
-      if (isInfra) {
-        await onSubmit({
-          id: initialData?.id,
-          isInfra: true,
-          date,
-          expense_type: expenseType,
-          amount: parseFloat(amount)
-        });
-      } else {
-        await onSubmit({
-          id: initialData?.id,
-          isInfra: false,
-          batch: parseInt(batch),
-          date,
-          expense_type: expenseType,
-          amount: parseFloat(amount)
-        });
-      }
+      const payload = {
+        id: initialData?.id,
+        isInfra,
+        batch: isInfra ? undefined : parseInt(batch),
+        date,
+        expense_type: expenseType,
+        amount: parseFloat(amount),
+        notes: notes.trim(),
+        bill_image: billFile
+      };
+      await onSubmit(payload);
       onClose();
     } catch (err) {
       alert('Error saving expense: ' + err.message);
@@ -1073,30 +1092,40 @@ export function RecordExpenseModal({ isOpen, onClose, onSubmit, batches = [], in
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
-      <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-          <div className="flex items-center gap-2">
-            <Receipt className="w-5 h-5 text-amber-700" />
-            <h3 className="text-sm font-extrabold text-slate-900">
-              {isEditing ? 'Edit Farm Expense Outlay' : 'Record Farm Expense Outlay'}
-            </h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print overflow-y-auto animate-fade-in">
+      <div className="bg-[#10141f] rounded-2xl max-w-lg w-full shadow-2xl border border-white/[0.08] overflow-hidden my-6">
+        <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between bg-[#151926]/70">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+              <Receipt className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-white tracking-tight">
+                {isEditing ? 'Edit Farm Expense Outlay' : 'Record Farm Expense Outlay'}
+              </h3>
+              <p className="text-[11px] text-slate-400">Log feed, medicine, labor or farm overhead</p>
+            </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button 
+            onClick={onClose} 
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Expense Category Toggle (Batch vs Infra) */}
-        <div className="p-4 bg-slate-100 border-b border-slate-200 flex items-center justify-center gap-2">
+        <div className="px-4 py-2.5 bg-[#0c0f17] border-b border-white/[0.08] flex items-center justify-center gap-2">
           <button
             type="button"
             onClick={() => {
               setIsInfra(false);
               setExpenseType(EXPENSE_CATEGORIES[0]);
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              !isInfra ? 'bg-amber-600 text-white shadow-xs' : 'bg-white text-slate-600'
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
+              !isInfra 
+                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' 
+                : 'bg-white/[0.02] text-slate-400 hover:text-white border border-white/[0.06]'
             }`}
           >
             Flock Batch Expense
@@ -1107,82 +1136,161 @@ export function RecordExpenseModal({ isOpen, onClose, onSubmit, batches = [], in
               setIsInfra(true);
               setExpenseType(INFRA_CATEGORIES[0]);
             }}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              isInfra ? 'bg-slate-900 text-white shadow-xs' : 'bg-white text-slate-600'
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
+              isInfra 
+                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' 
+                : 'bg-white/[0.02] text-slate-400 hover:text-white border border-white/[0.06]'
             }`}
           >
             Infrastructure Overhead
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
-          {!isInfra && (
-            <div>
-              <label className="block font-bold text-slate-700 mb-1">Select Flock Batch *</label>
-              <select
+        <form onSubmit={handleSubmit} className="p-5 space-y-3.5 text-xs max-h-[75vh] overflow-y-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {!isInfra && (
+              <div>
+                <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Select Flock Batch *</label>
+                <select
+                  required
+                  value={batch}
+                  onChange={(e) => setBatch(e.target.value)}
+                  className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono text-white focus:border-amber-500/50 focus:outline-none focus:ring-1 focus:ring-amber-500/20 cursor-pointer transition"
+                >
+                  <option value="">-- Choose Batch --</option>
+                  {batches.map((b) => (
+                    <option key={b.batch_no} value={b.batch_no} className="bg-[#10141f] text-white">
+                      Batch #{b.batch_no}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            <div className={isInfra ? 'col-span-2' : ''}>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Date *</label>
+              <input
+                type="date"
                 required
-                value={batch}
-                onChange={(e) => setBatch(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
-              >
-                <option value="">-- Choose Batch --</option>
-                {batches.map((b) => (
-                  <option key={b.batch_no} value={b.batch_no}>
-                    Batch #{b.batch_no}
-                  </option>
-                ))}
-              </select>
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono text-white focus:border-amber-500/50 focus:outline-none focus:ring-1 focus:ring-amber-500/20 transition"
+              />
             </div>
-          )}
+          </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Expense Classification *</label>
+              <input
+                list="expense-categories-list"
+                required
+                value={expenseType}
+                onChange={(e) => setExpenseType(e.target.value)}
+                placeholder="Select or type category..."
+                className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 text-white focus:border-amber-500/50 focus:outline-none focus:ring-1 focus:ring-amber-500/20 transition"
+              />
+              <datalist id="expense-categories-list">
+                {(isInfra ? INFRA_CATEGORIES : EXPENSE_CATEGORIES).map((cat, i) => (
+                  <option key={i} value={cat} />
+                ))}
+              </datalist>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Amount (₹) *</label>
+              <input
+                type="number"
+                step="0.01"
+                required
+                placeholder="e.g. 3500"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-semibold text-amber-400 focus:border-amber-500/50 focus:outline-none focus:ring-1 focus:ring-amber-500/20 transition"
+              />
+            </div>
+          </div>
+
+          {/* Notes / Remarks Field */}
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Date *</label>
-            <input
-              type="date"
-              required
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
+              Notes / Description (Vendor, Quantity, Details)
+            </label>
+            <textarea
+              rows={2}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              placeholder="e.g. Purchased 4 bags Pre-starter feed from Saravana Feeds, Cash memo #892..."
+              className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-500/50 focus:outline-none focus:ring-1 focus:ring-amber-500/20 resize-none font-sans transition"
             />
           </div>
 
+          {/* Bill / Receipt Image Uploader */}
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Expense Classification *</label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="text-[11px] font-medium text-slate-300">
+                Attach Bill / Receipt Photo (Optional)
+              </label>
+              {billPreview && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBillFile(null);
+                    setBillPreview(null);
+                  }}
+                  className="text-[11px] font-medium text-rose-400 hover:text-rose-300 cursor-pointer"
+                >
+                  ✕ Remove
+                </button>
+              )}
+            </div>
             <input
-              list="expense-categories-list"
-              required
-              value={expenseType}
-              onChange={(e) => setExpenseType(e.target.value)}
-              placeholder="Select or type custom category..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              type="file"
+              accept="image/*,application/pdf"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) {
+                  setBillFile(file);
+                  if (file.type.startsWith('image/')) {
+                    setBillPreview(URL.createObjectURL(file));
+                  } else {
+                    setBillPreview('pdf');
+                  }
+                }
+              }}
+              className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl p-2 text-xs text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-white/[0.06] file:text-slate-200 hover:file:bg-white/[0.1] cursor-pointer"
             />
-            <datalist id="expense-categories-list">
-              {(isInfra ? INFRA_CATEGORIES : EXPENSE_CATEGORIES).map((cat, i) => (
-                <option key={i} value={cat} />
-              ))}
-            </datalist>
+
+            {billPreview && billPreview !== 'pdf' && (
+              <div className="mt-2 p-2 bg-[#0c0f17] rounded-xl border border-white/[0.08] flex items-center justify-center max-h-36 overflow-hidden">
+                <img
+                  src={billPreview}
+                  alt="Bill preview"
+                  className="max-h-32 rounded-lg object-contain"
+                />
+              </div>
+            )}
+            {billPreview === 'pdf' && (
+              <div className="mt-2 p-2.5 bg-[#0c0f17] rounded-xl border border-white/[0.08] text-slate-300 text-xs flex items-center gap-2">
+                <span>PDF bill document attached</span>
+              </div>
+            )}
           </div>
 
-          <div>
-            <label className="block font-bold text-slate-700 mb-1">Amount (₹) *</label>
-            <input
-              type="number"
-              step="0.01"
-              required
-              placeholder="e.g. 3500"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono font-black text-base text-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500"
-            />
-          </div>
-
-          <div className="pt-2">
+          <div className="pt-2 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 py-2.5 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 font-medium text-xs transition cursor-pointer"
+            >
+              Cancel
+            </button>
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-bold py-3 rounded-xl shadow-xs transition text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 bg-amber-600 hover:bg-amber-500 active:scale-[0.98] text-white font-medium py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-amber-950/40 disabled:opacity-50"
             >
-              <span>{loading ? 'Recording...' : 'Save Expense Record'}</span>
+              <span>{loading ? 'Recording...' : isEditing ? 'Update Expense' : 'Save Expense'}</span>
             </button>
           </div>
         </form>
@@ -1279,37 +1387,37 @@ export function AddCustomerModal({ isOpen, onClose, onSubmit, customers = [], in
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print overflow-y-auto">
-      <div className="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150 my-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print overflow-y-auto animate-fade-in">
+      <div className="bg-[#10141f] rounded-2xl max-w-lg w-full shadow-2xl border border-white/[0.08] overflow-hidden my-6">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between bg-[#151926]/70">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-xs">
-              <Users className="w-5 h-5" />
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <Users className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-extrabold text-slate-900">
+              <h3 className="text-sm font-semibold text-white tracking-tight">
                 {isEditing ? 'Edit Commercial Buyer Profile' : 'Add Commercial Buyer Profile'}
               </h3>
-              <p className="text-[11px] text-slate-500 font-medium">
-                Customer background classification & CRM segmentation
+              <p className="text-[11px] text-slate-400">
+                Customer business classification & CRM segmentation
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="p-5 space-y-4 text-xs">
           {/* 1. Customer Background Category Selector */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="font-bold text-slate-700 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                <span>🏷️</span> Customer Background Category *
+              <label className="font-medium text-slate-300 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <span>🏷️</span> Customer Category *
               </label>
               <span className="text-[10px] text-slate-400">Select business type</span>
             </div>
@@ -1324,15 +1432,15 @@ export function AddCustomerModal({ isOpen, onClose, onSubmit, customers = [], in
                     onClick={() => handleCategoryChange(cat.id)}
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? `${cat.badgeClass} ring-2 ring-emerald-500/30 font-bold border-emerald-600 shadow-2xs`
-                        : 'bg-slate-50/70 border-slate-200 hover:bg-white hover:border-slate-300 text-slate-700'
+                        ? `${cat.badgeClass} ring-1 ring-emerald-500/40 font-medium shadow-xs`
+                        : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.04] hover:border-white/[0.1] text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 mb-1">
-                      <span className="text-base">{cat.icon}</span>
-                      <span className="text-xs font-bold leading-tight">{cat.label}</span>
+                      <span className="text-sm">{cat.icon}</span>
+                      <span className="text-xs font-medium leading-tight">{cat.label}</span>
                     </div>
-                    <span className="text-[10px] opacity-75 font-sans truncate">{cat.labelTa}</span>
+                    <span className="text-[10px] text-slate-400 font-sans truncate">{cat.labelTa}</span>
                   </button>
                 );
               })}
@@ -1340,25 +1448,25 @@ export function AddCustomerModal({ isOpen, onClose, onSubmit, customers = [], in
           </div>
 
           {/* 2. Sub-Category Selector & Custom Creator */}
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
+          <div className="p-3 bg-[#0c0f17] rounded-xl border border-white/[0.08] space-y-2">
             <div className="flex items-center justify-between">
-              <label className="font-bold text-slate-700 flex items-center gap-1.5 text-[11px]">
-                <Tag className="w-3.5 h-3.5 text-emerald-700" />
+              <label className="font-medium text-slate-300 flex items-center gap-1.5 text-[11px]">
+                <Tag className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Sub-Category (உப பிரிவு)</span>
               </label>
               <button
                 type="button"
                 onClick={() => setShowAddCustomSub(!showAddCustomSub)}
-                className="text-emerald-700 hover:text-emerald-800 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                className="text-emerald-400 hover:text-emerald-300 text-[11px] font-medium flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3 h-3" />
-                <span>{showAddCustomSub ? 'Hide Custom Input' : '+ Add Custom Sub-Category'}</span>
+                <span>{showAddCustomSub ? 'Cancel' : '+ Custom Sub-Category'}</span>
               </button>
             </div>
 
             {/* Inline Custom Sub-Category Input */}
             {showAddCustomSub && (
-              <div className="flex items-center gap-1.5 pt-1 animate-in fade-in-50 duration-150">
+              <div className="flex items-center gap-1.5 pt-1 animate-fade-in">
                 <input
                   type="text"
                   placeholder={`New ${CUSTOMER_CATEGORIES[category]?.label || ''} sub-type...`}
@@ -1370,14 +1478,14 @@ export function AddCustomerModal({ isOpen, onClose, onSubmit, customers = [], in
                       handleAddCustomSub();
                     }
                   }}
-                  className="flex-1 bg-white border border-emerald-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                  className="flex-1 bg-[#151926] border border-emerald-500/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500/30"
                 />
                 <button
                   type="button"
                   onClick={handleAddCustomSub}
-                  className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-xl text-xs transition cursor-pointer"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-3 py-1.5 rounded-xl text-xs transition cursor-pointer"
                 >
-                  Save & Select
+                  Save
                 </button>
               </div>
             )}
@@ -1386,23 +1494,20 @@ export function AddCustomerModal({ isOpen, onClose, onSubmit, customers = [], in
             <select
               value={subCategory}
               onChange={(e) => setSubCategory(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              className="w-full bg-[#151926] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-xs focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 cursor-pointer transition"
             >
-              <option value="">-- General / Unclassified Sub-Category --</option>
+              <option value="" className="bg-[#10141f] text-slate-400">-- General / Unclassified Sub-Category --</option>
               {availableSubCategories.map((sub) => (
-                <option key={sub} value={sub}>
-                  🏷️ {sub}
+                <option key={sub} value={sub} className="bg-[#10141f] text-white">
+                  {sub}
                 </option>
               ))}
             </select>
-            <p className="text-[10px] text-slate-400">
-              Categorizes buyers for sales reporting and customer segmentation.
-            </p>
           </div>
 
           {/* 3. Customer / Business Name */}
           <div>
-            <label className="block font-bold text-slate-700 mb-1">
+            <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
               Customer / Business Name *
             </label>
             <input
@@ -1411,38 +1516,38 @@ export function AddCustomerModal({ isOpen, onClose, onSubmit, customers = [], in
               placeholder="e.g. Kannan Hotel / Selvam Chicken Center"
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 text-white focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition"
             />
           </div>
 
           {/* 4. Contact Phone Number */}
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Contact Phone Number *</label>
+            <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Contact Phone Number *</label>
             <input
               type="tel"
               required
               placeholder="e.g. 9842112233"
               value={contactNumber}
               onChange={(e) => setContactNumber(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono text-white focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition"
             />
           </div>
 
           {/* 5. Email Address */}
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Email Address (Optional)</label>
+            <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Email Address (Optional)</label>
             <input
               type="email"
               placeholder="client@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 text-white focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 transition"
             />
           </div>
 
           {/* 6. Delivery / Business Address */}
           <div>
-            <label className="block font-bold text-slate-700 mb-1">
+            <label className="block text-[11px] font-medium text-slate-300 mb-1.5">
               Business / Delivery Address
             </label>
             <textarea
@@ -1450,17 +1555,24 @@ export function AddCustomerModal({ isOpen, onClose, onSubmit, customers = [], in
               placeholder="Shop / Hotel Address, Market Sandhai location, or village"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 text-white focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/20 resize-none transition"
             />
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 py-2.5 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 font-medium text-xs transition cursor-pointer"
+            >
+              Cancel
+            </button>
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-bold py-3 rounded-xl shadow-xs transition text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-medium py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-emerald-950/40 disabled:opacity-50"
             >
-              <span>{loading ? 'Saving...' : isEditing ? 'Update Buyer Account' : 'Save Commercial Buyer Profile'}</span>
+              <span>{loading ? 'Saving...' : isEditing ? 'Update Buyer' : 'Save Buyer'}</span>
             </button>
           </div>
         </form>
@@ -1552,32 +1664,40 @@ export function LogMortalityModal({ isOpen, onClose, onSubmit, batches = [], ini
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
-      <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-150">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-          <div className="flex items-center gap-2">
-            <HeartPulse className="w-5 h-5 text-rose-700" />
-            <h3 className="text-sm font-extrabold text-slate-900">
-              {isEditing ? 'Edit Flock Mortality Incident' : 'Log Flock Mortality Incident'}
-            </h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print animate-fade-in">
+      <div className="bg-[#10141f] rounded-2xl max-w-md w-full shadow-2xl border border-white/[0.08] overflow-hidden">
+        <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between bg-[#151926]/70">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
+              <HeartPulse className="w-4 h-4" />
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-white tracking-tight">
+                {isEditing ? 'Edit Flock Mortality Incident' : 'Log Flock Mortality Incident'}
+              </h3>
+              <p className="text-[11px] text-slate-400">Record mortality loss and diagnosed cause</p>
+            </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button 
+            onClick={onClose} 
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="p-5 space-y-4 text-xs">
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Select Batch *</label>
+            <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Select Batch *</label>
             <select
               required
               value={batch}
               onChange={(e) => setBatch(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer"
+              className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono text-white text-xs focus:border-rose-500/50 focus:outline-none focus:ring-1 focus:ring-rose-500/20 cursor-pointer transition"
             >
-              <option value="">-- Choose Batch --</option>
+              <option value="" className="bg-[#10141f] text-slate-400">-- Choose Batch --</option>
               {batches.map((b) => (
-                <option key={b.batch_no} value={b.batch_no}>
+                <option key={b.batch_no} value={b.batch_no} className="bg-[#10141f] text-white">
                   Batch #{b.batch_no}
                 </option>
               ))}
@@ -1586,37 +1706,37 @@ export function LogMortalityModal({ isOpen, onClose, onSubmit, batches = [], ini
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Date & Time *</label>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Date & Time *</label>
               <input
                 type="datetime-local"
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono text-white text-xs focus:border-rose-500/50 focus:outline-none focus:ring-1 focus:ring-rose-500/20 transition"
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Number of Deaths *</label>
+              <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Loss Count *</label>
               <input
                 type="number"
                 min="1"
                 required
                 value={deaths}
                 onChange={(e) => setDeaths(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono font-bold text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 font-mono font-semibold text-rose-400 text-xs focus:border-rose-500/50 focus:outline-none focus:ring-1 focus:ring-rose-500/20 transition"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Diagnosed Cause / Reason *</label>
+            <label className="block text-[11px] font-medium text-slate-300 mb-1.5">Diagnosed Cause / Reason *</label>
             <input
               list="mortality-reasons-list"
               required
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Select or enter cause..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"
+              className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl px-3 py-2 text-white text-xs focus:border-rose-500/50 focus:outline-none focus:ring-1 focus:ring-rose-500/20 transition"
             />
             <datalist id="mortality-reasons-list">
               {MORTALITY_REASONS.map((r, i) => (
@@ -1627,13 +1747,20 @@ export function LogMortalityModal({ isOpen, onClose, onSubmit, batches = [], ini
             </datalist>
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 py-2.5 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.06] text-slate-300 font-medium text-xs transition cursor-pointer"
+            >
+              Cancel
+            </button>
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold py-3 rounded-xl shadow-xs transition text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-medium py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-rose-950/40 disabled:opacity-50"
             >
-              <span>{loading ? 'Saving...' : isEditing ? 'Update Mortality Record' : 'Log Flock Mortality'}</span>
+              <span>{loading ? 'Saving...' : isEditing ? 'Update Mortality' : 'Log Mortality'}</span>
             </button>
           </div>
         </form>

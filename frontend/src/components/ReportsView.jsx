@@ -100,39 +100,39 @@ export default function ReportsView({
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[#10141f] p-5 rounded-2xl border border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-extrabold text-slate-900">
-            Commercial Profit & Loss Audit Statement
+          <h2 className="text-base font-semibold text-white tracking-tight">
+            Commercial Profit &amp; Loss Audit Statement
           </h2>
           <p className="text-xs text-slate-400">
-            Comprehensive financial reconciliation of flock sales, chick capital, feed, and overhead
+            Comprehensive financial reconciliation of flock sales, chick capital, feed, and farm overhead
           </p>
         </div>
 
         <button
           onClick={() => window.print()}
-          className="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition cursor-pointer"
+          className="flex items-center gap-1.5 bg-[#151926] hover:bg-white/[0.06] text-white text-xs font-medium px-4 py-2 rounded-xl border border-white/[0.08] transition cursor-pointer"
         >
           <Printer className="w-3.5 h-3.5" />
-          <span>Print Financial Statement</span>
+          <span>Print Statement</span>
         </button>
       </div>
 
       {/* P&L Statement Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-6">
-        <div className="border-b border-slate-100 pb-4 flex items-center justify-between">
+      <div className="bg-[#10141f] rounded-2xl border border-white/[0.08] p-6 space-y-6">
+        <div className="border-b border-white/[0.06] pb-4 flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
+            <h3 className="text-xs font-semibold text-white uppercase tracking-wider">
               Flock Financial Summary Breakdown
             </h3>
-            <p className="text-xs text-slate-400">All-time farm financial performance</p>
+            <p className="text-xs text-slate-400">All-time farm financial performance ledger</p>
           </div>
           <span
-            className={`text-xs font-bold px-3 py-1 rounded-full border ${
+            className={`text-xs font-mono font-medium px-3 py-1 rounded-full border ${
               isNetProfit
-                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                : 'bg-rose-50 text-rose-700 border-rose-200'
+                ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+                : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
             }`}
           >
             {isNetProfit ? 'Net Profitable Operations' : 'Operating at Loss'}
@@ -140,85 +140,85 @@ export default function ReportsView({
         </div>
 
         {/* Breakdown Items */}
-        <div className="space-y-3 text-sm">
+        <div className="space-y-2.5 text-sm">
           {/* Revenue */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-50/50 border border-emerald-100">
-            <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/20">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-6 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold flex items-center justify-center">
                 1
               </span>
               <div>
-                <span className="font-bold text-slate-900">Gross Commercial Sales Revenue</span>
-                <p className="text-[11px] text-slate-500">
-                  Total revenue generated from {sales.length} bird sale orders
+                <span className="font-medium text-white">Gross Commercial Sales Revenue</span>
+                <p className="text-[11px] text-slate-400">
+                  Total revenue generated from {sales.length} bird sales
                 </p>
               </div>
             </div>
-            <span className="text-base font-mono font-black text-emerald-700">
+            <span className="text-base font-mono font-semibold text-emerald-400">
               +{formatCurrency(summaryMetrics.totalRevenue)}
             </span>
           </div>
 
           {/* Chick Capital */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-slate-700 text-white text-xs font-bold flex items-center justify-center">
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#151926]/60 border border-white/[0.06]">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-6 rounded-md bg-white/[0.06] text-slate-300 border border-white/[0.08] text-xs font-mono font-bold flex items-center justify-center">
                 2
               </span>
               <div>
-                <span className="font-bold text-slate-900">Chick Capital Acquisition Cost</span>
-                <p className="text-[11px] text-slate-500">
+                <span className="font-medium text-white">Chick Capital Acquisition Cost</span>
+                <p className="text-[11px] text-slate-400">
                   Purchasing price for {summaryMetrics.totalChicksBought} day-old chicks across {batches.length} batches
                 </p>
               </div>
             </div>
-            <span className="text-base font-mono font-bold text-slate-800">
+            <span className="text-base font-mono font-medium text-slate-300">
               -{formatCurrency(totalChickCost)}
             </span>
           </div>
 
           {/* Feed & Vaccines */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-amber-600 text-white text-xs font-bold flex items-center justify-center">
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#151926]/60 border border-white/[0.06]">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-6 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono font-bold flex items-center justify-center">
                 3
               </span>
               <div>
-                <span className="font-bold text-slate-900">Operational Feed, Vaccines & Care</span>
-                <p className="text-[11px] text-slate-500">
+                <span className="font-medium text-white">Operational Feed, Vaccines &amp; Care</span>
+                <p className="text-[11px] text-slate-400">
                   Starter/grower/finisher feed, health tonics, and direct labor
                 </p>
               </div>
             </div>
-            <span className="text-base font-mono font-bold text-amber-700">
+            <span className="text-base font-mono font-medium text-amber-400">
               -{formatCurrency(totalFeedCost)}
             </span>
           </div>
 
           {/* Infrastructure Overhead */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-            <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-slate-600 text-white text-xs font-bold flex items-center justify-center">
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#151926]/60 border border-white/[0.06]">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-6 rounded-md bg-white/[0.06] text-slate-300 border border-white/[0.08] text-xs font-mono font-bold flex items-center justify-center">
                 4
               </span>
               <div>
-                <span className="font-bold text-slate-900">Farm Infrastructure & Fixed Overhead</span>
-                <p className="text-[11px] text-slate-500">
+                <span className="font-medium text-white">Farm Infrastructure &amp; Fixed Overhead</span>
+                <p className="text-[11px] text-slate-400">
                   Electricity, water piping, cage maintenance and shed sanitation
                 </p>
               </div>
             </div>
-            <span className="text-base font-mono font-bold text-slate-700">
+            <span className="text-base font-mono font-medium text-slate-300">
               -{formatCurrency(totalInfraCost)}
             </span>
           </div>
 
           {/* Total Cost Outlay */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-amber-50/60 border border-amber-200">
-            <div className="font-bold text-amber-900">
-              Total Farm Operational & Capital Expenditure (2 + 3 + 4)
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-amber-500/[0.04] border border-amber-500/20">
+            <div className="font-medium text-amber-300">
+              Total Farm Expenditure (2 + 3 + 4)
             </div>
-            <span className="text-base font-mono font-black text-amber-800">
+            <span className="text-base font-mono font-semibold text-amber-400">
               -{formatCurrency(totalOverallCost)}
             </span>
           </div>
@@ -227,19 +227,19 @@ export default function ReportsView({
           <div
             className={`flex items-center justify-between p-4 rounded-xl border ${
               isNetProfit
-                ? 'bg-emerald-600 text-white border-emerald-700'
-                : 'bg-rose-600 text-white border-rose-700'
+                ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+                : 'bg-rose-500/10 text-rose-300 border-rose-500/25'
             }`}
           >
             <div>
-              <span className="text-xs uppercase font-extrabold tracking-wider block opacity-90">
+              <span className="text-xs uppercase font-medium tracking-wider block opacity-80">
                 Net Bottom-Line Farm Income
               </span>
-              <span className="text-sm font-semibold opacity-90">
+              <span className="text-xs font-mono font-medium opacity-80">
                 Effective Farm ROI: {farmRoi.toFixed(1)}%
               </span>
             </div>
-            <span className="text-2xl font-mono font-black">
+            <span className="text-2xl font-mono font-bold tracking-tight">
               {isNetProfit ? '+' : ''}{formatCurrency(netFarmProfit)}
             </span>
           </div>
@@ -247,8 +247,8 @@ export default function ReportsView({
       </div>
 
       {/* Master Data Export Center */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-        <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-2">
+      <div className="bg-[#10141f] rounded-2xl border border-white/[0.08] p-6">
+        <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-1">
           Business Data Export Center
         </h3>
         <p className="text-xs text-slate-400 mb-4">
@@ -258,50 +258,50 @@ export default function ReportsView({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button
             onClick={exportAllSales}
-            className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 transition text-left group cursor-pointer"
+            className="flex items-center justify-between p-3.5 rounded-xl border border-white/[0.08] bg-[#151926]/70 hover:bg-emerald-500/10 hover:border-emerald-500/30 transition text-left group cursor-pointer"
           >
             <div className="flex items-center gap-2.5">
-              <ShoppingCart className="w-5 h-5 text-emerald-600" />
+              <ShoppingCart className="w-4 h-4 text-emerald-400" />
               <div>
-                <span className="text-xs font-bold text-slate-800 block group-hover:text-emerald-700">
+                <span className="text-xs font-medium text-white block group-hover:text-emerald-300">
                   Sales Ledger
                 </span>
-                <span className="text-[10px] text-slate-400">{sales.length} transactions</span>
+                <span className="text-[10px] text-slate-400 font-mono">{sales.length} transactions</span>
               </div>
             </div>
-            <Download className="w-4 h-4 text-slate-400 group-hover:text-emerald-600" />
+            <Download className="w-4 h-4 text-slate-400 group-hover:text-emerald-400" />
           </button>
 
           <button
             onClick={exportAllExpenses}
-            className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 transition text-left group cursor-pointer"
+            className="flex items-center justify-between p-3.5 rounded-xl border border-white/[0.08] bg-[#151926]/70 hover:bg-amber-500/10 hover:border-amber-500/30 transition text-left group cursor-pointer"
           >
             <div className="flex items-center gap-2.5">
-              <Receipt className="w-5 h-5 text-amber-600" />
+              <Receipt className="w-4 h-4 text-amber-400" />
               <div>
-                <span className="text-xs font-bold text-slate-800 block group-hover:text-amber-700">
+                <span className="text-xs font-medium text-white block group-hover:text-amber-300">
                   Expenses Ledger
                 </span>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[10px] text-slate-400 font-mono">
                   {expenses.length + infraExpenses.length} entries
                 </span>
               </div>
             </div>
-            <Download className="w-4 h-4 text-slate-400 group-hover:text-amber-600" />
+            <Download className="w-4 h-4 text-slate-400 group-hover:text-amber-400" />
           </button>
 
           <button
             onClick={exportAllBatches}
-            className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition text-left group cursor-pointer"
+            className="flex items-center justify-between p-3.5 rounded-xl border border-white/[0.08] bg-[#151926]/70 hover:bg-white/[0.06] transition text-left group cursor-pointer"
           >
             <div className="flex items-center gap-2.5">
-              <Layers className="w-5 h-5 text-slate-700" />
+              <Layers className="w-4 h-4 text-slate-400 group-hover:text-white" />
               <div>
-                <span className="text-xs font-bold text-slate-800 block">Batches Master</span>
-                <span className="text-[10px] text-slate-400">{batches.length} commercial batches</span>
+                <span className="text-xs font-medium text-white block">Batches Master</span>
+                <span className="text-[10px] text-slate-400 font-mono">{batches.length} commercial batches</span>
               </div>
             </div>
-            <Download className="w-4 h-4 text-slate-400 group-hover:text-slate-700" />
+            <Download className="w-4 h-4 text-slate-400 group-hover:text-white" />
           </button>
         </div>
       </div>

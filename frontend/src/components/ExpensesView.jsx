@@ -54,99 +54,99 @@ export const CATEGORY_DEFINITIONS = [
     name: 'Feed & Nutrition',
     tamil: 'தீவன செலவு',
     keywords: ['feed', 'starter', 'grower', 'finisher', 'mash', 'pellet', 'maize', 'soya', 'தீவனம்'],
-    color: '#d97706', // Amber 600
+    color: '#d97706',
     icon: Wheat,
-    badgeBg: 'bg-amber-50 text-amber-800 border-amber-200'
+    badgeBg: 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
   },
   {
     key: 'chicks',
     name: 'Day-Old Chicks (DOC)',
     tamil: 'குஞ்சு வாங்கிய செலவு',
     keywords: ['chick', 'doc', 'buying price', 'குஞ்சு'],
-    color: '#334155', // Slate 700
+    color: '#94a3b8',
     icon: Egg,
-    badgeBg: 'bg-slate-100 text-slate-800 border-slate-300'
+    badgeBg: 'bg-white/[0.06] text-slate-300 border border-white/[0.08]'
   },
   {
     key: 'vaccines',
     name: 'Vaccines & Medicines',
     tamil: 'தடுப்பூசி & மருந்துகள்',
     keywords: ['vaccine', 'medicine', 'lasota', 'gumboro', 'ibd', 'ranikhet', 'antibiotic', 'deworm', 'r2b', 'pox', 'coryza', 'cholera', 'மருந்து', 'தடுப்பூசி'],
-    color: '#0284c7', // Sky 600
+    color: '#0284c7',
     icon: Syringe,
-    badgeBg: 'bg-sky-50 text-sky-800 border-sky-200'
+    badgeBg: 'bg-sky-500/10 text-sky-300 border border-sky-500/20'
   },
   {
     key: 'vitamins',
     name: 'Vitamins & Tonics',
     tamil: 'சத்து & டானிக்',
     keywords: ['vitamin', 'calcium', 'tonic', 'supplement', 'liver', 'டானிக்', 'சத்து'],
-    color: '#0d9488', // Teal 600
+    color: '#0d9488',
     icon: Pill,
-    badgeBg: 'bg-teal-50 text-teal-800 border-teal-200'
+    badgeBg: 'bg-teal-500/10 text-teal-300 border border-teal-500/20'
   },
   {
     key: 'bedding',
     name: 'Bedding & Litter',
     tamil: 'உமி / கடலை பொட்டு படுக்கை',
     keywords: ['bedding', 'litter', 'husk', 'sawdust', 'lime', 'wood', 'pottu', 'kadala', 'உமி', 'மரத்தூள்', 'கடலை', 'பொட்டு'],
-    color: '#b45309', // Amber 700
+    color: '#b45309',
     icon: Layers,
-    badgeBg: 'bg-orange-50 text-orange-800 border-orange-200'
+    badgeBg: 'bg-orange-500/10 text-orange-300 border border-orange-500/20'
   },
   {
     key: 'labor',
     name: 'Labor & Wages',
     tamil: 'பண்ணை கூலி',
     keywords: ['labor', 'labour', 'salary', 'worker', 'wage', 'caretak', 'கூலி', 'சம்பளம்'],
-    color: '#4f46e5', // Indigo 600
+    color: '#6366f1',
     icon: Layers,
-    badgeBg: 'bg-indigo-50 text-indigo-800 border-indigo-200'
+    badgeBg: 'bg-indigo-500/10 text-indigo-300 border border-indigo-500/20'
   },
   {
     key: 'electricity',
     name: 'Electricity & Utilities',
     tamil: 'மின்சாரம் & மோட்டார்',
     keywords: ['electricity', 'eb', 'power', 'current', 'motor', 'pump', 'diesel', 'generator', 'மின்சாரம்'],
-    color: '#ca8a04', // Yellow 600
+    color: '#eab308',
     icon: Zap,
-    badgeBg: 'bg-yellow-50 text-yellow-800 border-yellow-200'
+    badgeBg: 'bg-yellow-500/10 text-yellow-300 border border-yellow-500/20'
   },
   {
     key: 'transport',
     name: 'Transport & Freight',
     tamil: 'போக்குவரத்து செலவு',
     keywords: ['transport', 'freight', 'lorry', 'auto', 'vehicle', 'fuel', 'போக்குவரத்து'],
-    color: '#2563eb', // Blue 600
+    color: '#3b82f6',
     icon: Truck,
-    badgeBg: 'bg-blue-50 text-blue-800 border-blue-200'
+    badgeBg: 'bg-blue-500/10 text-blue-300 border border-blue-500/20'
   },
   {
     key: 'infrastructure',
     name: 'Shed & Equipment Upkeep',
     tamil: 'கொட்டகை & கருவிகள்',
     keywords: ['shed', 'cage', 'repair', 'fence', 'feeder', 'drinker', 'curtain', 'apparatus', 'equipment', 'கொட்டகை', 'பராமரிப்பு', 'கருவி'],
-    color: '#be123c', // Rose 700
+    color: '#f43f5e',
     icon: Wrench,
-    badgeBg: 'bg-rose-50 text-rose-800 border-rose-200'
+    badgeBg: 'bg-rose-500/10 text-rose-300 border border-rose-500/20'
   },
   {
     key: 'disinfection',
     name: 'Disinfection & Biosecurity',
     tamil: 'கிருமிநாசினி & தூய்மை',
     keywords: ['disinfect', 'sanit', 'spray', 'bleaching', 'biosecurity', 'கிருமி'],
-    color: '#059669', // Emerald 600
+    color: '#10b981',
     icon: ShieldCheck,
-    badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200'
+    badgeBg: 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20'
   },
   {
     key: 'other',
     name: 'General & Miscellaneous',
     tamil: 'இதர செலவுகள்',
     keywords: [],
-    color: '#64748b', // Slate 500
+    color: '#64748b',
     icon: Receipt,
-    badgeBg: 'bg-slate-100 text-slate-800 border-slate-200'
+    badgeBg: 'bg-white/[0.06] text-slate-300 border border-white/[0.08]'
   }
 ];
 
@@ -166,30 +166,30 @@ function CustomTooltip({ active, payload }) {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
-      <div className="bg-slate-900 text-white text-xs p-3 rounded-xl shadow-lg border border-slate-700 font-sans z-50 pointer-events-none">
+      <div className="bg-[#0c0f17] text-white text-xs p-3 rounded-xl shadow-2xl border border-white/[0.12] font-sans z-50 pointer-events-none">
         <div className="flex items-center gap-2 mb-1">
           <span
             className="w-2.5 h-2.5 rounded-full inline-block"
             style={{ backgroundColor: data.color }}
           />
-          <span className="font-bold text-slate-100">{data.name}</span>
+          <span className="font-semibold text-white">{data.name}</span>
         </div>
         <p className="text-[10px] text-slate-400 mb-2">{data.tamil}</p>
         <div className="space-y-1 font-mono text-xs">
-          <div className="flex justify-between gap-4 text-amber-400 font-black">
+          <div className="flex justify-between gap-4 text-amber-400 font-bold tabular-nums">
             <span>Outlay:</span>
             <span>{formatCurrency(data.value)}</span>
           </div>
-          <div className="flex justify-between gap-4 text-slate-300">
+          <div className="flex justify-between gap-4 text-slate-300 tabular-nums">
             <span>Share:</span>
             <span>{data.percent.toFixed(1)}%</span>
           </div>
-          <div className="flex justify-between gap-4 text-slate-400 text-[11px]">
+          <div className="flex justify-between gap-4 text-slate-400 text-[11px] tabular-nums">
             <span>Transactions:</span>
             <span>{data.count} items</span>
           </div>
           {data.costPerBird !== undefined && data.costPerBird > 0 && (
-            <div className="flex justify-between gap-4 text-emerald-400 text-[11px] pt-1 border-t border-slate-800">
+            <div className="flex justify-between gap-4 text-emerald-400 text-[11px] pt-1 border-t border-white/[0.08] tabular-nums">
               <span>Cost / Bird:</span>
               <span>₹{data.costPerBird.toFixed(2)}</span>
             </div>
@@ -698,17 +698,17 @@ export default function ExpensesView({
   return (
     <div className="space-y-6">
       {/* 1. Header & Navigation Controls */}
-      <div className="bg-white p-5 rounded-xl border border-slate-300 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-[#10141f] p-4 sm:p-5 rounded-2xl border border-white/[0.08] shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center text-sm font-bold shadow-xs">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-300 border border-amber-500/25 flex items-center justify-center text-sm font-semibold shadow-xs">
               <PieChartIcon className="w-4 h-4" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-slate-900 tracking-tight">
+              <h1 className="text-base font-bold text-white tracking-tight">
                 Expenses Category Board & Cost Analysis
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 Commercial Poultry Cost Drivers • Feed, Day-Old Chicks, Vaccines, Utilities & Labor
               </p>
             </div>
@@ -718,34 +718,34 @@ export default function ExpensesView({
         {/* View Switcher & Action Buttons */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Mode Switcher */}
-          <div className="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <div className="flex items-center bg-[#0c0f17] p-1 rounded-xl border border-white/[0.08]">
             <button
               onClick={() => setViewMode('dashboard')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'dashboard'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#151926] text-white shadow-xs'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
-              <LayoutGrid className="w-3.5 h-3.5 text-amber-600" />
+              <LayoutGrid className="w-3.5 h-3.5 text-amber-400" />
               <span>Category Board & Matrix</span>
             </button>
             <button
               onClick={() => setViewMode('ledger')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'ledger'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#151926] text-white shadow-xs'
+                  : 'text-slate-400 hover:text-white'
               }`}
             >
-              <Receipt className="w-3.5 h-3.5 text-slate-600" />
+              <Receipt className="w-3.5 h-3.5 text-slate-400" />
               <span>Ledger Table ({expenses.length + infraExpenses.length})</span>
             </button>
           </div>
 
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 transition cursor-pointer"
+            className="flex items-center gap-1.5 bg-[#151926] hover:bg-[#1f2538] text-slate-300 text-xs font-semibold px-3 py-2 rounded-xl border border-white/[0.08] transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -753,7 +753,7 @@ export default function ExpensesView({
 
           <button
             onClick={() => openModal('expense', { isInfra: false })}
-            className="flex items-center gap-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-xs transition cursor-pointer"
+            className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>+ Record Expense</span>
@@ -762,11 +762,11 @@ export default function ExpensesView({
       </div>
 
       {/* 2. Scope & Filter Selector Bar (Redesigned: Compact, Uncrowded & Multi-Batch Capable) */}
-      <div className="bg-white p-3.5 rounded-xl border border-slate-300 shadow-xs space-y-3">
+      <div className="bg-[#10141f] p-3.5 rounded-2xl border border-white/[0.08] shadow-xl space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Left: Scope Controls (All, Recents, Stepper, and Multi-Select Popover) */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wide flex items-center gap-1.5 mr-1 select-none">
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wide flex items-center gap-1.5 mr-1 select-none">
               <Layers className="w-3.5 h-3.5 text-slate-400" />
               <span>Scope:</span>
             </span>
@@ -775,10 +775,10 @@ export default function ExpensesView({
             <button
               type="button"
               onClick={handleSelectAllScope}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 isAllScope
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'bg-[#151926] text-slate-300 hover:bg-[#1f2538] border border-white/[0.08]'
               }`}
             >
               All Batches & Infra
@@ -793,10 +793,10 @@ export default function ExpensesView({
                   key={b.batch_no}
                   type="button"
                   onClick={() => handleSelectSingleBatch(b.batch_no)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold font-mono transition-colors cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? 'bg-amber-700 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
+                      ? 'bg-amber-600/90 text-white shadow-xs'
+                      : 'bg-[#151926] text-slate-300 hover:bg-[#1f2538] border border-white/[0.08]'
                   }`}
                   title={`Quick switch to Batch #${b.batch_no} (${b.no_of_chicks} chicks)`}
                 >
@@ -806,17 +806,17 @@ export default function ExpensesView({
             })}
 
             {/* Stepper Navigation (< Prev and Next >) for 1-click batch navigation */}
-            <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+            <div className="inline-flex items-center rounded-xl border border-white/[0.08] bg-[#0c0f17] p-0.5">
               <button
                 type="button"
                 onClick={handleStepPrev}
                 disabled={sortedBatches.length <= 1}
                 title="Previous batch"
-                className="p-1 text-slate-600 hover:text-slate-900 hover:bg-white rounded disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition"
+                className="p-1 text-slate-400 hover:text-white hover:bg-[#151926] rounded-lg disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="px-1.5 text-[10px] font-mono font-bold text-slate-400 select-none uppercase">
+              <span className="px-1.5 text-[10px] font-mono font-bold text-slate-500 select-none uppercase">
                 Step
               </span>
               <button
@@ -824,7 +824,7 @@ export default function ExpensesView({
                 onClick={handleStepNext}
                 disabled={sortedBatches.length <= 1}
                 title="Next batch"
-                className="p-1 text-slate-600 hover:text-slate-900 hover:bg-white rounded disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition"
+                className="p-1 text-slate-400 hover:text-white hover:bg-[#151926] rounded-lg disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -835,15 +835,15 @@ export default function ExpensesView({
               <button
                 type="button"
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer border ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
                   !isAllScope && selectedBatchIds.length > 1
-                    ? 'bg-amber-50 text-amber-900 border-amber-300 ring-1 ring-amber-300 shadow-xs'
+                    ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
                     : isDropdownOpen
-                    ? 'bg-slate-200 text-slate-900 border-slate-400'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-300'
+                    ? 'bg-[#1f2538] text-white border-white/[0.15]'
+                    : 'bg-[#151926] text-slate-300 hover:bg-[#1f2538] border-white/[0.08]'
                 }`}
               >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-amber-700" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-amber-400" />
                 <span>
                   {isAllScope
                     ? `Choose / Multi-Select (${batches.length} Batches)`
@@ -860,10 +860,10 @@ export default function ExpensesView({
 
               {/* Popover Dropdown Panel */}
               {isDropdownOpen && (
-                <div className="absolute left-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <div className="absolute left-0 mt-2 w-80 sm:w-96 bg-[#10141f] rounded-2xl shadow-2xl border border-white/[0.12] z-50 p-4 space-y-3 animate-in fade-in zoom-in-95 duration-100">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">
+                      <h4 className="text-xs font-bold text-white">
                         Multi-Batch Expense Access
                       </h4>
                       <p className="text-[10px] text-slate-400">
@@ -873,7 +873,7 @@ export default function ExpensesView({
                     <button
                       type="button"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="p-1 text-slate-400 hover:text-slate-600 rounded-md cursor-pointer"
+                      className="p-1 text-slate-400 hover:text-white rounded-md cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -887,7 +887,7 @@ export default function ExpensesView({
                       placeholder="Search batch # (e.g. 3)..."
                       value={batchSearchTerm}
                       onChange={(e) => setBatchSearchTerm(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-500"
+                      className="w-full bg-[#0c0f17] border border-white/[0.08] rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50"
                     />
                   </div>
 
@@ -896,14 +896,14 @@ export default function ExpensesView({
                     <button
                       type="button"
                       onClick={handleSelectEveryBatch}
-                      className="text-amber-700 hover:text-amber-800 font-bold hover:underline cursor-pointer"
+                      className="text-amber-400 hover:text-amber-300 font-semibold hover:underline cursor-pointer"
                     >
                       Select All Batches
                     </button>
                     <button
                       type="button"
                       onClick={handleSelectAllScope}
-                      className="text-slate-500 hover:text-slate-800 font-medium hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-slate-400 hover:text-slate-200 font-medium hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>Reset to All</span>
@@ -911,7 +911,7 @@ export default function ExpensesView({
                   </div>
 
                   {/* Batch Checkbox List */}
-                  <div className="max-h-56 overflow-y-auto divide-y divide-slate-100 pr-1 space-y-0.5">
+                  <div className="max-h-56 overflow-y-auto divide-y divide-white/[0.06] pr-1 space-y-0.5">
                     {filteredBatchesForDropdown.length > 0 ? (
                       filteredBatchesForDropdown.map((b) => {
                         const isChecked = !isAllScope && selectedBatchIds.includes(Number(b.batch_no));
@@ -919,10 +919,10 @@ export default function ExpensesView({
                           <div
                             key={b.batch_no}
                             onClick={() => handleToggleBatch(b.batch_no)}
-                            className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition ${
+                            className={`flex items-center justify-between p-2 rounded-xl cursor-pointer transition-colors ${
                               isChecked
-                                ? 'bg-amber-50/70 text-slate-900 font-semibold'
-                                : 'hover:bg-slate-50 text-slate-700'
+                                ? 'bg-amber-500/10 text-amber-300 font-semibold'
+                                : 'hover:bg-white/[0.04] text-slate-300'
                             }`}
                           >
                             <div className="flex items-center gap-2.5">
@@ -930,7 +930,7 @@ export default function ExpensesView({
                                 type="checkbox"
                                 readOnly
                                 checked={isChecked}
-                                className="rounded border-slate-300 text-amber-600 focus:ring-amber-500 w-3.5 h-3.5 pointer-events-none"
+                                className="rounded border-white/[0.15] text-amber-600 focus:ring-amber-500 w-3.5 h-3.5 pointer-events-none accent-amber-500"
                               />
                               <div>
                                 <span className="text-xs font-mono font-bold">
@@ -949,7 +949,7 @@ export default function ExpensesView({
                                 handleSelectSingleBatch(b.batch_no);
                                 setIsDropdownOpen(false);
                               }}
-                              className="text-[10px] text-amber-700 hover:bg-amber-100 px-2 py-0.5 rounded font-semibold transition cursor-pointer"
+                              className="text-[10px] text-amber-400 hover:bg-amber-500/20 px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer"
                               title="View only this batch"
                             >
                               Only This
@@ -958,15 +958,15 @@ export default function ExpensesView({
                         );
                       })
                     ) : (
-                      <div className="p-4 text-center text-xs text-slate-400">
+                      <div className="p-4 text-center text-xs text-slate-500">
                         No batches matching "{batchSearchTerm}"
                       </div>
                     )}
                   </div>
 
                   {/* Popover Footer */}
-                  <div className="border-t border-slate-100 pt-2 flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-slate-500 font-medium">
+                  <div className="border-t border-white/[0.08] pt-2 flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-slate-400 font-medium">
                       {isAllScope
                         ? 'Scope: All Batches & Infra'
                         : `${selectedBatchIds.length} batch(es) active`}
@@ -974,7 +974,7 @@ export default function ExpensesView({
                     <button
                       type="button"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="px-3 py-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition cursor-pointer"
+                      className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                     >
                       Done
                     </button>
@@ -986,12 +986,12 @@ export default function ExpensesView({
 
           {/* Right: Chick Cost Toggle & Active Category Filter indicator */}
           <div className="flex items-center gap-3">
-            <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-xs font-medium text-slate-300 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={includeChickCost}
                 onChange={(e) => setIncludeChickCost(e.target.checked)}
-                className="rounded border-slate-300 text-amber-600 focus:ring-amber-500 w-4 h-4"
+                className="rounded border-white/[0.15] text-amber-500 focus:ring-amber-500 w-4 h-4 accent-amber-500 cursor-pointer"
               />
               <span>Include Chick Acquisition Cost</span>
             </label>
@@ -1000,7 +1000,7 @@ export default function ExpensesView({
               <button
                 type="button"
                 onClick={() => setSelectedCategoryKey(null)}
-                className="flex items-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded-md text-xs font-medium hover:bg-amber-100 transition cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1 bg-amber-500/10 text-amber-300 border border-amber-500/25 rounded-lg text-xs font-medium hover:bg-amber-500/20 transition-colors cursor-pointer"
               >
                 <span>Filtering: {CATEGORY_DEFINITIONS.find((c) => c.key === selectedCategoryKey)?.name}</span>
                 <X className="w-3 h-3 ml-1" />
@@ -1011,22 +1011,22 @@ export default function ExpensesView({
 
         {/* Multi-Batch Active Scope Summary Pill */}
         {!isAllScope && (
-          <div className="bg-amber-50/80 border border-amber-200/90 rounded-lg px-3 py-1.5 flex items-center justify-between text-xs animate-in fade-in duration-150">
+          <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-1.5 flex items-center justify-between text-xs animate-in fade-in duration-150">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-amber-900">Current Selection:</span>
-              <span className="font-mono text-amber-800 font-bold">
+              <span className="font-semibold text-amber-300">Current Selection:</span>
+              <span className="font-mono text-amber-400 font-bold">
                 {selectedBatchIds.length === 1
                   ? `Batch #${selectedBatchIds[0]}`
                   : `${selectedBatchIds.length} Batches (${selectedBatchIds.map((id) => `#${id}`).join(', ')})`}
               </span>
-              <span className="text-[11px] text-amber-700/80 font-medium">
+              <span className="text-[11px] text-slate-400 font-medium">
                 • {formatNumber(flockSize)} total birds in scope
               </span>
             </div>
             <button
               type="button"
               onClick={handleSelectAllScope}
-              className="text-[11px] font-bold text-amber-900 hover:text-amber-700 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-semibold text-amber-300 hover:text-white hover:underline flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Show All Batches</span>
@@ -1038,17 +1038,17 @@ export default function ExpensesView({
       {/* 3. Essential Commercial KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Outlay */}
-        <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs">
+        <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08] shadow-xl">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
               Total Outlay (செலவு)
             </span>
-            <DollarSign className="w-4 h-4 text-amber-600" />
+            <DollarSign className="w-4 h-4 text-amber-400" />
           </div>
-          <span className="text-2xl font-black text-amber-700 font-mono">
+          <span className="text-2xl font-bold text-amber-400 font-mono tabular-nums">
             {formatCurrency(totalExpensesCalculated)}
           </span>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-slate-400 mt-1">
             {isAllScope
               ? 'Complete farm capital & operational cost'
               : selectedBatchIds.length === 1
@@ -1058,23 +1058,23 @@ export default function ExpensesView({
         </div>
 
         {/* Primary Cost Driver */}
-        <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs">
+        <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08] shadow-xl">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
               Top Cost Driver
             </span>
-            <TrendingUp className="w-4 h-4 text-slate-600" />
+            <TrendingUp className="w-4 h-4 text-slate-400" />
           </div>
           {topCostDriver ? (
             <div>
-              <span className="text-lg font-black text-slate-900 block truncate">
+              <span className="text-lg font-bold text-white block truncate">
                 {topCostDriver.name}
               </span>
               <div className="flex items-center gap-2 mt-1">
-                <span className="text-xs font-mono font-bold text-amber-700">
+                <span className="text-xs font-mono font-bold text-amber-400 tabular-nums">
                   {formatCurrency(topCostDriver.value)}
                 </span>
-                <span className="text-xs font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">
+                <span className="text-xs font-semibold text-slate-300 bg-[#151926] px-1.5 py-0.5 rounded-md border border-white/[0.08] tabular-nums">
                   {topCostDriver.percent.toFixed(1)}% of total
                 </span>
               </div>
@@ -1085,19 +1085,19 @@ export default function ExpensesView({
         </div>
 
         {/* Cost Per Bird */}
-        <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs">
+        <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08] shadow-xl">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
               Cost Per Bird (ஒரு கோழி)
             </span>
-            <Egg className="w-4 h-4 text-emerald-600" />
+            <Egg className="w-4 h-4 text-emerald-400" />
           </div>
-          <span className="text-2xl font-black text-slate-900 font-mono">
+          <span className="text-2xl font-bold text-white font-mono tabular-nums">
             {flockSize > 0
               ? `₹${(totalExpensesCalculated / flockSize).toFixed(2)}`
               : 'N/A'}
           </span>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-slate-400 mt-1">
             {flockSize > 0
               ? `Calculated over ${formatNumber(flockSize)} chicks`
               : 'Add flock chicks to view cost/bird'}
@@ -1105,44 +1105,44 @@ export default function ExpensesView({
         </div>
 
         {/* Categories Active */}
-        <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs">
+        <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08] shadow-xl">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
               Active Categories
             </span>
-            <Tag className="w-4 h-4 text-indigo-600" />
+            <Tag className="w-4 h-4 text-indigo-400" />
           </div>
-          <span className="text-2xl font-black text-slate-900 font-mono">
-            {categoryStats.length} <span className="text-xs font-normal text-slate-500">Categories</span>
+          <span className="text-2xl font-bold text-white font-mono tabular-nums">
+            {categoryStats.length} <span className="text-xs font-normal text-slate-400">Categories</span>
           </span>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-slate-400 mt-1">
             {ledgerRows.length} transactions in scope
           </p>
         </div>
       </div>
 
       {/* 3B. Financial Recovery & Production Efficiency Nexus */}
-      <div className="bg-white rounded-xl border border-slate-300 p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[#10141f] rounded-2xl border border-white/[0.08] p-4 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-6 text-xs">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
               Market Realization (Sales)
             </span>
-            <span className="text-base font-black font-mono text-emerald-700">
+            <span className="text-base font-bold font-mono text-emerald-400 tabular-nums">
               {formatCurrency(salesRevenueInScope)}
             </span>
-            <span className="text-[10px] text-slate-400 block font-mono">
+            <span className="text-[10px] text-slate-400 block font-mono tabular-nums">
               From {salesKgInScope.toFixed(1)} kg marketed
             </span>
           </div>
 
-          <div className="w-px h-8 bg-slate-200 hidden sm:block" />
+          <div className="w-px h-8 bg-white/[0.08] hidden sm:block" />
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
               Cost Recovery Ratio
             </span>
-            <span className={`text-base font-black font-mono ${recoveryPct >= 100 ? 'text-emerald-700' : 'text-amber-700'}`}>
+            <span className={`text-base font-bold font-mono tabular-nums ${recoveryPct >= 100 ? 'text-emerald-400' : 'text-amber-400'}`}>
               {recoveryPct.toFixed(1)}%
             </span>
             <span className="text-[10px] text-slate-400 block">
@@ -1150,13 +1150,13 @@ export default function ExpensesView({
             </span>
           </div>
 
-          <div className="w-px h-8 bg-slate-200 hidden sm:block" />
+          <div className="w-px h-8 bg-white/[0.08] hidden sm:block" />
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
               Feed Cost / Kg Produced
             </span>
-            <span className="text-base font-black font-mono text-slate-900">
+            <span className="text-base font-bold font-mono text-white tabular-nums">
               {feedCostPerKg > 0 ? `${formatCurrency(feedCostPerKg)}/kg` : 'Pending final sales'}
             </span>
             <span className="text-[10px] text-slate-400 block">
@@ -1164,13 +1164,13 @@ export default function ExpensesView({
             </span>
           </div>
 
-          <div className="w-px h-8 bg-slate-200 hidden sm:block" />
+          <div className="w-px h-8 bg-white/[0.08] hidden sm:block" />
 
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
               Net Farm-Gate Margin
             </span>
-            <span className={`text-base font-black font-mono ${netMargin >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+            <span className={`text-base font-bold font-mono tabular-nums ${netMargin >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
               {netMargin >= 0 ? '+' : ''}{formatCurrency(netMargin)}
             </span>
             <span className="text-[10px] text-slate-400 block">
@@ -1183,10 +1183,10 @@ export default function ExpensesView({
           <button
             type="button"
             onClick={() => onNavigateToView('sales')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold shadow-xs transition cursor-pointer whitespace-nowrap self-start md:self-center"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/[0.08] hover:bg-white/[0.04] text-slate-200 text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap self-start md:self-center"
           >
             <span>Open Sales Workstation</span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
+            <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
           </button>
         )}
       </div>
@@ -1195,87 +1195,87 @@ export default function ExpensesView({
       {viewMode === 'dashboard' && (
         <div className="space-y-4">
           {/* Workstation Navigation & View Switcher Bar */}
-          <div className="bg-white p-4 rounded-xl border border-slate-300 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-[#10141f] p-4 rounded-2xl border border-white/[0.08] shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-amber-100 text-amber-900 uppercase tracking-wide border border-amber-200">
+                <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-amber-500/10 text-amber-300 uppercase tracking-wide border border-amber-500/25">
                   Full-Set Category Tracker
                 </span>
-                <h3 className="text-sm font-bold text-slate-900">Commercial Poultry Category Board</h3>
+                <h3 className="text-sm font-bold text-white">Commercial Poultry Category Board</h3>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Track and compare exact spending across all commercial categories for every flock
               </p>
             </div>
 
             {/* Sub-tabs: Matrix | Cards | Drivers | Pie Chart */}
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 self-start md:self-center">
+            <div className="flex items-center bg-[#0c0f17] p-1 rounded-xl border border-white/[0.08] self-start md:self-center">
               <button
                 type="button"
                 onClick={() => setCategoryBoardTab('matrix')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   categoryBoardTab === 'matrix'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#151926] text-white shadow-xs'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <Table className="w-3.5 h-3.5 text-amber-600" />
+                <Table className="w-3.5 h-3.5 text-amber-400" />
                 <span>Batch Matrix Table</span>
               </button>
               <button
                 type="button"
                 onClick={() => setCategoryBoardTab('cards')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   categoryBoardTab === 'cards'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#151926] text-white shadow-xs'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <LayoutGrid className="w-3.5 h-3.5 text-slate-600" />
+                <LayoutGrid className="w-3.5 h-3.5 text-slate-400" />
                 <span>Flock Deep-Dive Cards</span>
               </button>
               <button
                 type="button"
                 onClick={() => setCategoryBoardTab('drivers')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   categoryBoardTab === 'drivers'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#151926] text-white shadow-xs'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <TrendingUp className="w-3.5 h-3.5 text-slate-600" />
+                <TrendingUp className="w-3.5 h-3.5 text-slate-400" />
                 <span>Cost Drivers</span>
               </button>
               <button
                 type="button"
                 onClick={() => setCategoryBoardTab('chart')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   categoryBoardTab === 'chart'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#151926] text-white shadow-xs'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <PieChartIcon className="w-3.5 h-3.5 text-slate-600" />
+                <PieChartIcon className="w-3.5 h-3.5 text-slate-400" />
                 <span>Donut Chart</span>
               </button>
             </div>
           </div>
 
           {/* Controls Bar: Metric Toggle (Amount, Unit, Percent) + Chick Cost */}
-          <div className="bg-white px-4 py-3 rounded-xl border border-slate-300 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="bg-[#10141f] px-4 py-3 rounded-2xl border border-white/[0.08] shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-3 flex-wrap">
-              <span className="font-bold text-slate-700 flex items-center gap-1.5 select-none">
+              <span className="font-semibold text-slate-300 flex items-center gap-1.5 select-none">
                 <Sliders className="w-3.5 h-3.5 text-slate-400" />
                 <span>Display Values As:</span>
               </span>
-              <div className="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+              <div className="inline-flex bg-[#0c0f17] p-0.5 rounded-xl border border-white/[0.08]">
                 <button
                   type="button"
                   onClick={() => setMatrixMetric('amount')}
-                  className={`px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     matrixMetric === 'amount'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#151926] text-white shadow-xs'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   ₹ Total Amount
@@ -1283,10 +1283,10 @@ export default function ExpensesView({
                 <button
                   type="button"
                   onClick={() => setMatrixMetric('unit')}
-                  className={`px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     matrixMetric === 'unit'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#151926] text-white shadow-xs'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   ₹ Cost Per Bird
@@ -1294,10 +1294,10 @@ export default function ExpensesView({
                 <button
                   type="button"
                   onClick={() => setMatrixMetric('percent')}
-                  className={`px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     matrixMetric === 'percent'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#151926] text-white shadow-xs'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   % Category Share
@@ -1305,18 +1305,18 @@ export default function ExpensesView({
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-xs font-semibold text-slate-600">
-              <label className="flex items-center gap-2 cursor-pointer select-none">
+            <div className="flex items-center gap-4 text-xs font-medium text-slate-400">
+              <label className="flex items-center gap-2 cursor-pointer select-none text-slate-300">
                 <input
                   type="checkbox"
                   checked={includeChickCost}
                   onChange={(e) => setIncludeChickCost(e.target.checked)}
-                  className="rounded border-slate-300 text-amber-600 focus:ring-amber-500 w-4 h-4 cursor-pointer"
+                  className="rounded border-white/[0.15] text-amber-500 focus:ring-amber-500 w-4 h-4 cursor-pointer accent-amber-500"
                 />
                 <span>Include Chick Acquisition Cost</span>
               </label>
-              <span className="text-slate-300 hidden sm:inline">|</span>
-              <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
+              <span className="text-white/[0.1] hidden sm:inline">|</span>
+              <span className="text-[11px] text-slate-500 font-mono hidden sm:inline">
                 Click any cell for receipt drill-down
               </span>
             </div>
@@ -1324,34 +1324,34 @@ export default function ExpensesView({
 
           {/* SUB-VIEW A: BATCH-BY-CATEGORY MATRIX TABLE */}
           {categoryBoardTab === 'matrix' && (
-            <div className="bg-white rounded-xl border border-slate-300 shadow-xs overflow-hidden">
+            <div className="bg-[#10141f] rounded-2xl border border-white/[0.08] shadow-xl overflow-hidden">
               <div className="overflow-x-auto custom-scroll">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-100/80 border-b border-slate-200 text-slate-700 font-bold">
+                    <tr className="bg-[#151926]/90 border-b border-white/[0.08] text-slate-300 font-semibold">
                       <th className="py-3.5 px-4 min-w-[220px]">Commercial Category</th>
                       {matrixBatches.map((b) => {
                         const meta = multiBatchMatrixData.batchMeta[b.batch_no];
                         return (
                           <th key={b.batch_no} className="py-3.5 px-3 min-w-[140px] text-right">
-                            <div className="font-mono font-black text-slate-900">Batch #{b.batch_no}</div>
-                            <div className="text-[10px] text-slate-500 font-normal">
+                            <div className="font-mono font-bold text-white">Batch #{b.batch_no}</div>
+                            <div className="text-[10px] text-slate-400 font-normal">
                               {meta ? `${formatNumber(meta.effectiveBirds)} birds` : ''}
                             </div>
                           </th>
                         );
                       })}
-                      <th className="py-3.5 px-4 min-w-[160px] text-right bg-amber-50/70 border-l border-amber-200">
-                        <div className="font-mono font-black text-amber-950">Grand Total Outlay</div>
-                        <div className="text-[10px] text-amber-700 font-normal">All Active Flocks</div>
+                      <th className="py-3.5 px-4 min-w-[160px] text-right bg-amber-500/10 border-l border-amber-500/20">
+                        <div className="font-mono font-bold text-amber-300">Grand Total Outlay</div>
+                        <div className="text-[10px] text-amber-400/80 font-normal">All Active Flocks</div>
                       </th>
-                      <th className="py-3.5 px-3 min-w-[130px] text-right bg-amber-50/70 border-l border-amber-200">
-                        <div className="font-mono font-black text-emerald-900">Weighted / Bird</div>
-                        <div className="text-[10px] text-emerald-700 font-normal">Average Cost</div>
+                      <th className="py-3.5 px-3 min-w-[130px] text-right bg-emerald-500/10 border-l border-emerald-500/20">
+                        <div className="font-mono font-bold text-emerald-300">Weighted / Bird</div>
+                        <div className="text-[10px] text-emerald-400/80 font-normal">Average Cost</div>
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-white/[0.06]">
                     {CATEGORY_DEFINITIONS.map((cat) => {
                       if (cat.key === 'chicks' && !includeChickCost) return null;
                       const item = multiBatchMatrixData.matrix[cat.key];
@@ -1363,14 +1363,14 @@ export default function ExpensesView({
                         : 0;
 
                       return (
-                        <tr key={cat.key} className="hover:bg-amber-50/40 transition">
-                          <td className="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2.5">
+                        <tr key={cat.key} className="hover:bg-white/[0.02] transition-colors">
+                          <td className="py-3 px-4 font-semibold text-white flex items-center gap-2.5">
                             <span
                               className="w-2.5 h-2.5 rounded-full shrink-0"
                               style={{ backgroundColor: cat.color }}
                             />
                             <div>
-                              <span className="font-bold text-slate-900">{cat.name}</span>
+                              <span className="font-semibold text-white">{cat.name}</span>
                               <span className="text-[10px] text-slate-400 block">{cat.tamil}</span>
                             </div>
                           </td>
@@ -1387,13 +1387,13 @@ export default function ExpensesView({
                               <td
                                 key={bNo}
                                 onClick={() => handleOpenDrilldown(bNo, cat.key)}
-                                className="py-3 px-3 text-right font-mono hover:bg-amber-100/60 cursor-pointer transition"
+                                className="py-3 px-3 text-right font-mono hover:bg-white/[0.04] cursor-pointer transition-colors"
                                 title={`Click to view Batch #${bNo} receipts for ${cat.name}`}
                               >
-                                <div className="font-bold text-slate-900">
+                                <div className="font-semibold text-white tabular-nums">
                                   {renderMatrixCellValue(amt, bTotal, birds)}
                                 </div>
-                                <div className="text-[10px] text-slate-400 font-mono">
+                                <div className="text-[10px] text-slate-400 font-mono tabular-nums">
                                   {matrixMetric !== 'percent' ? `${cellPct.toFixed(1)}%` : formatCurrency(amt)}
                                 </div>
                               </td>
@@ -1401,57 +1401,57 @@ export default function ExpensesView({
                           })}
 
                           {/* Grand Total */}
-                          <td className="py-3 px-4 text-right font-mono bg-amber-50/50 border-l border-amber-100">
-                            <span className="font-black text-amber-950">
+                          <td className="py-3 px-4 text-right font-mono bg-amber-500/[0.04] border-l border-white/[0.08]">
+                            <span className="font-bold text-amber-300 tabular-nums">
                               {formatCurrency(item.grandTotal)}
                             </span>
-                            <span className="text-[10px] text-amber-700 block font-mono font-semibold">
+                            <span className="text-[10px] text-amber-400/80 block font-mono font-medium tabular-nums">
                               {grandPct.toFixed(1)}% share
                             </span>
                           </td>
 
                           {/* Weighted Cost Per Bird */}
-                          <td className="py-3 px-3 text-right font-mono bg-amber-50/50 border-l border-amber-100 font-bold text-emerald-800">
+                          <td className="py-3 px-3 text-right font-mono bg-emerald-500/[0.04] border-l border-white/[0.08] font-bold text-emerald-400 tabular-nums">
                             ₹{weightedUnit.toFixed(2)}
                           </td>
                         </tr>
                       );
                     })}
                   </tbody>
-                  <tfoot className="bg-slate-100/90 font-bold border-t-2 border-slate-300">
-                    <tr className="bg-slate-100 text-slate-900">
-                      <td className="py-3.5 px-4 font-black uppercase text-[11px] tracking-wider text-slate-900">
+                  <tfoot className="bg-[#151926]/95 font-bold border-t-2 border-white/[0.12]">
+                    <tr className="text-white">
+                      <td className="py-3.5 px-4 font-bold uppercase text-[11px] tracking-wider text-slate-300">
                         TOTAL BATCH OUTLAY (₹)
                       </td>
                       {matrixBatches.map((b) => {
                         const total = multiBatchMatrixData.batchTotals[b.batch_no] || 0;
                         return (
-                          <td key={b.batch_no} className="py-3.5 px-3 text-right font-mono text-sm font-black text-amber-900">
+                          <td key={b.batch_no} className="py-3.5 px-3 text-right font-mono text-sm font-bold text-amber-300 tabular-nums">
                             {formatCurrency(total)}
                           </td>
                         );
                       })}
-                      <td className="py-3.5 px-4 text-right font-mono text-base font-black text-amber-950 bg-amber-100/70 border-l border-amber-300">
+                      <td className="py-3.5 px-4 text-right font-mono text-base font-bold text-amber-300 bg-amber-500/[0.06] border-l border-white/[0.08] tabular-nums">
                         {formatCurrency(multiBatchMatrixData.grandAllTotal)}
                       </td>
-                      <td className="py-3.5 px-3 text-right font-mono text-sm font-black text-emerald-900 bg-amber-100/70 border-l border-amber-300">
+                      <td className="py-3.5 px-3 text-right font-mono text-sm font-bold text-emerald-400 bg-emerald-500/[0.06] border-l border-white/[0.08] tabular-nums">
                         ₹{(multiBatchMatrixData.grandAllTotal / multiBatchMatrixData.totalFlockChicks).toFixed(2)}
                       </td>
                     </tr>
-                    <tr className="bg-slate-50 text-[11px] text-slate-600 font-medium border-t border-slate-200">
-                      <td className="py-2.5 px-4 font-bold text-slate-700">Cost Per Alive Bird (₹/bird)</td>
+                    <tr className="text-[11px] text-slate-400 font-medium border-t border-white/[0.06]">
+                      <td className="py-2.5 px-4 font-semibold text-slate-300">Cost Per Alive Bird (₹/bird)</td>
                       {matrixBatches.map((b) => {
                         const total = multiBatchMatrixData.batchTotals[b.batch_no] || 0;
                         const meta = multiBatchMatrixData.batchMeta[b.batch_no];
                         const birds = meta && meta.effectiveBirds > 0 ? meta.effectiveBirds : 1;
                         return (
-                          <td key={b.batch_no} className="py-2.5 px-3 text-right font-mono font-bold text-emerald-800">
+                          <td key={b.batch_no} className="py-2.5 px-3 text-right font-mono font-semibold text-emerald-400 tabular-nums">
                             ₹{(total / birds).toFixed(2)}
                           </td>
                         );
                       })}
-                      <td className="py-2.5 px-4 text-right font-mono font-bold text-slate-500 bg-amber-50/40 border-l border-amber-200">—</td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-900 bg-amber-50/40 border-l border-amber-200">
+                      <td className="py-2.5 px-4 text-right font-mono font-medium text-slate-500 bg-amber-500/[0.03] border-l border-white/[0.08]">—</td>
+                      <td className="py-2.5 px-3 text-right font-mono font-semibold text-emerald-400 bg-emerald-500/[0.03] border-l border-white/[0.08]">
                         Weighted Avg
                       </td>
                     </tr>
@@ -1482,53 +1482,53 @@ export default function ExpensesView({
                 }).filter((c) => c.amount > 0).sort((a, b) => b.amount - a.amount);
 
                 return (
-                  <div key={bNo} className="bg-white rounded-xl border border-slate-300 shadow-xs p-5 space-y-4 hover:border-amber-400 transition">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div key={bNo} className="bg-[#10141f] rounded-2xl border border-white/[0.08] shadow-xl p-5 space-y-4 hover:border-white/[0.16] transition-colors">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                       <div>
-                        <span className="text-[10px] font-bold font-mono uppercase bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
+                        <span className="text-[10px] font-semibold font-mono uppercase bg-[#151926] text-slate-300 px-2 py-0.5 rounded-md border border-white/[0.08]">
                           Batch #{bNo}
                         </span>
-                        <h4 className="font-black text-sm text-slate-900 mt-1">Batch #{bNo} Flock</h4>
+                        <h4 className="font-bold text-sm text-white mt-1">Batch #{bNo} Flock</h4>
                         <span className="text-[11px] text-slate-400 font-mono">{formatDate(b.date)}</span>
                       </div>
                       <div className="text-right">
-                        <span className="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                        <span className="text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg tabular-nums">
                           {formatNumber(alive)} alive
                         </span>
                       </div>
                     </div>
 
-                    <div className="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200 flex items-center justify-between">
+                    <div className="bg-amber-500/10 p-3.5 rounded-xl border border-amber-500/20 flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] font-bold uppercase text-amber-900 block">Total Batch Spend</span>
-                        <div className="text-xl sm:text-2xl font-black font-mono text-amber-950">{formatCurrency(total)}</div>
+                        <span className="text-[10px] font-semibold uppercase text-amber-300 block">Total Batch Spend</span>
+                        <div className="text-xl sm:text-2xl font-bold font-mono text-amber-300 tabular-nums">{formatCurrency(total)}</div>
                       </div>
                       <div className="text-right">
-                        <span className="text-[10px] font-bold uppercase text-emerald-900 block">Cost / Single Bird</span>
-                        <div className="text-lg sm:text-xl font-black font-mono text-emerald-800">₹{costPerBird.toFixed(2)}</div>
+                        <span className="text-[10px] font-semibold uppercase text-emerald-300 block">Cost / Single Bird</span>
+                        <div className="text-lg sm:text-xl font-bold font-mono text-emerald-300 tabular-nums">₹{costPerBird.toFixed(2)}</div>
                       </div>
                     </div>
 
                     <div className="space-y-2 pt-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Category Distribution</span>
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">Category Distribution</span>
                       {catBreakdown.map((cat) => (
                         <div
                           key={cat.key}
                           onClick={() => handleOpenDrilldown(bNo, cat.key)}
-                          className="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 transition cursor-pointer border border-slate-200 space-y-1"
+                          className="p-2.5 rounded-xl bg-[#151926] hover:bg-[#1f2538] transition-colors cursor-pointer border border-white/[0.08] space-y-1.5"
                           title="Click to view receipts"
                         >
                           <div className="flex justify-between items-center text-xs">
-                            <span className="font-semibold text-slate-800 flex items-center gap-1.5 truncate max-w-[170px]">
+                            <span className="font-medium text-slate-200 flex items-center gap-1.5 truncate max-w-[170px]">
                               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: cat.color }} />
                               <span>{cat.name}</span>
                             </span>
-                            <span className="font-mono font-bold text-slate-900">
+                            <span className="font-mono font-semibold text-white tabular-nums">
                               {formatCurrency(cat.amount)}{' '}
                               <span className="text-[10px] text-slate-400 font-normal">({cat.pct.toFixed(0)}%)</span>
                             </span>
                           </div>
-                          <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                          <div className="w-full bg-white/[0.08] h-1.5 rounded-full overflow-hidden">
                             <div className="h-full rounded-full transition-all duration-300" style={{ width: `${cat.pct}%`, backgroundColor: cat.color }} />
                           </div>
                         </div>
@@ -1543,43 +1543,43 @@ export default function ExpensesView({
           {/* SUB-VIEW C: COST DRIVERS & BENCHMARKS */}
           {categoryBoardTab === 'drivers' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 bg-white p-5 rounded-xl border border-slate-300 shadow-xs space-y-4">
-                <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+              <div className="lg:col-span-7 bg-[#10141f] p-5 rounded-2xl border border-white/[0.08] shadow-xl space-y-4">
+                <div className="border-b border-white/[0.08] pb-3 flex items-center justify-between">
                   <div>
-                    <h3 className="font-bold text-sm text-slate-900">Poultry Cost Ranking & Commercial Share</h3>
-                    <p className="text-xs text-slate-500">Sorted from highest financial outlay to lowest across all monitored batches</p>
+                    <h3 className="font-bold text-sm text-white">Poultry Cost Ranking & Commercial Share</h3>
+                    <p className="text-xs text-slate-400">Sorted from highest financial outlay to lowest across all monitored batches</p>
                   </div>
-                  <span className="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2 py-1 rounded-md">
+                  <span className="text-xs font-mono font-semibold text-slate-300 bg-[#151926] px-2 py-1 rounded-md border border-white/[0.08]">
                     {categoryStats.length} Active Categories
                   </span>
                 </div>
 
                 <div className="space-y-3">
                   {categoryStats.map((cat, idx) => (
-                    <div key={cat.key} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 transition space-y-2">
+                    <div key={cat.key} className="p-3.5 rounded-xl border border-white/[0.08] bg-[#151926] hover:bg-[#1f2538] transition-colors space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                          <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-800 text-[10px] font-black font-mono flex items-center justify-center">
+                          <span className="w-5 h-5 rounded-full bg-white/[0.06] text-slate-300 text-[10px] font-bold font-mono flex items-center justify-center">
                             #{idx + 1}
                           </span>
                           <div>
-                            <span className="text-xs font-bold text-slate-900">{cat.name}</span>
-                            <span className="text-[10px] text-slate-500 ml-1.5">({cat.tamil})</span>
+                            <span className="text-xs font-semibold text-white">{cat.name}</span>
+                            <span className="text-[10px] text-slate-400 ml-1.5">({cat.tamil})</span>
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="text-sm font-black font-mono text-slate-900">{formatCurrency(cat.value)}</span>
-                          <span className="text-xs font-mono font-bold text-slate-600 ml-2">{cat.percent.toFixed(1)}%</span>
+                          <span className="text-sm font-bold font-mono text-white tabular-nums">{formatCurrency(cat.value)}</span>
+                          <span className="text-xs font-mono font-semibold text-amber-400 ml-2 tabular-nums">{cat.percent.toFixed(1)}%</span>
                         </div>
                       </div>
 
-                      <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-white/[0.08] h-2 rounded-full overflow-hidden">
                         <div className="h-full transition-all duration-300" style={{ width: `${cat.percent}%`, backgroundColor: cat.color }} />
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono">
+                      <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono tabular-nums">
                         <span>
-                          Weighted Unit Cost: <strong className="text-emerald-800">₹{cat.costPerBird.toFixed(2)} / bird</strong>
+                          Weighted Unit Cost: <strong className="text-emerald-400">₹{cat.costPerBird.toFixed(2)} / bird</strong>
                         </span>
                         <span>Commercial Share: {cat.percent.toFixed(1)}% of farm outlay</span>
                       </div>
@@ -1590,40 +1590,40 @@ export default function ExpensesView({
 
               {/* Benchmarking Guide */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-xl border border-slate-700 shadow-xs space-y-3">
+                <div className="bg-[#10141f] text-white p-5 rounded-2xl border border-white/[0.08] shadow-xl space-y-3">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     <h4 className="font-bold text-sm text-white">Commercial Farm Cost Guardrails</h4>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-400 leading-relaxed">
                     Standard cost distribution benchmarks for commercial broiler & country chicken farming:
                   </p>
                   <div className="space-y-2 pt-2 text-xs">
-                    <div className="flex justify-between items-center p-2 rounded-lg bg-slate-800/80 border border-slate-700">
+                    <div className="flex justify-between items-center p-2 rounded-xl bg-[#151926] border border-white/[0.08]">
                       <span className="text-slate-300">Feed & Nutrition:</span>
-                      <span className="font-mono font-bold text-amber-400">62% – 68% (Target)</span>
+                      <span className="font-mono font-semibold text-amber-400">62% – 68% (Target)</span>
                     </div>
-                    <div className="flex justify-between items-center p-2 rounded-lg bg-slate-800/80 border border-slate-700">
+                    <div className="flex justify-between items-center p-2 rounded-xl bg-[#151926] border border-white/[0.08]">
                       <span className="text-slate-300">Day-Old Chicks (DOC):</span>
-                      <span className="font-mono font-bold text-slate-200">18% – 22% (Target)</span>
+                      <span className="font-mono font-semibold text-slate-200">18% – 22% (Target)</span>
                     </div>
-                    <div className="flex justify-between items-center p-2 rounded-lg bg-slate-800/80 border border-slate-700">
+                    <div className="flex justify-between items-center p-2 rounded-xl bg-[#151926] border border-white/[0.08]">
                       <span className="text-slate-300">Vaccines & Medicines:</span>
-                      <span className="font-mono font-bold text-sky-400">&lt; 5% (Target)</span>
+                      <span className="font-mono font-semibold text-sky-400">&lt; 5% (Target)</span>
                     </div>
-                    <div className="flex justify-between items-center p-2 rounded-lg bg-slate-800/80 border border-slate-700">
+                    <div className="flex justify-between items-center p-2 rounded-xl bg-[#151926] border border-white/[0.08]">
                       <span className="text-slate-300">Labor & Utilities:</span>
-                      <span className="font-mono font-bold text-indigo-400">5% – 8% (Target)</span>
+                      <span className="font-mono font-semibold text-indigo-400">5% – 8% (Target)</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 space-y-2 text-xs">
-                  <div className="flex items-center gap-2 font-bold text-amber-950">
-                    <AlertCircle className="w-4 h-4 text-amber-600" />
+                <div className="p-4 bg-amber-500/10 rounded-2xl border border-amber-500/25 text-amber-300 space-y-2 text-xs">
+                  <div className="flex items-center gap-2 font-semibold text-amber-300">
+                    <AlertCircle className="w-4 h-4 text-amber-400" />
                     <span>Commercial Farm Rule</span>
                   </div>
-                  <p className="text-slate-700 leading-relaxed">
+                  <p className="text-slate-300 leading-relaxed">
                     Feed efficiency is the single greatest determinant of profit. If Feed cost exceeds 72%, check for feed wastage, feeder height adjustments, or low feed conversion ratio (FCR).
                   </p>
                 </div>
@@ -1634,13 +1634,13 @@ export default function ExpensesView({
           {/* SUB-VIEW D: TRADITIONAL PIE CHART & BREAKDOWN */}
           {categoryBoardTab === 'chart' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-5 bg-white p-6 rounded-xl border border-slate-300 shadow-xs flex flex-col items-center justify-between">
-                <div className="w-full flex items-center justify-between border-b border-slate-200 pb-3 mb-2">
+              <div className="lg:col-span-5 bg-[#10141f] p-6 rounded-2xl border border-white/[0.08] shadow-xl flex flex-col items-center justify-between">
+                <div className="w-full flex items-center justify-between border-b border-white/[0.08] pb-3 mb-2">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">Category Share Distribution</h3>
-                    <p className="text-[11px] text-slate-500">Interactive Visual Breakdown</p>
+                    <h3 className="text-sm font-bold text-white">Category Share Distribution</h3>
+                    <p className="text-[11px] text-slate-400">Interactive Visual Breakdown</p>
                   </div>
-                  <span className="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2 py-1 rounded-md">
+                  <span className="text-xs font-mono font-semibold text-slate-300 bg-[#151926] px-2 py-1 rounded-md border border-white/[0.08]">
                     100% Outlay
                   </span>
                 </div>
@@ -1667,7 +1667,7 @@ export default function ExpensesView({
                             <Cell
                               key={`cell-${index}`}
                               fill={entry.color}
-                              stroke={selectedCategoryKey === entry.key ? '#0f172a' : '#ffffff'}
+                              stroke={selectedCategoryKey === entry.key ? '#10b981' : '#10141f'}
                               strokeWidth={selectedCategoryKey === entry.key ? 3 : 2}
                               className="transition-all duration-150"
                             />
@@ -1678,29 +1678,29 @@ export default function ExpensesView({
                     </ResponsiveContainer>
 
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                      <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
                         Total Outlay
                       </span>
-                      <span className="text-xl font-black text-slate-900 font-mono">
+                      <span className="text-xl font-bold text-white font-mono tabular-nums">
                         {formatCurrency(totalExpensesCalculated)}
                       </span>
-                      <span className="text-[11px] font-semibold text-slate-500">
+                      <span className="text-[11px] font-medium text-slate-400">
                         {categoryStats.length} Categories
                       </span>
                     </div>
                   </div>
                 ) : (
-                  <div className="w-full h-72 flex flex-col items-center justify-center text-center p-6 bg-slate-50 rounded-xl border border-dashed border-slate-300 my-2">
-                    <div className="w-12 h-12 rounded-xl bg-slate-200 text-slate-500 flex items-center justify-center mb-3">
+                  <div className="w-full h-72 flex flex-col items-center justify-center text-center p-6 bg-[#151926] rounded-2xl border border-dashed border-white/[0.1] my-2">
+                    <div className="w-12 h-12 rounded-xl bg-[#0c0f17] text-slate-400 flex items-center justify-center mb-3">
                       <PieChartIcon className="w-6 h-6" />
                     </div>
-                    <h4 className="text-sm font-bold text-slate-800 mb-1">No Expense Data Recorded</h4>
-                    <p className="text-xs text-slate-500 max-w-xs mb-4">
+                    <h4 className="text-sm font-bold text-white mb-1">No Expense Data Recorded</h4>
+                    <p className="text-xs text-slate-400 max-w-xs mb-4">
                       Add feed, chick purchase, or medicines to view the commercial cost pie chart.
                     </p>
                     <button
                       onClick={() => openModal('expense', { isInfra: false })}
-                      className="bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-xs cursor-pointer"
+                      className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-colors shadow-xs cursor-pointer"
                     >
                       + Add First Expense
                     </button>
@@ -1709,14 +1709,14 @@ export default function ExpensesView({
               </div>
 
               {/* Right: Ranking List */}
-              <div className="lg:col-span-7 bg-white p-6 rounded-xl border border-slate-300 shadow-xs flex flex-col justify-between">
+              <div className="lg:col-span-7 bg-[#10141f] p-6 rounded-2xl border border-white/[0.08] shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-4">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900">Category Cost Ranking & Metrics</h3>
-                      <p className="text-[11px] text-slate-500">Breakdown sorted by highest cost driver to lowest</p>
+                      <h3 className="text-sm font-bold text-white">Category Cost Ranking & Metrics</h3>
+                      <p className="text-[11px] text-slate-400">Breakdown sorted by highest cost driver to lowest</p>
                     </div>
-                    <span className="text-xs text-slate-500 font-medium">
+                    <span className="text-xs text-slate-400 font-medium">
                       {categoryStats.length} Active Drivers
                     </span>
                   </div>
@@ -1728,38 +1728,38 @@ export default function ExpensesView({
                         <div
                           key={cat.key}
                           onClick={() => setSelectedCategoryKey(isSelected ? null : cat.key)}
-                          className={`p-3.5 rounded-xl border transition cursor-pointer ${
+                          className={`p-3.5 rounded-xl border transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-amber-50/60 border-amber-300 ring-1 ring-amber-400'
-                              : 'bg-slate-50 hover:bg-slate-100/80 border-slate-200'
+                              ? 'bg-amber-500/10 border-amber-500/30 ring-1 ring-amber-500/20'
+                              : 'bg-[#151926] hover:bg-[#1f2538] border-white/[0.08]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1.5">
                             <div className="flex items-center gap-2.5">
-                              <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center font-mono">
+                              <span className="w-5 h-5 rounded-full bg-white/[0.06] text-slate-300 text-[10px] font-bold flex items-center justify-center font-mono">
                                 #{idx + 1}
                               </span>
                               <div className="flex items-center gap-1.5">
                                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cat.color }} />
-                                <span className="text-xs font-bold text-slate-900">{cat.name}</span>
-                                <span className="text-[10px] text-slate-500 hidden sm:inline">({cat.tamil})</span>
+                                <span className="text-xs font-semibold text-white">{cat.name}</span>
+                                <span className="text-[10px] text-slate-400 hidden sm:inline">({cat.tamil})</span>
                               </div>
                             </div>
                             <div className="text-right">
-                              <span className="text-xs font-black font-mono text-slate-900">{formatCurrency(cat.value)}</span>
-                              <span className="text-[11px] font-bold text-slate-600 font-mono ml-2">{cat.percent.toFixed(1)}%</span>
+                              <span className="text-xs font-bold font-mono text-white tabular-nums">{formatCurrency(cat.value)}</span>
+                              <span className="text-[11px] font-semibold text-amber-400 font-mono ml-2 tabular-nums">{cat.percent.toFixed(1)}%</span>
                             </div>
                           </div>
-                          <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden mb-2">
+                          <div className="w-full bg-white/[0.08] rounded-full h-1.5 overflow-hidden mb-2">
                             <div className="h-full rounded-full transition-all duration-300" style={{ width: `${cat.percent}%`, backgroundColor: cat.color }} />
                           </div>
-                          <div className="flex items-center justify-between text-[11px] text-slate-500">
+                          <div className="flex items-center justify-between text-[11px] text-slate-400">
                             <span className="flex items-center gap-1">
                               <Receipt className="w-3 h-3 text-slate-400" />
                               <span>{cat.count} {cat.count === 1 ? 'transaction' : 'transactions'}</span>
                             </span>
                             {cat.costPerBird > 0 && (
-                              <span className="font-mono font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[10px]">
+                              <span className="font-mono font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/25 text-[10px] tabular-nums">
                                 ₹{cat.costPerBird.toFixed(2)} / bird
                               </span>
                             )}
@@ -1776,15 +1776,15 @@ export default function ExpensesView({
       )}
 
       {/* 5. Itemized Ledger Table (Shown in 'ledger' mode or below dashboard) */}
-      <div className="bg-white rounded-xl border border-slate-300 shadow-xs overflow-hidden">
+      <div className="bg-[#10141f] rounded-2xl border border-white/[0.08] shadow-xl overflow-hidden">
         {/* Table Toolbar */}
-        <div className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 border-b border-white/[0.08] bg-[#151926]/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-bold text-white">
               {activeLedgerTab === 'batch' ? 'Flock Batch Expenses' : 'Infrastructure & Overhead Expenses'}
             </h3>
             {selectedCategoryKey && (
-              <span className="text-xs bg-amber-100 text-amber-900 font-semibold px-2 py-0.5 rounded-full border border-amber-300">
+              <span className="text-xs bg-amber-500/10 text-amber-300 font-semibold px-2 py-0.5 rounded-full border border-amber-500/25">
                 Filtered: {CATEGORY_DEFINITIONS.find((c) => c.key === selectedCategoryKey)?.name}
               </span>
             )}
@@ -1792,23 +1792,23 @@ export default function ExpensesView({
 
           {/* Sub-tab switcher */}
           <div className="flex items-center gap-2">
-            <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-200">
+            <div className="flex items-center bg-[#0c0f17] p-0.5 rounded-xl border border-white/[0.08]">
               <button
                 onClick={() => setActiveLedgerTab('batch')}
-                className={`px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   activeLedgerTab === 'batch'
-                    ? 'bg-amber-600 text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#151926] text-white shadow-xs'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Batch Expenses ({expenses.length})
               </button>
               <button
                 onClick={() => setActiveLedgerTab('infra')}
-                className={`px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   activeLedgerTab === 'infra'
-                    ? 'bg-amber-600 text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#151926] text-white shadow-xs'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Infra Overhead ({infraExpenses.length})
@@ -1817,7 +1817,7 @@ export default function ExpensesView({
 
             <button
               onClick={() => openModal('expense', { isInfra: activeLedgerTab === 'infra' })}
-              className="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer shadow-xs"
+              className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors cursor-pointer shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{activeLedgerTab === 'batch' ? 'Record Batch Outlay' : 'Log Infra Outlay'}</span>
@@ -1827,36 +1827,37 @@ export default function ExpensesView({
 
         {/* Ledger Table */}
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full text-left border-collapse font-mono text-xs">
             <thead>
-              <tr className="bg-slate-100/70 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <tr className="bg-[#151926]/90 border-b border-white/[0.08] text-[11px] font-semibold text-slate-300 uppercase tracking-wider font-mono">
                 <th className="py-3 px-4">Date</th>
                 {activeLedgerTab === 'batch' && <th className="py-3 px-4">Flock Batch</th>}
                 <th className="py-3 px-4">Category</th>
-                <th className="py-3 px-4">Classification / Description</th>
+                <th className="py-3 px-4">Classification & Notes</th>
+                <th className="py-3 px-3 text-center">Receipt Bill</th>
                 <th className="py-3 px-4 text-right">Amount Outlay</th>
                 <th className="py-3 px-4 text-center">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-white/[0.06] text-xs">
               {ledgerRows.length > 0 ? (
                 ledgerRows.map((item) => {
                   const cat = getCategoryForExpense(item.expense_type);
                   return (
-                    <tr key={item.id} className="hover:bg-slate-50 transition">
-                      <td className="py-3 px-4 text-slate-500 font-mono">
+                    <tr key={item.id} className="hover:bg-white/[0.02] transition-colors">
+                      <td className="py-3 px-4 text-slate-400 font-mono">
                         {formatDate(item.date)}
                       </td>
                       {activeLedgerTab === 'batch' && (
                         <td className="py-3 px-4">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-mono font-bold">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/25 text-[11px] font-mono font-semibold">
                             Batch #{item.batch}
                           </span>
                         </td>
                       )}
-                      <td className="py-3 px-4">
+                      <td className="py-3 px-4 font-sans">
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${cat.badgeBg}`}
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${cat.badgeBg}`}
                         >
                           <span
                             className="w-1.5 h-1.5 rounded-full"
@@ -1865,10 +1866,30 @@ export default function ExpensesView({
                           <span>{cat.name}</span>
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-semibold text-slate-800">
-                        {item.expense_type}
+                      <td className="py-3 px-4 font-sans">
+                        <span className="font-semibold text-white block">{item.expense_type}</span>
+                        {item.notes && (
+                          <span className="text-[11px] text-slate-400 block mt-0.5">
+                            {item.notes}
+                          </span>
+                        )}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono font-black text-amber-700 text-sm">
+                      <td className="py-3 px-3 text-center">
+                        {item.bill_image ? (
+                          <a
+                            href={item.bill_image}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/25 text-[11px] font-semibold hover:bg-amber-500/20 hover:text-white transition-colors cursor-pointer"
+                            title="Open attached bill receipt"
+                          >
+                            View Bill
+                          </a>
+                        ) : (
+                          <span className="text-slate-600 text-xs">—</span>
+                        )}
+                      </td>
+                      <td className="py-3 px-4 text-right font-mono font-bold text-amber-400 text-sm tabular-nums">
                         -{formatCurrency(item.amount)}
                       </td>
                       <td className="py-3 px-4 text-center">
@@ -1876,7 +1897,7 @@ export default function ExpensesView({
                           <button
                             type="button"
                             onClick={() => openModal('expense', { ...item, isInfra: activeLedgerTab === 'infra' })}
-                            className="p-1.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer"
+                            className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.08] rounded-lg transition-colors cursor-pointer"
                             title="Edit expense outlay"
                           >
                             <Pencil className="w-3.5 h-3.5" />
@@ -1886,16 +1907,16 @@ export default function ExpensesView({
                             onClick={() => {
                               if (confirm(`Delete expense "${item.expense_type}" for ${formatCurrency(item.amount)}?`)) {
                                 if (activeLedgerTab === 'batch') {
-                                  onDeleteExpense(item.id);
+                                   onDeleteExpense(item.id);
                                 } else {
                                   onDeleteInfraExpense(item.id);
                                 }
                               }
                             }}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
+                            className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
                             title="Delete expense"
                           >
-                            <Trash2 className="w-4 h-4" />
+                            <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </td>
@@ -1904,7 +1925,7 @@ export default function ExpensesView({
                 })
               ) : (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-slate-400">
+                  <td colSpan={7} className="py-10 text-center text-slate-400 font-sans">
                     No expense records found matching current selection.
                   </td>
                 </tr>
@@ -1916,43 +1937,43 @@ export default function ExpensesView({
 
       {/* 6. Itemized Category Receipt Drill-Down Modal */}
       {drilldownData && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-slate-300 shadow-2xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#10141f] rounded-2xl border border-white/[0.12] shadow-2xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-200 px-2 py-0.5 rounded font-mono">
+                <span className="text-[10px] font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/25 px-2 py-0.5 rounded-md font-mono">
                   Batch #{drilldownData.batchNo}
                 </span>
-                <h3 className="font-bold text-base text-slate-900 mt-1 flex items-center gap-2">
+                <h3 className="font-bold text-base text-white mt-1 flex items-center gap-2">
                   <span
                     className="w-2.5 h-2.5 rounded-full"
                     style={{ backgroundColor: drilldownData.color }}
                   />
                   <span>{drilldownData.catName}</span>
                   {drilldownData.catTamil && (
-                    <span className="text-xs text-slate-500 font-normal">({drilldownData.catTamil})</span>
+                    <span className="text-xs text-slate-400 font-normal">({drilldownData.catTamil})</span>
                   )}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setDrilldownData(null)}
-                className="text-slate-400 hover:text-slate-700 text-lg leading-none p-1 cursor-pointer"
+                className="text-slate-400 hover:text-white text-lg leading-none p-1 cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <div className="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+            <div className="flex items-center justify-between bg-[#0c0f17] p-3 rounded-xl border border-white/[0.08] text-xs">
               <div>
-                <span className="text-slate-500 block font-medium">Total Outlay in Category:</span>
-                <span className="text-xl font-black font-mono text-amber-900">
+                <span className="text-slate-400 block font-medium">Total Outlay in Category:</span>
+                <span className="text-xl font-bold font-mono text-amber-400 tabular-nums">
                   {formatCurrency(drilldownData.total)}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-slate-500 block font-medium">Itemized Records:</span>
-                <span className="text-xs font-bold font-mono text-slate-700">
+                <span className="text-slate-400 block font-medium">Itemized Records:</span>
+                <span className="text-xs font-semibold font-mono text-slate-200">
                   {drilldownData.entries.length} record(s)
                 </span>
               </div>
@@ -1964,29 +1985,29 @@ export default function ExpensesView({
                 drilldownData.entries.map((item, idx) => (
                   <div
                     key={item.id || idx}
-                    className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-white transition text-xs"
+                    className="flex items-center justify-between p-2.5 rounded-xl border border-white/[0.08] bg-[#151926] hover:bg-[#1f2538] transition-colors text-xs"
                   >
                     <div>
-                      <span className="font-bold text-slate-900 block">
+                      <span className="font-semibold text-white block">
                         {item.expense_type || item.notes || 'Expense Record'}
                       </span>
                       <span className="text-[11px] text-slate-400 font-mono">
                         {formatDate(item.date)}
                       </span>
                     </div>
-                    <span className="text-sm font-mono font-black text-amber-800">
+                    <span className="text-sm font-mono font-bold text-amber-400 tabular-nums">
                       -{formatCurrency(item.amount)}
                     </span>
                   </div>
                 ))
               ) : (
-                <div className="py-6 text-center text-xs text-slate-400">
+                <div className="py-6 text-center text-xs text-slate-400 font-sans">
                   No individual transactions recorded for this category in Batch #{drilldownData.batchNo}.
                 </div>
               )}
             </div>
 
-            <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
+            <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => {
@@ -1994,7 +2015,7 @@ export default function ExpensesView({
                   setActiveLedgerTab('batch');
                   setDrilldownData(null);
                 }}
-                className="text-xs font-bold text-amber-700 hover:text-amber-800 hover:underline cursor-pointer flex items-center gap-1"
+                className="text-xs font-semibold text-amber-400 hover:text-amber-300 hover:underline cursor-pointer flex items-center gap-1"
               >
                 <span>Filter Full Ledger Table</span>
                 <ArrowRight className="w-3 h-3" />
@@ -2002,7 +2023,7 @@ export default function ExpensesView({
               <button
                 type="button"
                 onClick={() => setDrilldownData(null)}
-                className="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
+                className="px-4 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 Done
               </button>

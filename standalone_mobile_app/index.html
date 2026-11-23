@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CoopOS" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="favicon.svg" />
+  <title>CoopOS Mobile — Standalone Cloud Client</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090a0f',
+            card: '#10141f',
+            cardElevated: '#151926',
+            inputBg: '#090b10',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #090a0f;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-obsidian min-h-screen text-slate-100 flex flex-col antialiased select-none pb-24">
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-[#10141f]/95 backdrop-blur-md border-b border-white/[0.08] px-4 py-3">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <span class="text-xl">🐔</span>
+        <div>
+          <div className="flex items-center space-x-1.5" style="display: flex; align-items: center; gap: 6px;">
+            <span class="font-bold text-base tracking-tight text-white">CoopOS</span>
+            <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+              Standalone
+            </span>
+          </div>
+          <div id="connectionStatusBadge" class="text-[10px] text-emerald-400 font-mono flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+            <span>Neon Cloud Live</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <!-- Sync / Refresh Button -->
+        <button id="btnRefresh" onclick="loadAllFarmData(true)" class="p-2 rounded-xl bg-white/[0.05] border border-white/[0.08] text-slate-300 hover:text-white active:scale-95 transition">
+          <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+        </button>
+
+        <!-- Cloud Key Config Button -->
+        <button onclick="switchTab('cloud')" class="p-2 rounded-xl bg-white/[0.05] border border-white/[0.08] text-slate-300 hover:text-white active:scale-95 transition" title="Cloud Settings">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Flock Batch Filter Pills (Batches, Sales, Expenses) -->
+    <div id="batchFilterContainer" class="mt-2.5 flex items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5">
+      <button onclick="setBatchFilter('ALL')" id="filter-btn-ALL" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition bg-emerald-500 text-slate-950 shadow-sm">
+        All Flocks
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= FLOATING TOAST ================= -->
+  <div id="toast" class="fixed top-16 left-4 right-4 z-50 p-3 rounded-xl bg-emerald-500 text-slate-950 font-medium text-sm flex items-center shadow-lg transition-all transform duration-300 opacity-0 pointer-events-none translate-y-[-10px]">
+    <span id="toastMsg">Action completed successfully</span>
+  </div>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <main class="flex-1 px-4 py-4 max-w-lg mx-auto w-full">
+
+    <!-- ---------------------------------------------------- -->
+    <!-- TAB 1: BATCH DASHBOARD                               -->
+    <!-- ---------------------------------------------------- -->
+    <section id="tab-batches" class="space-y-4">
+      <!-- Farm KPI Summary -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-[#10141f] to-[#151926] border border-white/[0.08] shadow-sm">
+        <div class="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+          <span class="text-xs uppercase font-mono tracking-wider text-slate-400">Live Birds in Shed</span>
+          <span id="kpiFlockCount" class="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+            0 Flocks
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline justify-between">
+          <div>
+            <div id="kpiRemainingBirds" class="text-3xl font-extrabold font-mono text-emerald-400 tracking-tight">0</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Live birds currently in shed</div>
+          </div>
+          <div class="text-right">
+            <div id="kpiNetProfit" class="text-lg font-bold font-mono text-emerald-400">₹0</div>
+            <div class="text-[11px] text-slate-400">Total Farm P&L</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/[0.06] text-center font-mono">
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">Placed</div>
+            <div id="kpiTotalPlaced" class="text-sm font-bold text-slate-200 mt-0.5">0</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">Sold</div>
+            <div id="kpiTotalSold" class="text-sm font-bold text-sky-400 mt-0.5">0</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400 uppercase">Mortality</div>
+            <div id="kpiMortalityRate" class="text-sm font-bold text-rose-400 mt-0.5">0.0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batch Cards List -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs uppercase font-mono tracking-wider text-slate-400 font-semibold">Active Batches Overview</h3>
+          <button onclick="openEntryForm('sale')" class="text-xs text-emerald-400 font-semibold flex items-center hover:underline">
+            + Quick Entry
+          </button>
+        </div>
+        <div id="batchCardsList" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- TAB 2: SALES DATA & CRUD                             -->
+    <!-- ---------------------------------------------------- -->
+    <section id="tab-sales" class="space-y-4 hidden">
+      <!-- Sales Stats Strip -->
+      <div class="p-4 rounded-xl bg-gradient-to-br from-[#10141f] to-[#151926] border border-white/[0.08]">
+        <div class="flex items-center justify-between text-xs text-slate-400 uppercase font-mono">
+          <span>Realized Sales Revenue</span>
+          <span id="salesDispatchesCount" class="font-semibold text-emerald-400">0 Dispatches</span>
+        </div>
+        <div id="salesTotalRevenue" class="text-2xl font-extrabold font-mono text-emerald-400 mt-1">₹0</div>
+        <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-white/[0.06] text-center text-xs font-mono">
+          <div>
+            <div class="text-[10px] text-slate-400">BIRDS SOLD</div>
+            <div id="salesTotalBirds" class="font-bold text-slate-200 mt-0.5">0</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">BIOMASS</div>
+            <div id="salesTotalKg" class="font-bold text-slate-200 mt-0.5">0.0 kg</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">UPI / GPAY</div>
+            <div id="salesUpiCount" class="font-bold text-amber-400 mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div>
+        <input
+          type="text"
+          id="salesSearchInput"
+          oninput="renderSalesList()"
+          placeholder="Search by buyer name, date..."
+          class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#10141f] border border-white/[0.08] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+        />
+      </div>
+
+      <!-- Sales List -->
+      <div id="salesCardsList" class="space-y-2.5">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- TAB 3: EXPENSES DATA & CRUD                          -->
+    <!-- ---------------------------------------------------- -->
+    <section id="tab-expenses" class="space-y-4 hidden">
+      <!-- Expense Stats Strip -->
+      <div class="p-4 rounded-xl bg-gradient-to-br from-[#10141f] to-[#151926] border border-white/[0.08]">
+        <div class="flex items-center justify-between text-xs text-slate-400 uppercase font-mono">
+          <span>Total Operational Outlay</span>
+          <span id="expRecordsCount" class="font-semibold text-rose-400">0 Records</span>
+        </div>
+        <div id="expTotalAmount" class="text-2xl font-extrabold font-mono text-rose-400 mt-1">₹0</div>
+        <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-white/[0.06] text-center text-xs font-mono">
+          <div>
+            <div class="text-[10px] text-slate-400">FEED</div>
+            <div id="expFeedTotal" class="font-bold text-slate-200 mt-0.5">₹0</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">MEDICINES</div>
+            <div id="expMedsTotal" class="font-bold text-slate-200 mt-0.5">₹0</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">OVERHEAD</div>
+            <div id="expOverheadTotal" class="font-bold text-amber-400 mt-0.5">₹0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div>
+        <input
+          type="text"
+          id="expensesSearchInput"
+          oninput="renderExpensesList()"
+          placeholder="Search category, notes..."
+          class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#10141f] border border-white/[0.08] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500"
+        />
+      </div>
+
+      <!-- Expenses List -->
+      <div id="expensesCardsList" class="space-y-2.5">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- TAB 4: QUICK ENTRY (SALE OR EXPENSE)                 -->
+    <!-- ---------------------------------------------------- -->
+    <section id="tab-entry" class="space-y-4 hidden">
+      <!-- Entry Toggle: Sale vs Expense -->
+      <div class="p-1 rounded-xl bg-[#10141f] border border-white/[0.08] flex">
+        <button type="button" id="toggleEntrySale" onclick="setEntryFormType('sale')" class="flex-1 py-2 text-xs font-bold rounded-lg transition bg-emerald-500 text-slate-950 shadow-sm">
+          + Record Sale
+        </button>
+        <button type="button" id="toggleEntryExpense" onclick="setEntryFormType('expense')" class="flex-1 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white">
+          + Record Expense
+        </button>
+      </div>
+
+      <!-- --- SALE FORM --- -->
+      <form id="formRecordSale" onsubmit="handleSaveSale(event)" class="p-4 rounded-2xl bg-[#10141f] border border-white/[0.08] space-y-3.5">
+        <div class="text-xs uppercase font-mono tracking-wider text-emerald-400 font-bold">
+          Quick Commercial Sale Entry
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Target Flock / Batch *</label>
+          <select id="saleInputBatch" required class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none focus:border-emerald-500">
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-[11px] font-mono text-slate-400 uppercase">Customer / Buyer</label>
+            <button type="button" onclick="toggleQuickCustInline()" class="text-[11px] text-emerald-400 font-semibold hover:underline">
+              + New Customer
+            </button>
+          </div>
+          
+          <div id="quickCustBox" class="p-3 rounded-xl bg-[#151926] border border-emerald-500/30 space-y-2 mb-2 hidden">
+            <div class="text-xs font-bold text-emerald-400">Quick Add Customer</div>
+            <input type="text" id="newCustName" placeholder="Customer Name *" class="w-full px-3 py-1.5 text-xs rounded-lg bg-inputBg border border-white/[0.08] text-white" />
+            <input type="tel" id="newCustPhone" placeholder="Phone Number" class="w-full px-3 py-1.5 text-xs rounded-lg bg-inputBg border border-white/[0.08] text-white" />
+            <div class="flex justify-end space-x-2 pt-1">
+              <button type="button" onclick="handleQuickCustomerSave()" class="px-3 py-1 text-xs rounded-lg bg-emerald-500 text-slate-950 font-bold">
+                Save Customer
+              </button>
+            </div>
+          </div>
+
+          <select id="saleInputCustomer" class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+            <option value="">Direct Farm Gate Buyer (No account)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Sale Type</label>
+            <select id="saleInputType" onchange="calculateSaleTotal()" class="w-full px-2.5 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-xs text-slate-100 font-semibold focus:outline-none">
+              <option value="meat">🥩 Meat (Per Kg)</option>
+              <option value="breeding">🐣 Breeding (Per Bird)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Payment</label>
+            <select id="saleInputPayment" class="w-full px-2.5 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-xs text-slate-100 font-semibold focus:outline-none">
+              <option value="cash">💵 Cash in Hand</option>
+              <option value="gpay">📱 UPI / GPay</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Hens</label>
+            <input type="number" id="saleInputHens" oninput="calculateSaleTotal()" placeholder="0" min="0" class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Roosters</label>
+            <input type="number" id="saleInputRoosters" oninput="calculateSaleTotal()" placeholder="0" min="0" class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label id="lblSaleKg" class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Live Weight (Kg) *</label>
+            <input type="number" id="saleInputKg" step="0.01" oninput="calculateSaleTotal()" placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label id="lblSaleRate" class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Rate (₹ / Kg) *</label>
+            <input type="number" id="saleInputRate" step="0.01" oninput="calculateSaleTotal()" required placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Date</label>
+          <input type="date" id="saleInputDate" required class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none" />
+        </div>
+
+        <!-- Calculated Preview Banner -->
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between">
+          <span class="text-xs font-mono text-emerald-300 font-semibold">Total Revenue (₹)</span>
+          <span id="saleTotalPreview" class="text-xl font-extrabold font-mono text-emerald-400">₹0.00</span>
+        </div>
+
+        <button type="submit" id="btnSubmitSale" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-98 text-slate-950 font-extrabold text-sm tracking-wide shadow-md transition">
+          Save & Record Sale to Cloud
+        </button>
+      </form>
+
+      <!-- --- EXPENSE FORM --- -->
+      <form id="formRecordExpense" onsubmit="handleSaveExpense(event)" class="p-4 rounded-2xl bg-[#10141f] border border-white/[0.08] space-y-3.5 hidden">
+        <div class="text-xs uppercase font-mono tracking-wider text-amber-400 font-bold">
+          Quick Commercial Expense Entry
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Flock / Batch *</label>
+          <select id="expInputBatch" required class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none focus:border-amber-500">
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1.5">Category *</label>
+          <div class="flex flex-wrap gap-1.5" id="expCategoryChips">
+            <button type="button" onclick="selectExpCategory('Starter Feed', this)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">Starter Feed</button>
+            <button type="button" onclick="selectExpCategory('Finisher Feed', this)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-inputBg text-slate-300 border border-white/[0.08]">Finisher Feed</button>
+            <button type="button" onclick="selectExpCategory('Vaccines', this)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-inputBg text-slate-300 border border-white/[0.08]">Vaccines</button>
+            <button type="button" onclick="selectExpCategory('Medicines', this)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-inputBg text-slate-300 border border-white/[0.08]">Medicines</button>
+            <button type="button" onclick="selectExpCategory('Sawdust / Bedding', this)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-inputBg text-slate-300 border border-white/[0.08]">Sawdust</button>
+            <button type="button" onclick="selectExpCategory('Labor', this)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-inputBg text-slate-300 border border-white/[0.08]">Labour</button>
+            <button type="button" onclick="selectExpCategory('Custom', this)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-inputBg text-slate-300 border border-white/[0.08]">Other...</button>
+          </div>
+          <input type="text" id="expInputCustomCategory" placeholder="Enter custom category name..." class="w-full px-3 py-2 mt-2 rounded-xl bg-inputBg border border-white/[0.08] text-xs text-white hidden" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Amount (₹) *</label>
+            <input type="number" step="0.01" id="expInputAmount" required placeholder="0.00" class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Date</label>
+            <input type="date" id="expInputDate" required class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 font-mono focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Notes / Supplier</label>
+          <input type="text" id="expInputNotes" placeholder="e.g. 5 bags from supplier" class="w-full px-3 py-2 rounded-xl bg-inputBg border border-white/[0.08] text-sm text-slate-100 focus:outline-none" />
+        </div>
+
+        <button type="submit" id="btnSubmitExpense" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-98 text-slate-950 font-extrabold text-sm tracking-wide shadow-md transition">
+          Save & Record Expense to Cloud
+        </button>
+      </form>
+    </section>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- TAB 5: CLOUD KEY & SETTINGS                          -->
+    <!-- ---------------------------------------------------- -->
+    <section id="tab-cloud" class="space-y-4 hidden">
+      <div class="p-4 rounded-2xl bg-[#10141f] border border-white/[0.08] space-y-3.5">
+        <div class="flex items-center space-x-2 pb-2 border-b border-white/[0.06]">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+          <div>
+            <h3 class="font-bold text-sm text-white">Direct Neon Cloud Key</h3>
+            <p class="text-[11px] text-slate-400">Zero backend needed — talks directly to your cloud PostgreSQL</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Neon Cloud Connection URL / Key</label>
+          <textarea id="txtNeonConnStr" rows="3" class="w-full p-2.5 text-xs font-mono rounded-xl bg-inputBg border border-white/[0.08] text-slate-200 focus:outline-none focus:border-emerald-500 break-all" placeholder="Paste your Neon connection URL from console.neon.tech"></textarea>
+          <p class="text-[10px] text-slate-500 mt-1">Queries are sent directly over secure HTTPS to Neon's SQL engine.</p>
+        </div>
+
+        <div id="testConnResult" class="text-xs p-2.5 rounded-xl hidden"></div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="testCloudConnection()" id="btnTestConn" class="py-2.5 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-semibold text-slate-200">
+            Test Cloud
+          </button>
+          <button type="button" onclick="saveCloudConnection()" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">
+            Save & Connect
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#10141f] border border-white/[0.08] space-y-2 text-xs">
+        <div class="font-bold text-white">📱 How to Save to Home Screen</div>
+        <p class="text-slate-400">Run full-screen without address bars:</p>
+        <ul class="list-disc list-inside text-slate-400 space-y-1">
+          <li><strong>Android Chrome:</strong> Tap (⋮) ➔ "Add to Home screen" / "Install app"</li>
+          <li><strong>iPhone Safari:</strong> Tap Share (↑) ➔ "Add to Home Screen"</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM NAVIGATION BAR ================= -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#10141f]/95 backdrop-blur-lg border-t border-white/[0.08] px-2 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 text-center">
+      <!-- 1. Batches -->
+      <button onclick="switchTab('batches')" id="nav-batches" class="py-1.5 rounded-xl flex flex-col items-center text-emerald-400 font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+        <span class="text-[10px] mt-1">Batches</span>
+      </button>
+
+      <!-- 2. Sales -->
+      <button onclick="switchTab('sales')" id="nav-sales" class="py-1.5 rounded-xl flex flex-col items-center text-slate-400 hover:text-slate-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        <span class="text-[10px] mt-1">Sales</span>
+      </button>
+
+      <!-- 3. Entry (Action Button) -->
+      <button onclick="switchTab('entry')" id="nav-entry" class="flex flex-col items-center justify-center -mt-5">
+        <div class="w-12 h-12 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow-lg active:scale-95 transition">
+          <svg class="w-6 h-6 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
+        </div>
+        <span class="text-[10px] font-bold text-emerald-400 mt-1">Entry</span>
+      </button>
+
+      <!-- 4. Expenses -->
+      <button onclick="switchTab('expenses')" id="nav-expenses" class="py-1.5 rounded-xl flex flex-col items-center text-slate-400 hover:text-slate-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"></path></svg>
+        <span class="text-[10px] mt-1">Expenses</span>
+      </button>
+
+      <!-- 5. Cloud -->
+      <button onclick="switchTab('cloud')" id="nav-cloud" class="py-1.5 rounded-xl flex flex-col items-center text-slate-400 hover:text-slate-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+        <span class="text-[10px] mt-1">Cloud</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= CLIENT APPLICATION LOGIC ================= -->
+  <script>
+    // Default pre-configured Neon connection string
+    const DEFAULT_NEON_CONN = "";
+
+    function getNeonConn() {
+      return localStorage.getItem('coopos_neon_conn') || DEFAULT_NEON_CONN;
+    }
+
+    function setNeonConn(val) {
+      localStorage.setItem('coopos_neon_conn', val.trim());
+    }
+
+    // Direct HTTPS query to Neon Cloud
+    async function executeNeonQuery(sql) {
+      const conn = getNeonConn();
+      if (!conn) {
+        throw new Error("No Neon Cloud URL saved. Open the Cloud tab to enter your connection string.");
+      }
+      const match = conn.match(/@([^:\/?#]+)/);
+      if (!match) throw new Error("Invalid Neon connection string format");
+      const host = match[1];
+
+      const res = await fetch(`https://${host}/sql`, {
+        method: 'POST',
+        headers: {
+          'neon-connection-string': conn,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ query: sql })
+      });
+      const data = await res.json();
+      if (data.message && data.code) {
+        throw new Error(data.message);
+      }
+      return data.rows || [];
+    }
+
+    // Master in-memory state
+    let state = {
+      batches: [],
+      sales: [],
+      expenses: [],
+      mortality: [],
+      customers: [],
+      selectedBatchFilter: 'ALL',
+      currentTab: 'batches',
+      entryType: 'sale',
+      selectedExpCategory: 'Starter Feed'
+    };
+
+    // Number formatters
+    function formatCurrency(val) {
+      const n = Number(val) || 0;
+      return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 0 });
+    }
+    function formatNumber(val) {
+      const n = Number(val) || 0;
+      return n.toLocaleString('en-IN');
+    }
+    function formatDate(str) {
+      if (!str) return '-';
+      try {
+        const d = new Date(str);
+        return d.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
+      } catch { return str; }
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toastMsg');
+      m.innerText = msg;
+      t.className = isError 
+        ? "fixed top-16 left-4 right-4 z-50 p-3 rounded-xl bg-rose-500 text-white font-medium text-sm flex items-center shadow-lg transition-all duration-300"
+        : "fixed top-16 left-4 right-4 z-50 p-3 rounded-xl bg-emerald-500 text-slate-950 font-medium text-sm flex items-center shadow-lg transition-all duration-300";
+      setTimeout(() => {
+        t.className = "fixed top-16 left-4 right-4 z-50 p-3 rounded-xl bg-emerald-500 text-slate-950 font-medium text-sm flex items-center shadow-lg transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px]";
+      }, 3000);
+    }
+
+    // Tab Navigation
+    function switchTab(tabId) {
+      state.currentTab = tabId;
+      ['batches', 'sales', 'expenses', 'entry', 'cloud'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tabId) {
+          el.classList.remove('hidden');
+          if (t !== 'entry') {
+            nav.className = "py-1.5 rounded-xl flex flex-col items-center text-emerald-400 font-bold";
+          }
+        } else {
+          el.classList.add('hidden');
+          if (t !== 'entry') {
+            nav.className = "py-1.5 rounded-xl flex flex-col items-center text-slate-400 hover:text-slate-200";
+          }
+        }
+      });
+    }
+
+    function setBatchFilter(bNo) {
+      state.selectedBatchFilter = bNo;
+      renderFilterPills();
+      renderBatchCards();
+      renderSalesList();
+      renderExpensesList();
+    }
+
+    function renderFilterPills() {
+      const container = document.getElementById('batchFilterContainer');
+      const allActive = state.selectedBatchFilter === 'ALL';
+      let html = `<button onclick="setBatchFilter('ALL')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${allActive ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'bg-white/[0.04] text-slate-400 border border-white/[0.06]'}">All Flocks</button>`;
+
+      state.batches.forEach(b => {
+        const active = state.selectedBatchFilter.toString() === b.batch_no.toString();
+        html += `<button onclick="setBatchFilter(${b.batch_no})" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'bg-white/[0.04] text-slate-400 border border-white/[0.06]'}">Batch #${b.batch_no}</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    // ================= LOAD ALL DATA FROM NEON =================
+    async function loadAllFarmData(showSpinner = false) {
+      const syncIcon = document.getElementById('syncIcon');
+      if (showSpinner) syncIcon.classList.add('animate-spin');
+
+      try {
+        const [batches, sales, expenses, mortality, customers] = await Promise.all([
+          executeNeonQuery("SELECT batch_no, date, buying_price, no_of_chicks FROM farm_batch ORDER BY batch_no ASC;"),
+          executeNeonQuery("SELECT s.*, c.customer_name, c.category as customer_category FROM farm_batchsale s LEFT JOIN farm_customerdetail c ON s.customer_id = c.customer_id ORDER BY s.date DESC, s.id DESC;"),
+          executeNeonQuery("SELECT * FROM farm_batchexpense ORDER BY date DESC, id DESC;"),
+          executeNeonQuery("SELECT * FROM farm_mortalityrate ORDER BY date DESC, id DESC;"),
+          executeNeonQuery("SELECT customer_id, customer_name, contact_number, category FROM farm_customerdetail ORDER BY customer_name ASC;")
+        ]);
+
+        state.batches = batches;
+        state.sales = sales;
+        state.expenses = expenses;
+        state.mortality = mortality;
+        state.customers = customers;
+
+        renderFilterPills();
+        renderBatchCards();
+        renderSalesList();
+        renderExpensesList();
+        populateEntryDropdowns();
+
+        if (showSpinner) showToast("Synced live data from Neon Cloud!");
+      } catch (err) {
+        console.error("Neon Load Error:", err);
+        showToast("Error connecting to Neon: " + err.message, true);
+        document.getElementById('connectionStatusBadge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-400 inline-block"></span><span class="text-rose-400">Connection Error</span>';
+      } finally {
+        if (showSpinner) syncIcon.classList.remove('animate-spin');
+      }
+    }
+
+    // ================= RENDER BATCH CARDS & KPIS =================
+    function renderBatchCards() {
+      const listEl = document.getElementById('batchCardsList');
+      const filtered = state.batches.filter(b => state.selectedBatchFilter === 'ALL' || b.batch_no.toString() === state.selectedBatchFilter.toString());
+
+      let totalPlaced = 0, totalSold = 0, totalDead = 0, totalRevenue = 0, totalExpense = 0;
+
+      state.batches.forEach(b => {
+        const bSales = state.sales.filter(s => s.batch_id == b.batch_no);
+        const bExp = state.expenses.filter(e => e.batch_id == b.batch_no);
+        const bMort = state.mortality.filter(m => m.batch_id == b.batch_no);
+
+        const placed = Number(b.no_of_chicks) || 0;
+        const chickCost = Number(b.buying_price) || 0;
+        const sold = bSales.reduce((sum, s) => sum + (Number(s.no_of_hens) || 0) + (Number(s.no_of_roosters) || 0), 0);
+        const dead = bMort.reduce((sum, m) => sum + (Number(m.no_of_deaths) || 0), 0);
+        const rev = bSales.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+        const exp = bExp.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+
+        totalPlaced += placed;
+        totalSold += sold;
+        totalDead += dead;
+        totalRevenue += rev;
+        totalExpense += (chickCost + exp);
+      });
+
+      const totalRemaining = Math.max(0, totalPlaced - totalSold - totalDead);
+      const totalNetPnl = totalRevenue - totalExpense;
+      const totalMortPercent = totalPlaced > 0 ? (totalDead / totalPlaced) * 100 : 0;
+
+      // Update Header KPIs
+      document.getElementById('kpiFlockCount').innerText = `${state.batches.length} Flocks`;
+      document.getElementById('kpiRemainingBirds').innerText = formatNumber(totalRemaining);
+      document.getElementById('kpiTotalPlaced').innerText = formatNumber(totalPlaced);
+      document.getElementById('kpiTotalSold').innerText = formatNumber(totalSold);
+      document.getElementById('kpiMortalityRate').innerText = `${totalMortPercent.toFixed(1)}%`;
+      const pnlEl = document.getElementById('kpiNetProfit');
+      pnlEl.innerText = (totalNetPnl >= 0 ? '+' : '') + formatCurrency(totalNetPnl);
+      pnlEl.className = `text-lg font-bold font-mono ${totalNetPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      // Cards
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="text-center py-8 text-slate-400 text-xs">No batches found.</div>';
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(b => {
+        const bSales = state.sales.filter(s => s.batch_id == b.batch_no);
+        const bExp = state.expenses.filter(e => e.batch_id == b.batch_no);
+        const bMort = state.mortality.filter(m => m.batch_id == b.batch_no);
+
+        const placed = Number(b.no_of_chicks) || 0;
+        const chickCost = Number(b.buying_price) || 0;
+        const sold = bSales.reduce((sum, s) => sum + (Number(s.no_of_hens) || 0) + (Number(s.no_of_roosters) || 0), 0);
+        const dead = bMort.reduce((sum, m) => sum + (Number(m.no_of_deaths) || 0), 0);
+        const remaining = Math.max(0, placed - sold - dead);
+        const rev = bSales.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+        const exp = bExp.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const pnl = rev - (chickCost + exp);
+        const mortRate = placed > 0 ? (dead / placed) * 100 : 0;
+
+        let ageDays = 0;
+        if (b.date) {
+          ageDays = Math.max(0, Math.floor((new Date() - new Date(b.date)) / (1000 * 60 * 60 * 24)));
+        }
+
+        html += `
+          <div class="p-4 rounded-xl bg-card border border-white/[0.08] shadow-sm">
+            <div class="flex items-center justify-between pb-2.5 border-b border-white/[0.06]">
+              <div class="flex items-center space-x-2">
+                <span class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 flex items-center justify-center font-mono font-bold text-xs">
+                  #${b.batch_no}
+                </span>
+                <div>
+                  <div class="font-semibold text-sm text-white">Batch #${b.batch_no}</div>
+                  <div class="text-[11px] text-slate-400 font-mono">
+                    ${formatDate(b.date)} • <span class="text-amber-400 font-bold">D+${ageDays}</span>
+                  </div>
+                </div>
+              </div>
+              <span class="text-xs px-2 py-0.5 rounded-full font-mono font-bold ${pnl >= 0 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/25' : 'bg-rose-500/10 text-rose-400 border border-rose-500/25'}">
+                ${pnl >= 0 ? '+' : ''}${formatCurrency(pnl)}
+              </span>
+            </div>
+
+            <div class="mt-3">
+              <div class="flex items-baseline justify-between text-xs font-mono">
+                <span class="text-slate-400 text-[11px]">Birds in Shed:</span>
+                <span class="font-bold text-sm text-emerald-400">${formatNumber(remaining)} / ${formatNumber(placed)} alive</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/[0.06] mt-1.5 overflow-hidden flex">
+                <div class="bg-emerald-500 h-full" style="width: ${placed > 0 ? (remaining / placed) * 100 : 0}%"></div>
+                <div class="bg-sky-500 h-full" style="width: ${placed > 0 ? (sold / placed) * 100 : 0}%"></div>
+                <div class="bg-rose-500 h-full" style="width: ${placed > 0 ? (dead / placed) * 100 : 0}%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 mt-3 pt-2.5 border-t border-white/[0.04] text-center font-mono text-xs">
+              <div class="p-1 rounded bg-white/[0.02]">
+                <div class="text-[9px] text-slate-400">PLACED</div>
+                <div class="font-semibold text-slate-200">${placed}</div>
+              </div>
+              <div class="p-1 rounded bg-white/[0.02]">
+                <div class="text-[9px] text-sky-400">SOLD</div>
+                <div class="font-semibold text-sky-400">${sold}</div>
+              </div>
+              <div class="p-1 rounded bg-white/[0.02]">
+                <div class="text-[9px] text-rose-400">DEAD</div>
+                <div class="font-semibold text-rose-400">${dead}</div>
+              </div>
+              <div class="p-1 rounded bg-white/[0.02]">
+                <div class="text-[9px] text-emerald-400">MORT %</div>
+                <div class="font-semibold text-emerald-400">${mortRate.toFixed(1)}%</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-white/[0.06]">
+              <button onclick="openEntryForm('sale', ${b.batch_no})" class="py-1.5 px-3 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                + New Sale
+              </button>
+              <button onclick="openEntryForm('expense', ${b.batch_no})" class="py-1.5 px-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.08] text-slate-300 border border-white/[0.08] text-xs font-semibold">
+                + Expense
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      listEl.innerHTML = html;
+    }
+
+    // ================= RENDER SALES (CRUD READ & DELETE) =================
+    function renderSalesList() {
+      const listEl = document.getElementById('salesCardsList');
+      const q = (document.getElementById('salesSearchInput').value || '').toLowerCase().trim();
+
+      const filtered = state.sales.filter(s => {
+        const bMatch = state.selectedBatchFilter === 'ALL' || s.batch_id == state.selectedBatchFilter;
+        const cName = (s.customer_name || 'direct buyer').toLowerCase();
+        const dateStr = (s.date || '').toLowerCase();
+        const qMatch = !q || cName.includes(q) || dateStr.includes(q);
+        return bMatch && qMatch;
+      });
+
+      // Stats
+      const totalRev = filtered.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+      const totalBirds = filtered.reduce((sum, s) => sum + (Number(s.no_of_hens) || 0) + (Number(s.no_of_roosters) || 0), 0);
+      const totalKg = filtered.reduce((sum, s) => sum + (Number(s.kg) || 0), 0);
+      const upiCount = filtered.filter(s => s.payment_method === 'gpay').length;
+
+      document.getElementById('salesDispatchesCount').innerText = `${filtered.length} Dispatches`;
+      document.getElementById('salesTotalRevenue').innerText = formatCurrency(totalRev);
+      document.getElementById('salesTotalBirds').innerText = formatNumber(totalBirds);
+      document.getElementById('salesTotalKg').innerText = `${totalKg.toFixed(1)} kg`;
+      document.getElementById('salesUpiCount').innerText = `${upiCount} UPI`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="text-center py-8 text-slate-400 text-xs">No sales found.</div>';
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(s => {
+        const bBirds = (Number(s.no_of_hens) || 0) + (Number(s.no_of_roosters) || 0);
+        html += `
+          <div class="p-3.5 rounded-xl bg-card border border-white/[0.08] hover:border-white/[0.15] transition">
+            <div class="flex items-center justify-between pb-2 border-b border-white/[0.04]">
+              <div class="flex items-center space-x-2">
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+                  B#${s.batch_id}
+                </span>
+                <span class="font-semibold text-sm text-white">${s.customer_name || 'Direct Farm Gate Buyer'}</span>
+              </div>
+              <span class="font-extrabold text-sm font-mono text-emerald-400">${formatCurrency(s.amount)}</span>
+            </div>
+
+            <div class="mt-2 flex items-center justify-between text-xs text-slate-300 font-mono">
+              <div>
+                <span>${bBirds} birds</span>
+                ${s.kg ? `<span class="text-slate-400"> (${Number(s.kg).toFixed(1)} kg)</span>` : ''}
+              </div>
+              <div class="flex items-center space-x-2 text-[11px]">
+                <span class="px-1.5 py-0.5 rounded ${s.payment_method === 'gpay' ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}">
+                  ${s.payment_method === 'gpay' ? 'UPI' : 'Cash'}
+                </span>
+                <span class="text-slate-400">${formatDate(s.date)}</span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 pt-2 border-t border-white/[0.04] flex justify-end space-x-3 text-[11px]">
+              <button onclick="handleDeleteSale(${s.id})" class="text-rose-400 hover:text-rose-300 font-semibold">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      listEl.innerHTML = html;
+    }
+
+    // ================= RENDER EXPENSES (CRUD READ & DELETE) =================
+    function renderExpensesList() {
+      const listEl = document.getElementById('expensesCardsList');
+      const q = (document.getElementById('expensesSearchInput').value || '').toLowerCase().trim();
+
+      const filtered = state.expenses.filter(e => {
+        const bMatch = state.selectedBatchFilter === 'ALL' || e.batch_id == state.selectedBatchFilter;
+        const typeStr = (e.expense_type || '').toLowerCase();
+        const notesStr = (e.notes || '').toLowerCase();
+        const qMatch = !q || typeStr.includes(q) || notesStr.includes(q);
+        return bMatch && qMatch;
+      });
+
+      const totalExp = filtered.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const feedTotal = filtered.filter(e => (e.expense_type || '').toLowerCase().includes('feed')).reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const medsTotal = filtered.filter(e => {
+        const t = (e.expense_type || '').toLowerCase();
+        return t.includes('med') || t.includes('vacc');
+      }).reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const overheadTotal = totalExp - feedTotal - medsTotal;
+
+      document.getElementById('expRecordsCount').innerText = `${filtered.length} Records`;
+      document.getElementById('expTotalAmount').innerText = formatCurrency(totalExp);
+      document.getElementById('expFeedTotal').innerText = formatCurrency(feedTotal);
+      document.getElementById('expMedsTotal').innerText = formatCurrency(medsTotal);
+      document.getElementById('expOverheadTotal').innerText = formatCurrency(overheadTotal);
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="text-center py-8 text-slate-400 text-xs">No expenses found.</div>';
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(e => {
+        html += `
+          <div class="p-3.5 rounded-xl bg-card border border-white/[0.08] hover:border-white/[0.15] transition">
+            <div class="flex items-center justify-between pb-2 border-b border-white/[0.04]">
+              <div class="flex items-center space-x-2">
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+                  B#${e.batch_id}
+                </span>
+                <span class="font-semibold text-sm text-white">${e.expense_type}</span>
+              </div>
+              <span class="font-extrabold text-sm font-mono text-rose-400">${formatCurrency(e.amount)}</span>
+            </div>
+
+            <div class="mt-2 flex items-center justify-between text-xs text-slate-400">
+              <span class="truncate max-w-[200px] text-[11px]">${e.notes || 'No memo'}</span>
+              <span class="font-mono text-[11px]">${formatDate(e.date)}</span>
+            </div>
+
+            <div class="mt-2.5 pt-2 border-t border-white/[0.04] flex justify-end space-x-3 text-[11px]">
+              <button onclick="handleDeleteExpense(${e.id})" class="text-rose-400 hover:text-rose-300 font-semibold">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      listEl.innerHTML = html;
+    }
+
+    // ================= ENTRY FORM HANDLING =================
+    function populateEntryDropdowns() {
+      const saleBatchSelect = document.getElementById('saleInputBatch');
+      const expBatchSelect = document.getElementById('expInputBatch');
+      const custSelect = document.getElementById('saleInputCustomer');
+
+      let batchOpts = '';
+      state.batches.forEach(b => {
+        batchOpts += `<option value="${b.batch_no}">Batch #${b.batch_no} (${b.no_of_chicks} placed)</option>`;
+      });
+      saleBatchSelect.innerHTML = batchOpts;
+      expBatchSelect.innerHTML = batchOpts;
+
+      let custOpts = '<option value="">Direct Farm Gate Buyer (No account)</option>';
+      state.customers.forEach(c => {
+        custOpts += `<option value="${c.customer_id}">${c.customer_name} (${c.contact_number || c.category})</option>`;
+      });
+      custSelect.innerHTML = custOpts;
+
+      // Set default dates to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('saleInputDate').value = today;
+      document.getElementById('expInputDate').value = today;
+    }
+
+    function setEntryFormType(type) {
+      state.entryType = type;
+      const saleBtn = document.getElementById('toggleEntrySale');
+      const expBtn = document.getElementById('toggleEntryExpense');
+      const saleForm = document.getElementById('formRecordSale');
+      const expForm = document.getElementById('formRecordExpense');
+
+      if (type === 'sale') {
+        saleBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition bg-emerald-500 text-slate-950 shadow-sm";
+        expBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white";
+        saleForm.classList.remove('hidden');
+        expForm.classList.add('hidden');
+      } else {
+        saleBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white";
+        expBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition bg-amber-500 text-slate-950 shadow-sm";
+        saleForm.classList.add('hidden');
+        expForm.classList.remove('hidden');
+      }
+    }
+
+    function openEntryForm(type, batchNo = null) {
+      setEntryFormType(type);
+      if (batchNo) {
+        document.getElementById('saleInputBatch').value = batchNo;
+        document.getElementById('expInputBatch').value = batchNo;
+      }
+      switchTab('entry');
+    }
+
+    function calculateSaleTotal() {
+      const type = document.getElementById('saleInputType').value;
+      const hens = Number(document.getElementById('saleInputHens').value) || 0;
+      const roosters = Number(document.getElementById('saleInputRoosters').value) || 0;
+      const totalBirds = hens + roosters;
+      const kg = Number(document.getElementById('saleInputKg').value) || 0;
+      const rate = Number(document.getElementById('saleInputRate').value) || 0;
+
+      let total = 0;
+      if (type === 'meat') {
+        total = kg * rate;
+        document.getElementById('lblSaleKg').innerText = "Live Weight (Kg) *";
+        document.getElementById('lblSaleRate').innerText = "Rate (₹ / Kg) *";
+      } else {
+        total = totalBirds * rate;
+        document.getElementById('lblSaleKg').innerText = "Weight (Optional)";
+        document.getElementById('lblSaleRate').innerText = "Rate (₹ / Bird) *";
+      }
+      document.getElementById('saleTotalPreview').innerText = formatCurrency(total);
+    }
+
+    function selectExpCategory(cat, btn) {
+      state.selectedExpCategory = cat;
+      const chips = document.getElementById('expCategoryChips').children;
+      for (const c of chips) {
+        c.className = "px-2.5 py-1 rounded-lg text-xs font-medium bg-inputBg text-slate-300 border border-white/[0.08]";
+      }
+      btn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950";
+
+      const customInput = document.getElementById('expInputCustomCategory');
+      if (cat === 'Custom') {
+        customInput.classList.remove('hidden');
+        customInput.focus();
+      } else {
+        customInput.classList.add('hidden');
+      }
+    }
+
+    function toggleQuickCustInline() {
+      const box = document.getElementById('quickCustBox');
+      box.classList.toggle('hidden');
+    }
+
+    async function handleQuickCustomerSave() {
+      const name = document.getElementById('newCustName').value.trim();
+      const phone = document.getElementById('newCustPhone').value.trim();
+      if (!name) { alert("Please enter customer name"); return; }
+
+      const sql = `INSERT INTO farm_customerdetail (customer_name, contact_number, category, sub_category, email, address) VALUES ('${name.replace(/'/g, "''")}', '${phone.replace(/'/g, "''")}', 'individual', '', '', '') RETURNING customer_id;`;
+      try {
+        const rows = await executeNeonQuery(sql);
+        const newId = rows[0]?.customer_id;
+        showToast("Customer created!");
+        toggleQuickCustInline();
+        await loadAllFarmData(false);
+        if (newId) document.getElementById('saleInputCustomer').value = newId;
+      } catch (err) {
+        alert("Failed to create customer: " + err.message);
+      }
+    }
+
+    // ================= CRUD: CREATE SALE =================
+    async function handleSaveSale(e) {
+      e.preventDefault();
+      const batchNo = document.getElementById('saleInputBatch').value;
+      const custId = document.getElementById('saleInputCustomer').value;
+      const type = document.getElementById('saleInputType').value;
+      const payment = document.getElementById('saleInputPayment').value;
+      const hens = Number(document.getElementById('saleInputHens').value) || 0;
+      const roosters = Number(document.getElementById('saleInputRoosters').value) || 0;
+      const kg = Number(document.getElementById('saleInputKg').value) || 0;
+      const rate = Number(document.getElementById('saleInputRate').value) || 0;
+      const date = document.getElementById('saleInputDate').value;
+
+      const totalBirds = hens + roosters;
+      if (totalBirds <= 0) { alert("Enter at least 1 hen or rooster"); return; }
+      const amount = type === 'meat' ? (kg * rate) : (totalBirds * rate);
+      if (amount <= 0) { alert("Calculated amount must be > 0"); return; }
+
+      const custVal = custId ? custId : 'NULL';
+      const kgVal = (type === 'meat' && kg > 0) ? kg : 'NULL';
+      const pKg = (type === 'meat') ? rate : 'NULL';
+      const pBird = (type === 'breeding') ? rate : 'NULL';
+
+      const sql = `INSERT INTO farm_batchsale (batch_id, customer_id, date, sale_type, payment_method, no_of_hens, no_of_roosters, kg, price_per_kg, price_per_bird, amount) VALUES (${batchNo}, ${custVal}, '${date}', '${type}', '${payment}', ${hens}, ${roosters}, ${kgVal}, ${pKg}, ${pBird}, ${amount.toFixed(2)}) RETURNING id;`;
+
+      const btn = document.getElementById('btnSubmitSale');
+      btn.innerText = "Saving to Neon Cloud...";
+      btn.disabled = true;
+
+      try {
+        await executeNeonQuery(sql);
+        showToast("Sale recorded successfully in Neon Cloud!");
+        // Reset form
+        document.getElementById('saleInputHens').value = '';
+        document.getElementById('saleInputRoosters').value = '';
+        document.getElementById('saleInputKg').value = '';
+        document.getElementById('saleInputRate').value = '';
+        document.getElementById('saleTotalPreview').innerText = "₹0.00";
+        await loadAllFarmData(false);
+        switchTab('sales');
+      } catch (err) {
+        alert("Failed to save sale: " + err.message);
+      } finally {
+        btn.innerText = "Save & Record Sale to Cloud";
+        btn.disabled = false;
+      }
+    }
+
+    // ================= CRUD: DELETE SALE =================
+    async function handleDeleteSale(saleId) {
+      if (!confirm("Are you sure you want to delete this sale record from Neon Cloud?")) return;
+      try {
+        await executeNeonQuery(`DELETE FROM farm_batchsale WHERE id = ${saleId};`);
+        showToast("Sale removed from cloud database.");
+        await loadAllFarmData(false);
+      } catch (err) {
+        alert("Delete failed: " + err.message);
+      }
+    }
+
+    // ================= CRUD: CREATE EXPENSE =================
+    async function handleSaveExpense(e) {
+      e.preventDefault();
+      const batchNo = document.getElementById('expInputBatch').value;
+      const amount = Number(document.getElementById('expInputAmount').value) || 0;
+      const date = document.getElementById('expInputDate').value;
+      const notes = document.getElementById('expInputNotes').value.trim();
+
+      let cat = state.selectedExpCategory;
+      if (cat === 'Custom') {
+        cat = document.getElementById('expInputCustomCategory').value.trim() || 'Custom';
+      }
+      if (amount <= 0) { alert("Enter a valid expense amount"); return; }
+
+      const sql = `INSERT INTO farm_batchexpense (batch_id, date, expense_type, amount, notes, bill_image) VALUES (${batchNo}, '${date}', '${cat.replace(/'/g, "''")}', ${amount.toFixed(2)}, '${notes.replace(/'/g, "''")}', NULL) RETURNING id;`;
+
+      const btn = document.getElementById('btnSubmitExpense');
+      btn.innerText = "Saving to Neon Cloud...";
+      btn.disabled = true;
+
+      try {
+        await executeNeonQuery(sql);
+        showToast("Expense recorded successfully in Neon Cloud!");
+        document.getElementById('expInputAmount').value = '';
+        document.getElementById('expInputNotes').value = '';
+        await loadAllFarmData(false);
+        switchTab('expenses');
+      } catch (err) {
+        alert("Failed to save expense: " + err.message);
+      } finally {
+        btn.innerText = "Save & Record Expense to Cloud";
+        btn.disabled = false;
+      }
+    }
+
+    // ================= CRUD: DELETE EXPENSE =================
+    async function handleDeleteExpense(expId) {
+      if (!confirm("Are you sure you want to delete this expense record from Neon Cloud?")) return;
+      try {
+        await executeNeonQuery(`DELETE FROM farm_batchexpense WHERE id = ${expId};`);
+        showToast("Expense removed from cloud database.");
+        await loadAllFarmData(false);
+      } catch (err) {
+        alert("Delete failed: " + err.message);
+      }
+    }
+
+    // ================= CLOUD CONNECTION SETTINGS =================
+    async function testCloudConnection() {
+      const resBox = document.getElementById('testConnResult');
+      resBox.className = "text-xs p-2.5 rounded-xl bg-white/[0.05] text-slate-300 block";
+      resBox.innerText = "Testing direct HTTPS ping to Neon Cloud...";
+
+      try {
+        const rows = await executeNeonQuery("SELECT count(*) as count FROM farm_batch;");
+        resBox.className = "text-xs p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 block";
+        resBox.innerText = `Connected successfully! Found ${rows[0]?.count || 0} batches in live Neon Cloud.`;
+      } catch (err) {
+        resBox.className = "text-xs p-2.5 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/25 block";
+        resBox.innerText = "Connection failed: " + err.message;
+      }
+    }
+
+    function saveCloudConnection() {
+      const conn = document.getElementById('txtNeonConnStr').value.trim();
+      if (!conn) { alert("Connection string cannot be empty"); return; }
+      setNeonConn(conn);
+      showToast("Cloud connection saved!");
+      loadAllFarmData(true);
+      switchTab('batches');
+    }
+
+    // Init on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const conn = getNeonConn();
+      document.getElementById('txtNeonConnStr').value = conn;
+      if (!conn) {
+        switchTab('cloud');
+        showToast("Enter your Neon Cloud connection URL in Settings to load farm data.");
+      } else {
+        loadAllFarmData(false);
+      }
+    });
+  </script>
+</body>
+</html>

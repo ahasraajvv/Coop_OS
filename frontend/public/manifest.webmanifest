@@ -1,0 +1,19 @@
+{
+  "name": "CoopOS Mobile",
+  "short_name": "CoopOS",
+  "description": "Commercial Poultry Farm ERP & Financial Workstation",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090a0f",
+  "theme_color": "#090a0f",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -32,20 +32,20 @@ import {
 import { formatCurrency, formatNumber, formatDate, translations } from '../utils';
 
 export default function BatchesView({
-  batches,
-  batchMetrics,
-  sales,
-  expenses,
-  mortalityLogs,
+  batches = [],
+  batchMetrics = {},
+  sales = [],
+  expenses = [],
+  mortalityLogs = [],
   selectedBatchNo,
   setSelectedBatchNo,
   onDeleteBatch,
   openModal,
-  lang,
+  lang = 'en',
   searchQuery
 }) {
   const t = translations[lang] || translations.en;
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'table'
+  const [viewMode, setViewMode] = useState('grid');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [localSearch, setLocalSearch] = useState('');
   const activeSearch = searchQuery || localSearch;
@@ -72,7 +72,6 @@ export default function BatchesView({
   const selectedBatch = batches.find((b) => b.batch_no === selectedBatchNo);
   const selectedMetrics = selectedBatch ? batchMetrics[selectedBatch.batch_no] || {} : null;
 
-  // Filter records for selected batch drawer
   const selectedSales = selectedBatch
     ? sales.filter((s) => (s.batch?.batch_no || s.batch) === selectedBatch.batch_no)
     : [];
@@ -86,8 +85,8 @@ export default function BatchesView({
   return (
     <div className="space-y-6">
       {/* Top Action Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-        {/* Status Pills */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#10141f] p-4 rounded-2xl border border-white/[0.08] shadow-card">
+        {/* Status Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           {[
             { id: 'ALL', label: 'All Batches' },
@@ -98,10 +97,10 @@ export default function BatchesView({
             <button
               key={pill.id}
               onClick={() => setStatusFilter(pill.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                 statusFilter === pill.id
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-emerald-500 text-slate-950 font-semibold shadow-sm'
+                  : 'bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.06]'
               }`}
             >
               {pill.label}
@@ -112,20 +111,20 @@ export default function BatchesView({
         {/* View Mode, Search & Add Batch */}
         <div className="flex items-center gap-2.5">
           <div className="relative min-w-[180px]">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={localSearch}
               onChange={(e) => setLocalSearch(e.target.value)}
               placeholder="Search batches..."
-              className="w-full bg-slate-50 text-xs text-slate-800 placeholder-slate-400 pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-500"
+              className="w-full bg-[#0c0f17] text-xs text-white placeholder-slate-500 pl-8 pr-3 py-1.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-emerald-500"
             />
           </div>
-          <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div className="flex items-center bg-[#0c0f17] p-1 rounded-xl border border-white/[0.08]">
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-1.5 rounded-lg text-xs transition ${
-                viewMode === 'grid' ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-500'
+              className={`p-1.5 rounded-lg text-xs transition cursor-pointer ${
+                viewMode === 'grid' ? 'bg-white/[0.1] text-white shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
               title="Grid Cards"
             >
@@ -133,8 +132,8 @@ export default function BatchesView({
             </button>
             <button
               onClick={() => setViewMode('table')}
-              className={`p-1.5 rounded-lg text-xs transition ${
-                viewMode === 'table' ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-500'
+              className={`p-1.5 rounded-lg text-xs transition cursor-pointer ${
+                viewMode === 'table' ? 'bg-white/[0.1] text-white shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
               title="Table View"
             >
@@ -144,10 +143,10 @@ export default function BatchesView({
 
           <button
             onClick={() => openModal('batch')}
-            className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition"
+            className="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold px-3.5 py-1.5 rounded-xl shadow-sm transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>{t.newBatch}</span>
+            <span>{t.newBatch || 'New Batch'}</span>
           </button>
         </div>
       </div>
@@ -176,37 +175,37 @@ export default function BatchesView({
               <div
                 key={b.batch_no}
                 onClick={() => setSelectedBatchNo(b.batch_no)}
-                className={`bg-white rounded-2xl p-5 border transition-all duration-200 hover:shadow-md cursor-pointer flex flex-col justify-between ${
+                className={`bg-[#10141f] rounded-2xl p-5 border transition-all duration-150 cursor-pointer flex flex-col justify-between shadow-card ${
                   selectedBatchNo === b.batch_no
-                    ? 'border-emerald-500 ring-2 ring-emerald-500/20'
-                    : 'border-slate-200/90'
+                    ? 'border-emerald-500 ring-2 ring-emerald-500/20 shadow-md'
+                    : 'border-white/[0.08] hover:border-white/[0.16] hover:bg-[#151926]'
                 }`}
               >
                 <div>
                   {/* Card Header */}
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center font-black font-mono text-base">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center font-bold font-mono text-base">
                         #{b.batch_no}
                       </div>
                       <div>
-                        <h4 className="text-sm font-extrabold text-slate-900">
+                        <h4 className="text-sm font-semibold text-white">
                           Batch #{b.batch_no}
                         </h4>
-                        <p className="text-[11px] text-slate-400 font-mono flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          Started: {formatDate(b.date)}
+                        <p className="text-[11px] text-slate-400 font-mono flex items-center gap-1 mt-0.5">
+                          <Calendar className="w-3 h-3 text-slate-500" />
+                          {formatDate(b.date)}
                         </p>
                       </div>
                     </div>
 
                     <span
-                      className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
+                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                         isProfit
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
                           : isLoss
-                          ? 'bg-rose-50 text-rose-700 border-rose-200'
-                          : 'bg-slate-50 text-slate-600 border-slate-200'
+                          ? 'bg-rose-500/10 text-rose-300 border-rose-500/20'
+                          : 'bg-white/[0.06] text-slate-400 border-white/[0.08]'
                       }`}
                     >
                       {m.pnl?.status || 'Active'}
@@ -214,24 +213,24 @@ export default function BatchesView({
                   </div>
 
                   {/* Flock Stats Grid (Bought, Alive, Sold, Dead) */}
-                  <div className="grid grid-cols-4 gap-2 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+                  <div className="grid grid-cols-4 gap-2 mb-4 bg-[#0c0f17] p-3 rounded-xl border border-white/[0.06] text-center">
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Bought</span>
-                      <span className="text-xs font-black text-slate-800 font-mono">{b.no_of_chicks}</span>
+                      <span className="text-[10px] text-slate-400 uppercase font-medium block">Intake</span>
+                      <span className="text-xs font-bold text-slate-200 font-mono mt-0.5 block">{b.no_of_chicks}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-emerald-600 uppercase font-bold block">Alive</span>
-                      <span className="text-xs font-black text-emerald-700 font-mono">{alive}</span>
+                      <span className="text-[10px] text-emerald-400 uppercase font-medium block">Alive</span>
+                      <span className="text-xs font-bold text-emerald-400 font-mono mt-0.5 block">{alive}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-sky-600 uppercase font-bold block">Sold</span>
-                      <span className="text-xs font-black text-sky-700 font-mono">{sold}</span>
+                      <span className="text-[10px] text-sky-400 uppercase font-medium block">Sold</span>
+                      <span className="text-xs font-bold text-sky-400 font-mono mt-0.5 block">{sold}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-rose-500 uppercase font-bold block">Dead</span>
-                      <span className="text-xs font-black text-rose-600 font-mono">
+                      <span className="text-[10px] text-rose-400 uppercase font-medium block">Dead</span>
+                      <span className="text-xs font-bold text-rose-400 font-mono mt-0.5 block">
                         {dead}
-                        <span className="text-[9px] block font-normal text-rose-400">
+                        <span className="text-[9px] block font-normal text-rose-400/80">
                           ({mortalityRate.toFixed(1)}%)
                         </span>
                       </span>
@@ -239,29 +238,29 @@ export default function BatchesView({
                   </div>
 
                   {/* Financials Row */}
-                  <div className="space-y-1.5 text-xs mb-4">
-                    <div className="flex justify-between text-slate-600">
+                  <div className="space-y-1.5 text-xs mb-4 text-slate-400">
+                    <div className="flex justify-between">
                       <span>Purchase Cost:</span>
-                      <span className="font-mono font-semibold">{formatCurrency(b.buying_price)}</span>
+                      <span className="font-mono text-slate-200">{formatCurrency(b.buying_price)}</span>
                     </div>
-                    <div className="flex justify-between text-slate-600">
-                      <span>Feed & Care Expenses:</span>
-                      <span className="font-mono font-semibold">{formatCurrency(feedExp)}</span>
+                    <div className="flex justify-between">
+                      <span>Feed & Care:</span>
+                      <span className="font-mono text-slate-200">{formatCurrency(feedExp)}</span>
                     </div>
-                    <div className="flex justify-between text-slate-600">
-                      <span>Total Sales Revenue:</span>
-                      <span className="font-mono font-bold text-emerald-600">+{formatCurrency(rev)}</span>
+                    <div className="flex justify-between">
+                      <span>Total Revenue:</span>
+                      <span className="font-mono text-emerald-400 font-semibold">+{formatCurrency(rev)}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Card Footer: Net Result */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] text-slate-400 font-medium">Net P&L Result</span>
+                    <span className="text-[11px] text-slate-400 block">Net P&L</span>
                     <p
-                      className={`text-base font-black font-mono leading-none ${
-                        isProfit ? 'text-emerald-600' : isLoss ? 'text-rose-600' : 'text-slate-600'
+                      className={`text-base font-bold font-mono leading-none mt-0.5 ${
+                        isProfit ? 'text-emerald-400' : isLoss ? 'text-rose-400' : 'text-slate-400'
                       }`}
                     >
                       {isLoss ? '-' : '+'}{formatCurrency(Math.abs(pnl))}
@@ -275,7 +274,7 @@ export default function BatchesView({
                         openModal('batch', b);
                       }}
                       title="Edit Batch Details"
-                      className="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition cursor-pointer"
+                      className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-lg transition cursor-pointer"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
@@ -284,7 +283,7 @@ export default function BatchesView({
                         e.stopPropagation();
                         setSelectedBatchNo(b.batch_no);
                       }}
-                      className="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100/80 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                      className="text-xs font-medium text-emerald-300 hover:text-emerald-200 flex items-center gap-1 bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-1.5 rounded-lg border border-emerald-500/20 transition cursor-pointer"
                     >
                       <span>Inspect</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -299,25 +298,25 @@ export default function BatchesView({
 
       {/* Table View */}
       {viewMode === 'table' && (
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+        <div className="bg-[#10141f] rounded-2xl border border-white/[0.08] overflow-hidden shadow-card">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                <tr className="bg-[#151926] border-b border-white/[0.08] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                   <th className="py-3 px-4">Batch</th>
                   <th className="py-3 px-4">Start Date</th>
-                  <th className="py-3 px-4 text-center">Bought</th>
+                  <th className="py-3 px-4 text-center">Intake</th>
                   <th className="py-3 px-4 text-center">Alive</th>
                   <th className="py-3 px-4 text-center">Sold</th>
-                  <th className="py-3 px-4 text-center">Dead (Rate)</th>
-                  <th className="py-3 px-4 text-right">Chick Cost</th>
+                  <th className="py-3 px-4 text-center">Deaths (Rate)</th>
+                  <th className="py-3 px-4 text-right">Chick Outlay</th>
                   <th className="py-3 px-4 text-right">Revenue</th>
-                  <th className="py-3 px-4 text-right">Net P&L</th>
+                  <th className="py-3 px-4 text-right">Net Return</th>
                   <th className="py-3 px-4 text-center">Status</th>
                   <th className="py-3 px-4 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className="divide-y divide-white/[0.06] font-mono">
                 {filteredBatches.map((b) => {
                   const m = batchMetrics[b.batch_no] || {};
                   const pnl = Number(m.pnl?.profit_or_loss) || 0;
@@ -336,47 +335,47 @@ export default function BatchesView({
                     <tr
                       key={b.batch_no}
                       onClick={() => setSelectedBatchNo(b.batch_no)}
-                      className="hover:bg-slate-50 transition cursor-pointer"
+                      className="hover:bg-white/[0.03] transition cursor-pointer"
                     >
-                      <td className="py-3.5 px-4 font-black text-slate-900 font-mono">
+                      <td className="py-3.5 px-4 font-bold text-white">
                         #{b.batch_no}
                       </td>
-                      <td className="py-3.5 px-4 text-slate-500 font-mono">
+                      <td className="py-3.5 px-4 text-slate-400">
                         {formatDate(b.date)}
                       </td>
-                      <td className="py-3.5 px-4 text-center font-bold text-slate-800">
+                      <td className="py-3.5 px-4 text-center text-slate-200">
                         {b.no_of_chicks}
                       </td>
-                      <td className="py-3.5 px-4 text-center font-bold text-emerald-600">
+                      <td className="py-3.5 px-4 text-center text-emerald-400 font-semibold">
                         {alive}
                       </td>
-                      <td className="py-3.5 px-4 text-center font-bold text-sky-600">
+                      <td className="py-3.5 px-4 text-center text-sky-400">
                         {sold}
                       </td>
-                      <td className="py-3.5 px-4 text-center font-bold text-rose-600">
+                      <td className="py-3.5 px-4 text-center text-rose-400">
                         {dead} ({rate.toFixed(1)}%)
                       </td>
-                      <td className="py-3.5 px-4 text-right font-mono font-medium text-slate-700">
+                      <td className="py-3.5 px-4 text-right text-slate-300">
                         {formatCurrency(b.buying_price)}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-mono font-bold text-emerald-600">
+                      <td className="py-3.5 px-4 text-right font-semibold text-emerald-400">
                         +{formatCurrency(rev)}
                       </td>
                       <td
-                        className={`py-3.5 px-4 text-right font-mono font-bold ${
-                          isProf ? 'text-emerald-600' : isLoss ? 'text-rose-600' : 'text-slate-600'
+                        className={`py-3.5 px-4 text-right font-bold ${
+                          isProf ? 'text-emerald-400' : isLoss ? 'text-rose-400' : 'text-slate-400'
                         }`}
                       >
                         {isLoss ? '-' : '+'}{formatCurrency(Math.abs(pnl))}
                       </td>
-                      <td className="py-3.5 px-4 text-center">
+                      <td className="py-3.5 px-4 text-center font-sans">
                         <span
-                          className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                             isProf
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
                               : isLoss
-                              ? 'bg-rose-50 text-rose-700 border-rose-200'
-                              : 'bg-slate-50 text-slate-600 border-slate-200'
+                              ? 'bg-rose-500/10 text-rose-300 border-rose-500/20'
+                              : 'bg-white/[0.06] text-slate-400 border-white/[0.08]'
                           }`}
                         >
                           {m.pnl?.status || 'Active'}
@@ -390,7 +389,7 @@ export default function BatchesView({
                               openModal('batch', b);
                             }}
                             title="Edit Batch Details"
-                            className="text-slate-400 hover:text-slate-700 p-1 rounded hover:bg-slate-100 transition cursor-pointer"
+                            className="text-slate-400 hover:text-white p-1 rounded hover:bg-white/[0.06] transition cursor-pointer"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
@@ -400,7 +399,7 @@ export default function BatchesView({
                               setSelectedBatchNo(b.batch_no);
                             }}
                             title="Inspect Batch"
-                            className="text-slate-400 hover:text-emerald-600 p-1 rounded hover:bg-emerald-50 transition cursor-pointer"
+                            className="text-slate-400 hover:text-emerald-400 p-1 rounded hover:bg-emerald-500/10 transition cursor-pointer"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </button>
@@ -415,29 +414,30 @@ export default function BatchesView({
         </div>
       )}
 
-      {/* Batch Detailed Inspection Drawer / Modal */}
+      {/* Batch Detailed Inspection Drawer */}
       {selectedBatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-end bg-slate-900/50 backdrop-blur-xs no-print">
-          <div className="w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/75 backdrop-blur-md no-print">
+          <div className="w-full max-w-2xl bg-[#10141f] border-l border-white/[0.08] h-full shadow-float flex flex-col justify-between overflow-y-auto animate-fade-in">
             {/* Drawer Header */}
             <div>
-              <div className="p-5 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+              <div className="p-5 border-b border-white/[0.08] flex items-center justify-between sticky top-0 bg-[#151926] z-10">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black font-mono text-base">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold font-mono text-base">
                     #{selectedBatch.batch_no}
                   </div>
                   <div>
-                    <h3 className="text-base font-black text-slate-900">
+                    <h3 className="text-sm font-semibold text-white">
                       Batch #{selectedBatch.batch_no} Detailed Financial & Flock Audit
                     </h3>
-                    <p className="text-xs text-slate-500 font-mono">
+                    <p className="text-xs text-slate-400 font-mono mt-0.5">
                       Initiated on {formatDate(selectedBatch.date)} • {selectedBatch.no_of_chicks} Chicks
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setSelectedBatchNo(null)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+                  aria-label="Close drawer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -447,15 +447,15 @@ export default function BatchesView({
               <div className="p-6 space-y-6">
                 {/* Financial Overview Cards */}
                 <div className="grid grid-cols-3 gap-3">
-                  <div className="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-100">
-                    <span className="text-[10px] font-bold text-emerald-800 uppercase block">Total Sales</span>
-                    <span className="text-base font-black text-emerald-700 font-mono">
+                  <div className="bg-emerald-500/[0.06] p-3.5 rounded-xl border border-emerald-500/20">
+                    <span className="text-[10px] font-semibold text-emerald-400 uppercase tracking-wider block">Total Sales</span>
+                    <span className="text-base font-bold text-emerald-300 font-mono mt-1 block">
                       {formatCurrency(selectedMetrics?.pnl?.revenue || 0)}
                     </span>
                   </div>
-                  <div className="bg-amber-50/60 p-3.5 rounded-xl border border-amber-100">
-                    <span className="text-[10px] font-bold text-amber-800 uppercase block">Total Cost</span>
-                    <span className="text-base font-black text-amber-700 font-mono">
+                  <div className="bg-amber-500/[0.06] p-3.5 rounded-xl border border-amber-500/20">
+                    <span className="text-[10px] font-semibold text-amber-400 uppercase tracking-wider block">Total Cost</span>
+                    <span className="text-base font-bold text-amber-300 font-mono mt-1 block">
                       {formatCurrency(
                         (selectedMetrics?.pnl?.expense || 0) + Number(selectedBatch.buying_price)
                       )}
@@ -464,12 +464,12 @@ export default function BatchesView({
                   <div
                     className={`p-3.5 rounded-xl border ${
                       (selectedMetrics?.pnl?.profit_or_loss || 0) >= 0
-                        ? 'bg-emerald-500 text-white border-emerald-600'
-                        : 'bg-rose-500 text-white border-rose-600'
+                        ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+                        : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
                     }`}
                   >
-                    <span className="text-[10px] font-bold uppercase block opacity-90">Net Margin</span>
-                    <span className="text-base font-black font-mono">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider block">Net Margin</span>
+                    <span className="text-base font-bold font-mono mt-1 block">
                       {formatCurrency(selectedMetrics?.pnl?.profit_or_loss || 0)}
                     </span>
                   </div>
@@ -477,8 +477,8 @@ export default function BatchesView({
 
                 {/* Weekly Sales Trend */}
                 {selectedMetrics?.weekly?.weekly_sales?.length > 0 && (
-                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <h4 className="text-xs font-bold text-slate-700 mb-2">Weekly Sales Distribution</h4>
+                  <div className="bg-[#0c0f17] p-4 rounded-xl border border-white/[0.06]">
+                    <h4 className="text-xs font-semibold text-white mb-2">Weekly Sales Distribution</h4>
                     <div className="h-40 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart
@@ -487,10 +487,13 @@ export default function BatchesView({
                             amount: Number(w.total_amount)
                           }))}
                         >
-                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                          <XAxis dataKey="week" tick={{ fontSize: 10 }} />
-                          <YAxis tick={{ fontSize: 10 }} tickFormatter={(v) => `₹${v / 1000}k`} />
-                          <Tooltip formatter={(v) => [formatCurrency(v), 'Sales']} />
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
+                          <XAxis dataKey="week" tick={{ fontSize: 10, fill: '#64748b' }} />
+                          <YAxis tick={{ fontSize: 10, fill: '#64748b' }} tickFormatter={(v) => `₹${v / 1000}k`} />
+                          <Tooltip
+                            contentStyle={{ backgroundColor: '#10141f', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '0.75rem', color: '#f8fafc' }}
+                            formatter={(v) => [formatCurrency(v), 'Sales']}
+                          />
                           <Bar dataKey="amount" fill="#10b981" radius={[4, 4, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
@@ -500,11 +503,11 @@ export default function BatchesView({
 
                 {/* Itemized Sales for this Batch */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 flex items-center justify-between">
+                  <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2 flex items-center justify-between">
                     <span>Recorded Sales ({selectedSales.length})</span>
                     <button
                       onClick={() => openModal('sale', { batch: selectedBatch.batch_no })}
-                      className="text-emerald-600 font-bold text-xs hover:underline"
+                      className="text-emerald-400 font-medium text-xs hover:underline cursor-pointer"
                     >
                       + Add Sale
                     </button>
@@ -514,24 +517,24 @@ export default function BatchesView({
                       {selectedSales.map((s) => (
                         <div
                           key={s.id}
-                          className="p-3 bg-white border border-slate-200 rounded-xl flex items-center justify-between text-xs"
+                          className="p-3 bg-[#0c0f17] border border-white/[0.06] rounded-xl flex items-center justify-between text-xs"
                         >
                           <div>
-                            <span className="font-bold text-slate-800">
+                            <span className="font-medium text-white">
                               {s.customer?.customer_name || 'Walk-in Buyer'}
                             </span>
-                            <p className="text-[10px] text-slate-400">
-                              {formatDate(s.date)} • {s.no_of_hens + s.no_of_roosters} Birds ({s.kg || '-'} Kg)
+                            <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+                              {formatDate(s.date)} • {s.no_of_hens + s.no_of_roosters} birds ({s.kg || '-'} kg)
                             </p>
                           </div>
-                          <span className="font-bold font-mono text-emerald-600">
+                          <span className="font-bold font-mono text-emerald-400">
                             +{formatCurrency(s.amount)}
                           </span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-400 text-center py-3 bg-slate-50 rounded-xl">
+                    <p className="text-xs text-slate-400 text-center py-4 bg-[#0c0f17] border border-white/[0.06] rounded-xl">
                       No sales recorded for this batch yet.
                     </p>
                   )}
@@ -539,11 +542,11 @@ export default function BatchesView({
 
                 {/* Itemized Expenses for this Batch */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 flex items-center justify-between">
+                  <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2 flex items-center justify-between">
                     <span>Batch Expenses ({selectedExpenses.length})</span>
                     <button
                       onClick={() => openModal('expense', { batch: selectedBatch.batch_no })}
-                      className="text-amber-600 font-bold text-xs hover:underline"
+                      className="text-amber-400 font-medium text-xs hover:underline cursor-pointer"
                     >
                       + Add Expense
                     </button>
@@ -553,20 +556,20 @@ export default function BatchesView({
                       {selectedExpenses.map((e) => (
                         <div
                           key={e.id}
-                          className="p-3 bg-white border border-slate-200 rounded-xl flex items-center justify-between text-xs"
+                          className="p-3 bg-[#0c0f17] border border-white/[0.06] rounded-xl flex items-center justify-between text-xs"
                         >
                           <div>
-                            <span className="font-bold text-slate-800">{e.expense_type}</span>
-                            <p className="text-[10px] text-slate-400">{formatDate(e.date)}</p>
+                            <span className="font-medium text-white">{e.expense_type}</span>
+                            <p className="text-[11px] text-slate-400 font-mono mt-0.5">{formatDate(e.date)}</p>
                           </div>
-                          <span className="font-bold font-mono text-amber-600">
+                          <span className="font-bold font-mono text-amber-400">
                             -{formatCurrency(e.amount)}
                           </span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-400 text-center py-3 bg-slate-50 rounded-xl">
+                    <p className="text-xs text-slate-400 text-center py-4 bg-[#0c0f17] border border-white/[0.06] rounded-xl">
                       No expenses logged for this batch yet.
                     </p>
                   )}
@@ -574,11 +577,11 @@ export default function BatchesView({
 
                 {/* Mortality Incidents */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2 flex items-center justify-between">
+                  <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-2 flex items-center justify-between">
                     <span>Mortality Incidents ({selectedDeaths.length})</span>
                     <button
                       onClick={() => openModal('mortality', { batch: selectedBatch.batch_no })}
-                      className="text-rose-600 font-bold text-xs hover:underline"
+                      className="text-rose-400 font-medium text-xs hover:underline cursor-pointer"
                     >
                       + Log Mortality
                     </button>
@@ -588,21 +591,21 @@ export default function BatchesView({
                       {selectedDeaths.map((m) => (
                         <div
                           key={m.id}
-                          className="p-3 bg-white border border-slate-200 rounded-xl flex items-center justify-between text-xs"
+                          className="p-3 bg-[#0c0f17] border border-white/[0.06] rounded-xl flex items-center justify-between text-xs"
                         >
                           <div>
-                            <span className="font-bold text-slate-800">{m.reason_of_death}</span>
-                            <p className="text-[10px] text-slate-400">{formatDate(m.date)}</p>
+                            <span className="font-medium text-white">{m.reason_of_death}</span>
+                            <p className="text-[11px] text-slate-400 font-mono mt-0.5">{formatDate(m.date)}</p>
                           </div>
-                          <span className="font-bold font-mono text-rose-600">
-                            💀 {m.no_of_deaths}
+                          <span className="font-bold font-mono text-rose-400">
+                            {m.no_of_deaths} deaths
                           </span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-400 text-center py-3 bg-slate-50 rounded-xl">
-                      Zero mortality records logged for this batch!
+                    <p className="text-xs text-slate-400 text-center py-4 bg-[#0c0f17] border border-white/[0.06] rounded-xl">
+                      Zero mortality records logged for this batch.
                     </p>
                   )}
                 </div>
@@ -610,14 +613,14 @@ export default function BatchesView({
             </div>
 
             {/* Drawer Footer Actions */}
-            <div className="p-5 border-t border-slate-200 bg-slate-50 flex items-center justify-between sticky bottom-0">
+            <div className="p-5 border-t border-white/[0.08] bg-[#0c0f17] flex items-center justify-between sticky bottom-0">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => openModal('batch', selectedBatch)}
-                  className="text-xs font-bold text-slate-700 hover:text-slate-900 flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 transition cursor-pointer"
+                  className="text-xs font-medium text-slate-300 hover:text-white flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/[0.08] hover:bg-white/[0.06] transition cursor-pointer"
                 >
                   <Pencil className="w-3.5 h-3.5" />
-                  <span>Edit Batch Details</span>
+                  <span>Edit Batch</span>
                 </button>
                 <button
                   onClick={() => {
@@ -626,15 +629,15 @@ export default function BatchesView({
                       setSelectedBatchNo(null);
                     }
                   }}
-                  className="text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-rose-50 transition cursor-pointer"
+                  className="text-xs font-medium text-rose-400 hover:text-rose-300 flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-rose-500/10 transition cursor-pointer"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-3.5 h-3.5" />
                   <span>Delete Batch</span>
                 </button>
               </div>
               <button
                 onClick={() => setSelectedBatchNo(null)}
-                className="text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white px-5 py-2 rounded-xl shadow-xs transition cursor-pointer"
+                className="text-xs font-medium bg-white/[0.08] hover:bg-white/[0.12] text-white px-4 py-1.5 rounded-xl transition cursor-pointer"
               >
                 Close Drawer
               </button>
